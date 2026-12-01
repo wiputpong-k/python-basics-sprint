@@ -4,13 +4,15 @@ A compact, hands-on Python fundamentals course (in Thai) for engineers preparing
 
 **Live site:** https://wiputpong-k.github.io/python-basics-sprint/
 
-- 9 lessons, 25–45 minutes each
+- 10 lessons (starting from zero), 35–50 minutes each
 - Run Python directly in the browser (powered by [Pyodide](https://pyodide.org))
-- Auto-checked exercises with hidden solutions
+- Guided exercises: plain-language task, the commands you need, step-by-step hints, and line-by-line explained solutions
+- Auto-checked answers
 - Common interview questions with short English answers
 
 | # | Lesson |
 |---|--------|
+| 0 | Starting from zero: print, def/return, pass, assert |
 | 1 | Variables, types, mutability |
 | 2 | Strings and formatting |
 | 3 | list, tuple, dict, set and Big-O |

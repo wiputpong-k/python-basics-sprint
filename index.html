@@ -7,22 +7,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a calm, efficient coach for an engineer prepping for interviews
-   IDEA: a test-bench checklist — 9 stations, each run and checked
-   PICTURE: the course map of 9 stations that fills with mint as you pass
+/* VOICE: a patient coach for an engineer rebuilding Python basics before interviews
+   IDEA: a test-bench checklist — 10 stations, each run and checked
+   PICTURE: the course map of stations that fills as you pass
    COLOUR and TYPE: black/white + one mint field; Space Grotesk + Inter/Plex Thai, JetBrains Mono for code
-   LAYOUT: map band, lesson chips, one lesson at a time with runnable editors */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0a0a);--ink:light-dark(#0b0b10,#e9fff1);--mute:light-dark(#555a60,#9fb5a8);--line:light-dark(#e3e5e8,#1f2a24);--mint:#b8f5d0;--mint-ink:light-dark(#0b0b10,#b8f5d0);--card:light-dark(#f6f7f8,#121614);--code:light-dark(#0f1412,#060908);--codeink:#dff7e8;--bad:light-dark(#b3261e,#ff8a80)}
+   LAYOUT: map band, lesson chips, one lesson at a time with runnable editors and guided exercises */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0a0a);--ink:light-dark(#0b0b10,#e9fff1);--mute:light-dark(#555a60,#9fb5a8);--line:light-dark(#e3e5e8,#1f2a24);--mint:#b8f5d0;--card:light-dark(#f6f7f8,#121614);--code:light-dark(#0f1412,#060908);--codeink:#dff7e8;--bad:light-dark(#b3261e,#ff8a80);--hint:light-dark(#fff8e1,#1d1a0e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,"IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk","IBM Plex Sans Thai",sans-serif;line-height:1.15;text-wrap:balance;margin:0 0 .4em}
-h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(24px,3.6vw,32px)}h3{font-size:19px;margin-top:1.4em}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,"IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk","IBM Plex Sans Thai",sans-serif;line-height:1.2;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(24px,3.6vw,32px)}h3{font-size:20px;margin-top:1.6em}
+h5{font:700 15px "JetBrains Mono",monospace;margin:14px 0 2px}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:980px;margin:0 auto}
 .hero{background:var(--mint);color:#0b0b10}
 .hero p{max-width:62ch;margin:.2em 0 0}
-.map{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:0;margin-top:28px;position:relative}
+.map{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));margin-top:28px;position:relative}
 .map::before{content:"";position:absolute;left:5%;right:5%;top:22px;height:3px;background:#0b0b10;opacity:.25}
 .stop{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:#0b0b10;font:600 12px/1.2 Inter,"IBM Plex Sans Thai",sans-serif;cursor:pointer;padding:0 2px;min-height:44px;text-align:center}
 .dot{width:46px;height:46px;border-radius:50%;background:#fff;border:3px solid #0b0b10;display:grid;place-items:center;font:700 17px "Space Grotesk",sans-serif;transition:transform .2s}
@@ -30,15 +31,17 @@ h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(24px,3.6vw,32px)}h3{font-si
 .stop.cur .dot{transform:scale(1.12);box-shadow:0 0 0 5px rgba(11,11,16,.15)}
 .stop:focus-visible{outline:3px solid #0b0b10;outline-offset:3px;border-radius:8px}
 .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-weight:600}
-@media(max-width:600px){.stop span{display:none}.dot{width:32px;height:32px;font-size:14px;border-width:2px}.map::before{top:15px}}
+@media(max-width:700px){.stop span{display:none}.dot{width:30px;height:30px;font-size:13px;border-width:2px}.map::before{top:14px}}
 nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
 @media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
 nav a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
 nav a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .goal{border-left:4px solid var(--mint);padding:6px 0 6px 14px;color:var(--mute);margin:0 0 18px}
-.lesson p,.lesson li{max-width:70ch}
+.lesson p,.lesson li{max-width:72ch}
 code{font-family:"JetBrains Mono",monospace;font-size:.9em;background:var(--card);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
-.ed{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0 22px;background:var(--code)}
+pre.mini{background:var(--code);color:var(--codeink);font:13.5px/1.55 "JetBrains Mono",monospace;padding:12px 14px;border-radius:10px;overflow-x:auto;margin:8px 0 12px}
+pre.mini code{background:none;padding:0;color:inherit}
+.ed{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:12px 0 18px;background:var(--code)}
 .ed .bar{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:light-dark(#e9ecef,#141a17);align-items:center}
 .ed .lab{font:600 13px Inter,"IBM Plex Sans Thai",sans-serif;color:var(--mute);margin-right:auto;padding-left:4px}
 textarea{display:block;width:100%;border:0;resize:vertical;background:var(--code);color:var(--codeink);font:14px/1.55 "JetBrains Mono",monospace;padding:14px;tab-size:4;white-space:pre;overflow-x:auto}
@@ -46,19 +49,26 @@ textarea:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
 button.b{font:600 14px Inter,"IBM Plex Sans Thai",sans-serif;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 13px;min-height:40px;cursor:pointer}
 button.b.go{background:var(--mint);color:#0b0b10;border-color:var(--mint)}
 button.b:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
-pre.out{margin:0;padding:12px 14px;min-height:0;background:light-dark(#f1fbf5,#0d1410);color:var(--ink);font:13.5px/1.5 "JetBrains Mono",monospace;white-space:pre-wrap;border-top:1px solid var(--line)}
+pre.out{margin:0;padding:12px 14px;background:light-dark(#f1fbf5,#0d1410);color:var(--ink);font:13.5px/1.5 "JetBrains Mono",monospace;white-space:pre-wrap;border-top:1px solid var(--line)}
 pre.out:empty{display:none}
 pre.out.err{color:var(--bad)}
-.ex{border:1px solid var(--line);border-radius:14px;padding:16px 16px 4px;margin:18px 0;background:var(--card)}
-.ex h4{margin:0 0 6px;font:700 16px "Space Grotesk","IBM Plex Sans Thai",sans-serif}
-details{border-top:1px solid var(--line);padding:12px 0}
+.ex{border:1px solid var(--line);border-radius:14px;padding:16px 16px 6px;margin:22px 0;background:var(--card)}
+.ex h4{margin:0 0 8px;font:700 18px "Space Grotesk","IBM Plex Sans Thai",sans-serif}
+.task{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.task>b:first-child{display:block;margin-bottom:2px}
+details{border-top:1px solid var(--line);padding:10px 0}
 details summary{cursor:pointer;font-weight:600;min-height:32px}
+details.hint{background:var(--hint);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}
+details.tools{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;background:var(--bg)}
+ol.explain li{margin:4px 0}
 .say{font-style:italic;color:var(--mute);margin-top:6px}
 table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
 th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-th{font-family:"Space Grotesk",sans-serif}
-.fig{margin:14px 0;max-width:560px}
+th{font-family:"Space Grotesk","IBM Plex Sans Thai",sans-serif}
+.fig{margin:14px 0;max-width:600px}
 .fig svg{width:100%;height:auto;display:block}
+.howto{border:2px solid var(--ink);border-radius:12px;padding:12px 16px;margin:12px 0}
+.howto ol{margin:6px 0 0;padding-left:22px}
 .done-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:30px 0 10px;padding-top:20px;border-top:2px solid var(--ink)}
 .steps{counter-reset:s;list-style:none;padding:0}
 .steps li{counter-increment:s;padding:8px 0 8px 46px;position:relative;border-bottom:1px solid var(--line)}
@@ -74,9 +84,9 @@ th{font-family:"Space Grotesk",sans-serif}
 <header class="band hero">
   <div class="wrap">
     <h1>Python Basics Sprint</h1>
-    <p>คอร์สกระชับ 9 บท สำหรับคนที่ใช้ Python ทำงาน data อยู่แล้ว แต่อยากแน่น basic สำหรับสัมภาษณ์ — ทุกบทกด ▶ รันโค้ดได้ในหน้านี้เลย</p>
+    <p>คอร์สปูพื้น Python 10 บท สำหรับเตรียมสัมภาษณ์ เริ่มจากศูนย์แบบค่อยเป็นค่อยไป ทุกบทกด ▶ รันโค้ดได้ในหน้านี้ และทุกแบบฝึกหัดมีคำอธิบาย คำสั่งที่ต้องใช้ คำใบ้ทีละขั้น และเฉลยพร้อมอธิบายทีละบรรทัด</p>
     <div class="map" id="map"></div>
-    <div class="meta"><span>9 บท × 25–35 นาที</span><span id="prog">เรียนแล้ว 0/9</span><span>ไม่ใช้ pandas — Python ล้วน</span></div>
+    <div class="meta"><span>10 บท × 35–50 นาที</span><span id="prog">เรียนแล้ว 0/10</span><span>เริ่มที่บท 0 ก่อนนะ</span></div>
   </div>
 </header>
 <nav class="scroll" id="nav" aria-label="บทเรียน"></nav>
@@ -87,11 +97,132 @@ th{font-family:"Space Grotesk",sans-serif}
 {
 const L = [];
 
-/* ---------- L1 ---------- */
-L.push({id:"l1",t:"ตัวแปร & ชนิดข้อมูล",min:25,
-goal:"เข้าใจว่า “ตัวแปรคือป้ายชื่อ ไม่ใช่กล่อง” — ต้นเหตุของบั๊กยอดฮิตและคำถามสัมภาษณ์บ่อยมาก",
-body:`<p>ใน C ตัวแปรคือกล่องในหน่วยความจำ แต่ใน Python ตัวแปรเป็น <b>ป้ายชื่อ (name)</b> ที่ชี้ไปยัง <b>object</b> การเขียน <code>b = a</code> จึงไม่ได้ copy ข้อมูล แค่แปะป้ายที่สองบน object เดิม</p>
-<div class="fig"><svg viewBox="0 0 520 170" role="img" aria-label="a และ b ชี้ไปที่ list เดียวกัน ส่วน c ชี้ไปที่ list ใหม่">
+/* ================= L0 ================= */
+L.push({id:"l0",t:"เริ่มจากศูนย์",min:35,
+goal:"เข้าใจ 5 อย่างที่ทุกแบบฝึกหัดใช้: print, ตัวแปร, def/return, pass และ assert — ถ้าเข้าใจบทนี้ บทอื่นจะอ่านง่ายขึ้นมาก",
+body:`<h3>1. print() — แสดงผลออกหน้าจอ</h3>
+<p><code>print()</code> พิมพ์ค่าที่อยู่ในวงเล็บออกมาให้เราเห็น ใส่หลายค่าได้โดยคั่นด้วยจุลภาค Python จะเว้นวรรคให้เอง</p>
+<pre class="mini"><code>print("Hello")          # Hello
+print("Volt =", 3.3)    # Volt = 3.3</code></pre>
+<p>ข้อความหลังเครื่องหมาย <code>#</code> คือ <b>comment</b> (หมายเหตุ) Python จะข้ามไป ไม่รัน</p>
+
+<h3>2. ตัวแปร — ตั้งชื่อให้ค่า</h3>
+<p>เขียน <code>ชื่อ = ค่า</code> ไม่ต้องประกาศชนิดข้อมูลเหมือนภาษา C (ไม่ต้องเขียน <code>int</code> หรือ <code>float</code>) Python ดูชนิดจากค่าที่ใส่เอง</p>
+<pre class="mini"><code>volt = 3.3       # ทศนิยม (float)
+count = 10       # จำนวนเต็ม (int)
+name = "DUT-1"   # ข้อความ (string ใช้ " หรือ ' ครอบ)
+count = count + 1
+print(count)     # 11</code></pre>
+
+<h3>3. ฟังก์ชัน: def และ return</h3>
+<p>ฟังก์ชันคือ “กล่องที่รับค่าเข้า แล้วส่งผลลัพธ์ออก” เหมือนฟังก์ชันใน C แต่เขียนสั้นกว่า</p>
+<pre class="mini"><code>def add(a, b):        # def = ประกาศฟังก์ชันชื่อ add รับค่า a กับ b
+    result = a + b    # บรรทัดในฟังก์ชันต้องย่อหน้า 4 ช่อง
+    return result     # return = ส่งค่ากลับไปให้คนที่เรียก
+
+total = add(2, 3)     # เรียกใช้ฟังก์ชัน -> ได้ 5 เก็บใน total
+print(total)          # 5</code></pre>
+<p><b>สำคัญ:</b> Python ใช้ <b>การย่อหน้า (indent) 4 ช่องว่าง</b> แทนปีกกา <code>{ }</code> ของ C บรรทัดที่ย่อหน้าตรงกันคือบล็อกเดียวกัน และต้องมี <code>:</code> ท้ายบรรทัด <code>def</code>, <code>if</code>, <code>for</code> เสมอ</p>
+
+<h3>4. return ต่างจาก print อย่างไร</h3>
+<p>นี่คือจุดที่มือใหม่สับสนที่สุด</p>
+<table class="stack"><thead><tr><th>คำสั่ง</th><th>ทำอะไร</th><th>เทียบกับ firmware</th></tr></thead><tbody>
+<tr><td><code>print(x)</code></td><td>แค่โชว์ค่าบนจอให้คนดู โปรแกรมเอาค่าไปใช้ต่อไม่ได้</td><td>เหมือน printf ออก UART ให้คนอ่าน</td></tr>
+<tr><td><code>return x</code></td><td>ส่งค่ากลับไปให้โค้ดที่เรียก เอาไปคำนวณต่อได้ และ<b>จบฟังก์ชันทันที</b></td><td>เหมือน return ใน C</td></tr>
+</tbody></table>
+<p>แบบฝึกหัดในคอร์สนี้ตรวจจากค่าที่ <b>return</b> เสมอ ถ้าเขียนแค่ print แต่ไม่ return จะไม่ผ่าน เพราะฟังก์ชันที่ไม่มี return จะคืนค่า <code>None</code> (แปลว่า “ไม่มีค่า” คล้าย NULL)</p>
+
+<h3>5. pass และ assert — สองคำที่เจอในทุกแบบฝึกหัด</h3>
+<p><code>pass</code> แปลว่า “ยังไม่ทำอะไร” เป็นตัวกันที่ไว้ เพราะ Python ไม่ยอมให้ฟังก์ชันว่างเปล่า <b>หน้าที่ของคุณคือลบ pass แล้วเขียนโค้ดแทน</b></p>
+<p><code>assert เงื่อนไข</code> คือการตรวจว่าเงื่อนไขเป็นจริง ถ้าจริงจะผ่านเงียบ ๆ ถ้าไม่จริงจะเกิด error ปุ่ม “ตรวจคำตอบ” ใช้ assert ตรวจฟังก์ชันของคุณ เหมือน test case ใน test plan</p>
+<pre class="mini"><code>assert add(2, 3) == 5    # == แปลว่า "เท่ากับไหม" -> จริง -> ผ่าน
+assert add(2, 3) == 6    # ไม่จริง -> AssertionError</code></pre>
+
+<h3>ภาพรวม: ปุ่มตรวจคำตอบทำงานอย่างไร</h3>
+<div class="fig"><svg viewBox="0 0 600 120" role="img" aria-label="โค้ดของคุณถูกรันก่อน แล้วตามด้วย test ที่ใช้ assert ถ้าผ่านทั้งหมดได้เครื่องหมายถูก">
+<g font-family="IBM Plex Sans Thai,Inter,sans-serif" font-size="14" fill="currentColor">
+<rect x="4" y="30" width="150" height="56" rx="10" fill="none" stroke="currentColor" stroke-width="2"/><text x="20" y="54">โค้ดของคุณ</text><text x="20" y="74" font-size="12">(ลบ pass เขียนแทน)</text>
+<path d="M156 58 H214" stroke="currentColor" stroke-width="2"/><path d="M206 52 L216 58 L206 64" fill="none" stroke="currentColor" stroke-width="2"/>
+<rect x="218" y="30" width="160" height="56" rx="10" fill="none" stroke="currentColor" stroke-width="2"/><text x="232" y="54">test ที่ซ่อนอยู่</text><text x="232" y="74" font-size="12">assert หลายบรรทัด</text>
+<path d="M380 58 H438" stroke="currentColor" stroke-width="2"/><path d="M430 52 L440 58 L430 64" fill="none" stroke="currentColor" stroke-width="2"/>
+<rect x="442" y="10" width="150" height="40" rx="10" fill="#b8f5d0" stroke="#0b0b10"/><text x="458" y="35" fill="#0b0b10">✅ ผ่านทุกข้อ</text>
+<rect x="442" y="66" width="150" height="40" rx="10" fill="none" stroke="currentColor"/><text x="458" y="91">❌ บอกข้อที่ไม่ผ่าน</text>
+</g></svg></div>`,
+demo:String.raw`def add(a, b):
+    return a + b
+
+result = add(2, 3)
+print("add(2, 3) =", result)
+
+def greet(name):
+    print("Hello", name)   # print อย่างเดียว ไม่มี return
+
+x = greet("Ake")
+print("ค่าที่ greet คืนมา:", x)   # None เพราะไม่มี return
+
+assert add(2, 3) == 5    # ผ่าน: ไม่มีอะไรเกิดขึ้น
+print("ผ่าน assert แล้ว")
+
+# ลองแก้ 5 เป็น 6 ในบรรทัด assert แล้วกด Run ใหม่ ดูว่า error เป็นอย่างไร`,
+ex:[
+{q:"ยกกำลังสอง",
+task:`<b>ต้องทำอะไร</b>เขียนฟังก์ชัน <code>square(n)</code> ที่ <b>return</b> ค่า n คูณ n<br>ตัวอย่าง: <code>square(3)</code> → <code>9</code>, <code>square(-4)</code> → <code>16</code>`,
+starter:String.raw`def square(n):
+    pass   # ลบ pass แล้วเขียน return ... แทน`,
+test:String.raw`assert square(3) == 9, "square(3) ควรได้ 9"
+assert square(-4) == 16
+assert square(0) == 0`,
+tools:[["return","ส่งค่ากลับจากฟังก์ชัน และจบฟังก์ชันทันที",String.raw`def double(x):
+    return x * 2
+
+print(double(5))   # 10`],
+["* (คูณ)","เครื่องหมายคูณ ส่วน ** คือยกกำลัง",String.raw`print(3 * 3)    # 9
+print(3 ** 2)   # 9 (ยกกำลังสอง)`]],
+hints:["ลบคำว่า <code>pass</code> ออก แล้วพิมพ์ <code>return</code> ตามด้วยสิ่งที่ต้องการส่งกลับ","สิ่งที่ต้องส่งกลับคือ n คูณ n เขียนเป็น <code>n * n</code>"],
+sol:String.raw`def square(n):
+    return n * n`,
+explain:["<code>def square(n):</code> ประกาศฟังก์ชันชื่อ square รับค่าเข้ามา 1 ตัวชื่อ n","<code>return n * n</code> คำนวณ n คูณ n แล้วส่งผลกลับไป (เขียน <code>n ** 2</code> ก็ได้)"]},
+{q:"เช็กว่าอยู่ใน spec ไหม",
+task:`<b>ต้องทำอะไร</b>เขียน <code>is_pass(value, low, high)</code> คืน <code>True</code> ถ้า value อยู่ระหว่าง low ถึง high (รวมขอบ) ไม่งั้นคืน <code>False</code><br>ตัวอย่าง: <code>is_pass(3.3, 3.2, 3.4)</code> → <code>True</code>, <code>is_pass(3.1, 3.2, 3.4)</code> → <code>False</code>, <code>is_pass(3.4, 3.2, 3.4)</code> → <code>True</code> (ขอบพอดีถือว่าผ่าน)`,
+starter:String.raw`def is_pass(value, low, high):
+    pass`,
+test:String.raw`assert is_pass(3.3, 3.2, 3.4) is True
+assert is_pass(3.1, 3.2, 3.4) is False, "ต่ำกว่า low ต้องได้ False"
+assert is_pass(3.5, 3.2, 3.4) is False, "สูงกว่า high ต้องได้ False"
+assert is_pass(3.4, 3.2, 3.4) is True, "เท่ากับขอบพอดีต้องผ่าน"
+assert is_pass(3.2, 3.2, 3.4) is True`,
+tools:[["เครื่องหมายเปรียบเทียบ","<code>&lt;</code> น้อยกว่า, <code>&lt;=</code> น้อยกว่าหรือเท่ากับ, <code>&gt;</code>, <code>&gt;=</code>, <code>==</code> เท่ากับ, <code>!=</code> ไม่เท่ากับ ผลลัพธ์เป็น True หรือ False",String.raw`print(3 < 5)     # True
+print(3 >= 5)    # False
+print(3 == 3.0)  # True`],
+["and / or / not","รวมเงื่อนไข: and = ต้องจริงทั้งคู่, or = จริงอย่างน้อยหนึ่ง, not = กลับค่า",String.raw`v = 3.3
+print(v >= 3.2 and v <= 3.4)   # True
+print(not True)                # False`],
+["เปรียบเทียบต่อกัน (chained)","Python เขียน <code>a &lt;= x &lt;= b</code> ได้เลย อ่านง่ายเหมือนคณิตศาสตร์ (ภาษา C ทำแบบนี้ไม่ได้)",String.raw`v = 3.3
+print(3.2 <= v <= 3.4)   # True`]],
+hints:["ผลของการเปรียบเทียบเป็น True/False อยู่แล้ว จึง <b>return การเปรียบเทียบได้เลย</b> ไม่ต้องเขียน if","ใช้ <code>&lt;=</code> เพราะขอบพอดีต้องผ่าน ลองเขียน <code>return low &lt;= value &lt;= high</code>"],
+sol:String.raw`def is_pass(value, low, high):
+    return low <= value <= high`,
+explain:["<code>low &lt;= value &lt;= high</code> ตรวจสองเงื่อนไขพร้อมกัน: value ไม่ต่ำกว่า low และไม่เกิน high","ผลลัพธ์เป็น True หรือ False อยู่แล้ว จึง return ได้ตรง ๆ","เขียนยาวแบบนี้ก็ถูก: <code>if value &gt;= low and value &lt;= high: return True</code> แล้วบรรทัดถัดไป <code>return False</code>"]}],
+iq:[["print กับ return ต่างกันอย่างไร","print แสดงผลให้คนดูเท่านั้น ส่วน return ส่งค่ากลับให้โค้ดที่เรียกเอาไปใช้ต่อ และจบฟังก์ชัน ฟังก์ชันที่ไม่มี return จะคืน None","print displays a value; return hands the value back to the caller and ends the function."]]});
+
+/* ================= L1 ================= */
+L.push({id:"l1",t:"ตัวแปร & ชนิดข้อมูล",min:40,
+goal:"รู้จักชนิดข้อมูลหลัก เข้าใจว่าตัวแปรเป็น “ป้ายชื่อ” และรู้ว่าค่าไหนนับเป็น True หรือ False",
+body:`<h3>ชนิดข้อมูลหลักที่ต้องรู้</h3>
+<table class="stack"><thead><tr><th>ชนิด</th><th>ตัวอย่าง</th><th>ใช้เก็บ</th></tr></thead><tbody>
+<tr><td><code>int</code></td><td><code>42</code></td><td>จำนวนเต็ม</td></tr>
+<tr><td><code>float</code></td><td><code>3.3</code></td><td>ทศนิยม</td></tr>
+<tr><td><code>str</code></td><td><code>"PASS"</code></td><td>ข้อความ</td></tr>
+<tr><td><code>bool</code></td><td><code>True</code> / <code>False</code></td><td>จริง/เท็จ (ต้องขึ้นต้นตัวใหญ่)</td></tr>
+<tr><td><code>None</code></td><td><code>None</code></td><td>“ไม่มีค่า” คล้าย NULL</td></tr>
+<tr><td><code>list</code></td><td><code>[3.3, 3.1, 3.4]</code></td><td>หลายค่าเรียงกัน แก้ไขได้ (บทที่ 3)</td></tr>
+<tr><td><code>dict</code></td><td><code>{"dut": 7, "volt": 3.3}</code></td><td>จับคู่ ชื่อ → ค่า (บทที่ 3)</td></tr>
+</tbody></table>
+<p>ดูชนิดของค่าได้ด้วย <code>type(ค่า)</code> และแปลงชนิดได้ด้วย <code>int("42")</code>, <code>float("3.3")</code>, <code>str(42)</code></p>
+
+<h3>ตัวแปรคือ “ป้ายชื่อ” ไม่ใช่ “กล่อง”</h3>
+<p>ใน C ตัวแปรคือกล่องในหน่วยความจำ แต่ใน Python ตัวแปรเป็นแค่ <b>ป้ายชื่อที่แปะไว้บนข้อมูล</b> ดังนั้น <code>b = a</code> ไม่ได้ copy ข้อมูล แค่แปะป้าย b บนข้อมูลชิ้นเดียวกับ a ถ้าแก้ผ่าน b ข้อมูลที่ a เห็นก็เปลี่ยนด้วย</p>
+<div class="fig"><svg viewBox="0 0 520 170" role="img" aria-label="ป้าย a และ b ชี้ไปที่ list เดียวกัน ส่วน c ชี้ไปที่ list ใหม่ที่ copy มา">
 <g font-family="JetBrains Mono,monospace" font-size="15" fill="currentColor">
 <rect x="10" y="20" width="56" height="34" rx="6" fill="none" stroke="currentColor"/><text x="31" y="42">a</text>
 <rect x="10" y="66" width="56" height="34" rx="6" fill="none" stroke="currentColor"/><text x="31" y="88">b</text>
@@ -99,204 +230,422 @@ body:`<p>ใน C ตัวแปรคือกล่องในหน่ว�
 <path d="M66 37 C160 37 170 60 250 60" fill="none" stroke="currentColor" stroke-width="2"/>
 <path d="M66 83 C160 83 170 66 250 66" fill="none" stroke="currentColor" stroke-width="2"/>
 <path d="M66 139 L250 139" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/>
-<rect x="250" y="40" width="240" height="44" rx="8" fill="#b8f5d0" stroke="#0b0b10"/><text x="266" y="68" fill="#0b0b10">[1, 2, 3, 4]  id=…a8</text>
+<rect x="250" y="40" width="240" height="44" rx="8" fill="#b8f5d0" stroke="#0b0b10"/><text x="266" y="68" fill="#0b0b10">[1, 2, 3, 4]</text>
 <rect x="250" y="118" width="240" height="44" rx="8" fill="none" stroke="currentColor"/><text x="266" y="146">[1, 2, 3, 4, 5]</text>
 </g></svg></div>
-<p><b>Mutable</b> (เปลี่ยนค่าในตัวได้): <code>list</code> <code>dict</code> <code>set</code> · <b>Immutable</b> (เปลี่ยนไม่ได้ ต้องสร้างใหม่): <code>int</code> <code>float</code> <code>str</code> <code>tuple</code> <code>bool</code> <code>None</code></p>
-<p><code>==</code> เทียบ “ค่า” ส่วน <code>is</code> เทียบ “เป็น object เดียวกันไหม” — ใช้ <code>is</code> กับ <code>None</code> เท่านั้น (<code>if x is None</code>)</p>
-<p><b>Truthiness:</b> <code>0</code>, <code>0.0</code>, <code>""</code>, <code>[]</code>, <code>{}</code>, <code>None</code> ถือเป็น False ที่เหลือเป็น True</p>`,
-demo:String.raw`a = [1, 2, 3]
-b = a            # b ชี้ไปที่ list เดียวกับ a
-b.append(4)
-print("a =", a)  # a เปลี่ยนด้วย!
+<p>อยากได้สำเนาแยกจริง ๆ ให้ใช้ <code>.copy()</code></p>
 
-c = a.copy()     # สร้าง list ใหม่ (shallow copy)
+<h3>Mutable กับ Immutable</h3>
+<p><b>Mutable</b> = แก้ไขข้างในได้ เหมือนไวท์บอร์ด เขียนเพิ่มหรือลบได้: <code>list</code>, <code>dict</code>, <code>set</code></p>
+<p><b>Immutable</b> = แก้ไขไม่ได้ เหมือนกระดาษที่พิมพ์แล้ว อยากเปลี่ยนต้องพิมพ์แผ่นใหม่: <code>int</code>, <code>float</code>, <code>str</code>, <code>tuple</code>, <code>bool</code>, <code>None</code></p>
+<p>เพราะ int เป็น immutable การเขียน <code>y = x</code> แล้ว <code>y += 1</code> จะไม่ทำให้ x เปลี่ยน (y ได้ตัวเลขใหม่ไปเลย)</p>
+
+<h3>== กับ is</h3>
+<p><code>==</code> ถามว่า “ค่าเท่ากันไหม” ส่วน <code>is</code> ถามว่า “เป็นข้อมูลชิ้นเดียวกันไหม” ในงานทั่วไปใช้ <code>==</code> และใช้ <code>is</code> เฉพาะตอนเช็ก <code>None</code> เช่น <code>if x is None:</code></p>
+
+<h3>ค่าไหนนับเป็น False</h3>
+<p>เวลาใส่ค่าไว้หลัง <code>if</code> หรือใน <code>bool()</code> Python ถือว่าค่าที่ “ว่าง” หรือ “เป็นศูนย์” คือ False: <code>0</code>, <code>0.0</code>, <code>""</code>, <code>[]</code>, <code>{}</code>, <code>None</code> ที่เหลือเป็น True ทั้งหมด รวมถึง <code>[0]</code> (list ที่มีสมาชิกหนึ่งตัว) และ <code>"0"</code> (ข้อความที่มีตัวอักษร)</p>
+<p><b>ข้อควรระวังในงานจริง:</b> ถ้าค่าที่วัดได้เป็น 0 V จริง ๆ ห้ามเช็กด้วย <code>if not value:</code> เพราะ 0 จะถูกมองว่า “ไม่มีค่า” ให้ใช้ <code>if value is None:</code></p>`,
+demo:String.raw`a = [1, 2, 3]
+b = a            # b แปะป้ายบน list เดียวกับ a
+b.append(4)      # เพิ่ม 4 ผ่านป้าย b
+print("a =", a)  # a เห็น 4 ด้วย!
+
+c = a.copy()     # สร้าง list ใหม่
 c.append(5)
 print("a =", a, "| c =", c)
-print(a == c[:4], a is b, a is c)
+print(a is b, a is c, a == c[:4])
 
 x = 10
 y = x
-y += 1           # int เป็น immutable -> y ได้ object ใหม่
-print(x, y)
+y += 1           # int แก้ไม่ได้ -> y ได้ค่าใหม่
+print(x, y)      # 10 11
 
 print(type(3), type(3.0), type("3"), type(None))
-print(bool(0), bool(""), bool([]), bool([0]))`,
+print(bool(0), bool(""), bool([]), bool([0]), bool("0"))`,
 ex:[
-{q:"แก้บั๊ก mutable default argument: เรียก <code>add_item(1)</code> แล้ว <code>add_item(2)</code> ต้องได้ <code>[1]</code> และ <code>[2]</code> แยกกัน",
+{q:"ข้อมูลหายหรือไม่",
+task:`<b>ต้องทำอะไร</b>เขียน <code>is_missing(value)</code> คืน <code>True</code> ถ้าข้อมูล “หาย” คือเป็น <code>None</code> หรือเป็นข้อความว่าง/มีแต่ช่องว่าง นอกนั้นคืน <code>False</code><br><b>ระวัง:</b> ตัวเลข 0 และ 0.0 เป็นค่าวัดจริง ต้องได้ False<br>ตัวอย่าง: <code>None</code> → True, <code>"  "</code> → True, <code>0</code> → False, <code>"0"</code> → False, <code>3.3</code> → False`,
+starter:String.raw`def is_missing(value):
+    # ขั้นที่ 1: ถ้า value เป็น None -> return True
+    # ขั้นที่ 2: ถ้า value เป็นข้อความ และตัดช่องว่างแล้วว่าง -> return True
+    # ขั้นที่ 3: กรณีอื่น -> return False
+    pass`,
+test:String.raw`assert is_missing(None) is True
+assert is_missing("") is True
+assert is_missing("   ") is True, "ข้อความที่มีแต่ช่องว่างก็ถือว่าหาย"
+assert is_missing(0) is False, "0 เป็นค่าวัดจริง ไม่ได้หาย"
+assert is_missing(0.0) is False
+assert is_missing("0") is False
+assert is_missing(3.3) is False`,
+tools:[["if / return","ตรวจเงื่อนไข ถ้าจริงให้ทำบล็อกที่ย่อหน้าอยู่ข้างใต้ เจอ return แล้วฟังก์ชันจบทันที",String.raw`def sign(x):
+    if x < 0:
+        return "negative"
+    return "not negative"
+
+print(sign(-2), sign(5))`],
+["x is None","วิธีที่ถูกต้องในการเช็กว่าตัวแปรไม่มีค่า",String.raw`v = None
+print(v is None)    # True
+n = 0
+print(n is None)    # False — 0 เป็นค่าจริง ไม่ใช่ None`],
+["isinstance(x, str)","เช็กว่า x เป็นชนิดข้อมูลที่ระบุหรือไม่ คืน True/False",String.raw`print(isinstance("abc", str))   # True
+print(isinstance(0, str))       # False`],
+["ข้อความ.strip()","ตัดช่องว่างหัวและท้ายข้อความ คืนข้อความใหม่",String.raw`print("[" + "  hi  ".strip() + "]")   # [hi]
+print("   ".strip() == "")              # True`]],
+hints:["ขั้นแรกเขียน <code>if value is None:</code> แล้วบรรทัดถัดไป (ย่อหน้าเพิ่ม) <code>return True</code>","ขั้นที่สองต้องเช็กว่าเป็นข้อความก่อน เพราะตัวเลขไม่มี .strip() ใช้ <code>isinstance(value, str) and value.strip() == \"\"</code>","อย่าใช้ <code>if not value:</code> เพราะ 0 จะกลายเป็น True ไปด้วย"],
+sol:String.raw`def is_missing(value):
+    if value is None:
+        return True
+    if isinstance(value, str) and value.strip() == "":
+        return True
+    return False`,
+explain:["บรรทัด <code>if value is None:</code> จับกรณีไม่มีค่าเลย แล้ว return True","บรรทัดที่สองเช็กสองอย่างด้วย <code>and</code>: เป็นข้อความหรือไม่ และพอตัดช่องว่างแล้วว่างหรือไม่ ถ้า value เป็นตัวเลข เงื่อนไขแรกเป็น False ทำให้ Python ไม่รันส่วน .strip() (เรียกว่า short-circuit) จึงไม่ error","ถ้าไม่เข้าเงื่อนไขไหนเลย แปลว่าเป็นค่าจริง จึง return False — 0 และ 0.0 จะมาถึงบรรทัดนี้"]},
+{q:"แก้บั๊ก list ที่ถูกแชร์",
+task:`<b>ต้องทำอะไร</b>ฟังก์ชันข้างล่างมีบั๊ก: เรียก <code>add_item(1)</code> ได้ <code>[1]</code> ถูกต้อง แต่เรียก <code>add_item(2)</code> ต่อกลับได้ <code>[1, 2]</code> แทนที่จะเป็น <code>[2]</code> ให้แก้ให้ทุกครั้งที่ไม่ส่ง bucket มา ได้ list ใหม่เสมอ<br>กด ▶ Run ก่อนเพื่อดูบั๊กด้วยตาตัวเอง`,
 starter:String.raw`def add_item(item, bucket=[]):
     bucket.append(item)
-    return bucket`,
-test:String.raw`assert add_item(1) == [1]
-assert add_item(2) == [2], "ค่า default ยังถูกแชร์ข้ามการเรียก"
+    return bucket
+
+# กด Run เพื่อดูบั๊ก:
+print(add_item(1))
+print(add_item(2))   # อยากได้ [2] แต่ได้ [1, 2]`,
+test:String.raw`assert add_item(10) == [10]
+assert add_item(20) == [20], "ค่า default ยังถูกแชร์ข้ามการเรียก"
 b = [9]
 assert add_item(3, b) == [9, 3] and b == [9, 3]`,
-sol:String.raw`def add_item(item, bucket=None):
-    # default ถูกสร้างครั้งเดียวตอน def -> ใช้ None แล้วสร้างใหม่ทุกครั้ง
-    if bucket is None:
-        bucket = []
-    bucket.append(item)
-    return bucket`},
-{q:"เขียน <code>to_number(s)</code>: ถ้า string เป็นจำนวนเต็มคืน <code>int</code> ไม่งั้นคืน <code>float</code> (ตัดช่องว่างหัวท้าย) ถ้าแปลงไม่ได้ให้ raise <code>ValueError</code>",
-starter:String.raw`def to_number(s):
-    # "42" -> 42 (int), "3.5" -> 3.5 (float), " 7 " -> 7
-    pass`,
-test:String.raw`assert to_number("42") == 42 and type(to_number("42")) is int
-assert to_number(" 7 ") == 7
-assert to_number("3.5") == 3.5 and type(to_number("3.5")) is float
-assert to_number("1e3") == 1000.0
-try:
-    to_number("abc")
-    assert False, "ควร raise ValueError"
-except ValueError:
-    pass`,
-sol:String.raw`def to_number(s):
-    s = s.strip()
-    try:
-        return int(s)
-    except ValueError:
-        return float(s)   # ถ้าไม่ใช่ตัวเลข float() จะ raise ValueError เอง`}],
-iq:[
-["list กับ tuple ต่างกันอย่างไร","list เปลี่ยนค่าได้ (mutable) ส่วน tuple เปลี่ยนไม่ได้ (immutable) จึง hashable ใช้เป็น key ของ dict หรือสมาชิก set ได้ และสื่อความหมายว่า “ข้อมูลชุดนี้คงที่” เช่น พิกัด (x, y)","A list is mutable; a tuple is immutable, so it is hashable and can be a dict key."],
-["== กับ is ต่างกันอย่างไร","== เทียบค่า, is เทียบตัวตน (identity) ของ object ใช้ is กับ None, True, False เท่านั้น","== compares values; is compares object identity."],
-["ทำไม default argument เป็น list ถึงอันตราย","ค่า default ถูกสร้างครั้งเดียวตอน def ทุกการเรียกจึงแชร์ list เดียวกัน ให้ใช้ None แล้วสร้างใหม่ในฟังก์ชัน","Defaults are evaluated once at definition time, so a mutable default is shared across calls."]]});
+tools:[["ค่า default ของ parameter","<code>def f(x, y=5)</code> ถ้าไม่ส่ง y มา จะใช้ 5 แทน ค่า default ถูกสร้าง<b>ครั้งเดียว</b>ตอนประกาศ def",String.raw`def hello(name="guest"):
+    return "Hi " + name
 
-/* ---------- L2 ---------- */
-L.push({id:"l2",t:"String & การจัดรูปแบบ",min:25,
-goal:"จัดการข้อความแบบที่ใช้ parse log / ข้อมูลจากเครื่องวัดได้คล่องโดยไม่ต้องพึ่ง library",
-body:`<p><b>Slicing</b> <code>s[start:stop:step]</code> — stop ไม่รวมตัวสุดท้าย, index ติดลบนับจากท้าย, <code>s[::-1]</code> คือกลับด้าน ใช้ได้กับ list และ tuple ด้วย</p>
-<p>เมธอดที่ใช้บ่อย: <code>strip()</code> <code>split()</code> <code>join()</code> <code>replace()</code> <code>startswith()</code> <code>lower()</code> <code>isdigit()</code> <code>isalnum()</code></p>
-<p><b>f-string</b> ใส่ format spec หลัง <code>:</code> เช่น <code>{v:.2f}</code> ทศนิยม 2 ตำแหน่ง, <code>{x:>6}</code> ชิดขวากว้าง 6, <code>{r:.1%}</code> เปอร์เซ็นต์, <code>{n:08b}</code> เลขฐานสอง 8 บิต (คุ้นมือคนทำ firmware)</p>
-<p>String เป็น immutable — การต่อด้วย <code>+=</code> ในลูปยาว ๆ สร้าง object ใหม่ทุกรอบ ให้เก็บใส่ list แล้ว <code>"".join(parts)</code> ทีเดียว</p>`,
+print(hello())        # Hi guest
+print(hello("Ake"))   # Hi Ake`],
+["list.append(x)","เพิ่ม x ต่อท้าย list (แก้ list เดิม)",String.raw`items = [1, 2]
+items.append(3)
+print(items)   # [1, 2, 3]`]],
+hints:["สาเหตุ: <code>bucket=[]</code> สร้าง list แค่ครั้งเดียวตอน def แล้วทุกการเรียกใช้ list ใบเดิมร่วมกัน","วิธีแก้มาตรฐาน: เปลี่ยน default เป็น <code>bucket=None</code> แล้วในฟังก์ชันเขียน <code>if bucket is None:</code> ตามด้วย <code>bucket = []</code>","ลบบรรทัด print ตัวอย่างด้านล่างออกได้ หรือจะเก็บไว้ก็ได้"],
+sol:String.raw`def add_item(item, bucket=None):
+    if bucket is None:
+        bucket = []      # สร้าง list ใหม่ทุกครั้งที่เรียก
+    bucket.append(item)
+    return bucket`,
+explain:["เปลี่ยน default เป็น <code>None</code> ซึ่งเป็น immutable จึงแชร์กันได้อย่างปลอดภัย","<code>if bucket is None: bucket = []</code> สร้าง list ใหม่ <b>ภายใน</b>ฟังก์ชัน จึงได้ใบใหม่ทุกครั้ง","ถ้าคนเรียกส่ง list ของตัวเองมา (เช่น b) จะไม่เข้า if และ append ลง list นั้นตามปกติ","บั๊กนี้เป็นคำถามสัมภาษณ์ Python ยอดฮิต ควรอธิบายสาเหตุได้"]}],
+iq:[["list กับ tuple ต่างกันอย่างไร","list แก้ไขได้ (mutable) ส่วน tuple แก้ไม่ได้ (immutable) tuple จึงใช้เป็น key ของ dict ได้ และเหมาะกับข้อมูลที่ไม่ควรเปลี่ยน เช่น พิกัด (x, y)","A list is mutable; a tuple is immutable, so it can be used as a dict key."],
+["== กับ is ต่างกันอย่างไร","== เทียบค่า, is เทียบว่าเป็นข้อมูลชิ้นเดียวกัน ใช้ is กับ None เท่านั้น","== compares values; is compares identity."],
+["ทำไม default argument เป็น list ถึงอันตราย","ค่า default ถูกสร้างครั้งเดียวตอน def ทุกการเรียกจึงแชร์ list เดียวกัน ให้ใช้ None แล้วสร้างใหม่ในฟังก์ชัน","Default values are created once, so a mutable default is shared across calls."]]});
+
+/* ================= L2 ================= */
+L.push({id:"l2",t:"String (ข้อความ)",min:40,
+goal:"ตัด แยก แปลง และจัดรูปแบบข้อความได้ — ทักษะที่ใช้ทุกครั้งที่ parse log หรือข้อมูลจากเครื่องวัด",
+body:`<h3>Index: ตำแหน่งของตัวอักษร</h3>
+<p>ตัวอักษรแต่ละตัวมีหมายเลขตำแหน่ง เริ่มที่ <b>0</b> (เหมือน array ใน C) และนับถอยหลังด้วยเลขติดลบได้ <code>-1</code> คือตัวสุดท้าย</p>
+<table><thead><tr><th>ตัวอักษร</th><th>P</th><th>A</th><th>S</th><th>S</th></tr></thead><tbody>
+<tr><td>index บวก</td><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><td>index ลบ</td><td>-4</td><td>-3</td><td>-2</td><td>-1</td></tr></tbody></table>
+
+<h3>Slicing: ตัดเป็นช่วง</h3>
+<p><code>s[start:stop]</code> ตัดตั้งแต่ start ถึง<b>ก่อน</b> stop (ไม่รวม stop) ถ้าเว้น start คือเริ่มจากต้น เว้น stop คือไปจนสุด และมี step ได้: <code>s[::-1]</code> คือเดินถอยหลังทีละ 1 = กลับด้าน</p>
+<pre class="mini"><code>s = "VBAT=3.30"
+s[0:4]    # 'VBAT'  (ตำแหน่ง 0,1,2,3)
+s[5:]     # '3.30'  (ตั้งแต่ 5 จนจบ)
+s[-2:]    # '30'    (2 ตัวท้าย)
+s[::-1]   # '03.3=TABV' (กลับด้าน)</code></pre>
+<p>slicing ใช้กับ list ได้แบบเดียวกันทุกประการ</p>
+
+<h3>เมธอดที่ใช้บ่อย</h3>
+<p><b>เมธอด</b>คือฟังก์ชันที่ติดมากับข้อมูล เรียกด้วยจุด เช่น <code>s.lower()</code> string เป็น immutable เมธอดจึง<b>คืนข้อความใหม่</b> ไม่ได้แก้ตัวเดิม</p>
+<table class="stack"><thead><tr><th>เมธอด</th><th>ทำอะไร</th><th>ตัวอย่าง → ผล</th></tr></thead><tbody>
+<tr><td><code>strip()</code></td><td>ตัดช่องว่างหัวท้าย</td><td><code>" ok ".strip()</code> → <code>'ok'</code></td></tr>
+<tr><td><code>split(sep)</code></td><td>แยกเป็น list ตามตัวคั่น</td><td><code>"a,b".split(",")</code> → <code>['a','b']</code></td></tr>
+<tr><td><code>sep.join(list)</code></td><td>ต่อ list เป็นข้อความ</td><td><code>"-".join(['a','b'])</code> → <code>'a-b'</code></td></tr>
+<tr><td><code>replace(a, b)</code></td><td>แทนที่ a ด้วย b</td><td><code>"3,3".replace(",", ".")</code> → <code>'3.3'</code></td></tr>
+<tr><td><code>lower()</code> / <code>upper()</code></td><td>ตัวเล็ก / ตัวใหญ่</td><td><code>"Pass".upper()</code> → <code>'PASS'</code></td></tr>
+<tr><td><code>startswith(x)</code></td><td>ขึ้นต้นด้วย x ไหม</td><td><code>"ERR42".startswith("ERR")</code> → <code>True</code></td></tr>
+<tr><td><code>isdigit()</code> / <code>isalnum()</code></td><td>เป็นตัวเลขล้วน / ตัวอักษรหรือตัวเลขล้วน</td><td><code>"a1".isalnum()</code> → <code>True</code></td></tr>
+<tr><td><code>x in s</code></td><td>มีคำว่า x อยู่ข้างในไหม</td><td><code>"ERR" in "E: ERR"</code> → <code>True</code></td></tr>
+</tbody></table>
+
+<h3>f-string: ใส่ค่าลงในข้อความ</h3>
+<p>ใส่ <code>f</code> หน้าเครื่องหมายคำพูด แล้วเอาตัวแปรใส่ใน <code>{ }</code> ต่อท้ายด้วย <code>:รูปแบบ</code> ได้ คล้าย printf ใน C</p>
+<pre class="mini"><code>v = 3.14159
+f"V = {v:.2f}"       # 'V = 3.14'  (ทศนิยม 2 ตำแหน่ง ~ %.2f)
+f"[{42:>5}]"         # '[   42]'   (ชิดขวา กว้าง 5)
+f"{0.256:.1%}"       # '25.6%'
+f"{5:08b}"           # '00000101' (เลขฐานสอง 8 บิต)</code></pre>`,
 demo:String.raw`line = "  TEMP=36.75,HR=72,SPO2=98  "
 s = line.strip()
-print(s[:4], s[-2:], s[::-1][:5])
+print(repr(s))            # repr แสดงเครื่องหมายคำพูดให้เห็นขอบ
+print(s[:4], s[-2:])
 
 parts = s.split(",")
-print(parts)
-kv = dict(p.split("=") for p in parts)
-print(kv)
+print(parts)              # ['TEMP=36.75', 'HR=72', 'SPO2=98']
 
-t = float(kv["TEMP"])
-print(f"Temp {t:.1f} C | HR {kv['HR']:>4} bpm | yield {0.256:.1%} | reg {5:08b}")
-print("-".join(["A", "B", "C"]), "HR" in s, s.lower().count("="))`,
+first = parts[0]
+key, value = first.split("=")   # แยกได้ 2 ส่วน เก็บลง 2 ตัวแปร
+print(key, value, float(value) + 1)
+
+print(f"Temp {float(value):.1f} C")
+print("-".join(["A", "B", "C"]), "HR" in s)`,
 ex:[
-{q:"เขียน <code>is_palindrome(s)</code> ไม่สนตัวพิมพ์เล็ก/ใหญ่ และข้ามตัวที่ไม่ใช่ตัวอักษรหรือตัวเลข",
+{q:"Palindrome (อ่านกลับหลังเหมือนเดิม)",
+task:`<b>ต้องทำอะไร</b>เขียน <code>is_palindrome(s)</code> คืน True ถ้าข้อความอ่านจากหน้าไปหลังและหลังไปหน้าเหมือนกัน โดย<b>ไม่สนตัวพิมพ์เล็ก/ใหญ่</b> และ<b>ข้ามตัวที่ไม่ใช่ตัวอักษรหรือตัวเลข</b> (เว้นวรรค จุลภาค ฯลฯ)<br>ตัวอย่าง: <code>"A man, a plan, a canal: Panama"</code> → True (เพราะเหลือ amanaplanacanalpanama), <code>"race a car"</code> → False`,
 starter:String.raw`def is_palindrome(s):
+    clean = ""             # เก็บเฉพาะตัวอักษร/ตัวเลข ตัวเล็กหมด
+    # ขั้นที่ 1: วนทีละตัวอักษรใน s
+    #            ถ้าเป็นตัวอักษรหรือตัวเลข ให้ต่อ (ตัวเล็ก) เข้า clean
+    # ขั้นที่ 2: return ว่า clean เท่ากับ clean กลับด้านไหม
     pass`,
 test:String.raw`assert is_palindrome("A man, a plan, a canal: Panama") is True
 assert is_palindrome("race a car") is False
 assert is_palindrome("") is True
 assert is_palindrome("No 'x' in Nixon") is True`,
+tools:[["for ตัวอักษร in ข้อความ","วนลูปทีละตัวอักษร",String.raw`for ch in "AB1":
+    print(ch)`],
+["ch.isalnum()","True ถ้าเป็นตัวอักษรหรือตัวเลข",String.raw`print("a".isalnum(), "7".isalnum(), ",".isalnum(), " ".isalnum())`],
+["ch.lower()","แปลงเป็นตัวพิมพ์เล็ก",String.raw`print("PaNaMa".lower())`],
+["+= กับข้อความ","ต่อข้อความเพิ่มท้าย",String.raw`text = ""
+text += "a"
+text += "b"
+print(text)   # ab`],
+["s[::-1]","กลับด้านข้อความ",String.raw`print("abc"[::-1])   # cba`]],
+hints:["เริ่มด้วย <code>for ch in s:</code> แล้วข้างใน <code>if ch.isalnum():</code>","ใน if ให้เขียน <code>clean += ch.lower()</code> (ระวังย่อหน้า: for 4 ช่อง, if 8 ช่อง, บรรทัดใน if 12 ช่อง)","หลังจบลูป (ย่อหน้ากลับมา 4 ช่อง) เขียน <code>return clean == clean[::-1]</code>"],
 sol:String.raw`def is_palindrome(s):
-    clean = [c.lower() for c in s if c.isalnum()]
-    return clean == clean[::-1]`},
-{q:"เขียน <code>parse_kv(line, sep=\";\")</code> แปลง <code>\"a=1; b = 2;;\"</code> เป็น <code>{'a': '1', 'b': '2'}</code> — ตัดช่องว่าง ข้ามส่วนที่ว่าง และ value อาจมี <code>=</code> อยู่ข้างใน",
+    clean = ""
+    for ch in s:
+        if ch.isalnum():
+            clean += ch.lower()
+    return clean == clean[::-1]`,
+explain:["<code>clean = \"\"</code> เตรียมข้อความว่างไว้เก็บตัวอักษรที่ผ่านการกรอง","<code>for ch in s:</code> หยิบตัวอักษรทีละตัวมาไว้ในตัวแปร ch","<code>if ch.isalnum():</code> เก็บเฉพาะตัวอักษรหรือตัวเลข ทิ้งเว้นวรรคและเครื่องหมาย","<code>clean += ch.lower()</code> ต่อท้ายแบบตัวเล็ก เพื่อไม่ให้ A กับ a ต่างกัน","<code>return clean == clean[::-1]</code> เทียบกับตัวกลับด้าน ได้ True/False","เวอร์ชันสั้น (ใช้ comprehension ในบทที่ 3): <code>clean = [c.lower() for c in s if c.isalnum()]</code>"]},
+{q:"แปลงข้อความ key=value เป็น dict",
+task:`<b>ต้องทำอะไร</b>เขียน <code>parse_kv(line, sep=";")</code> รับข้อความแบบ <code>"a=1; b = 2;;"</code> แล้วคืน dict <code>{"a": "1", "b": "2"}</code><br>กติกา: แยกแต่ละคู่ด้วย sep, ตัดช่องว่างทั้ง key และ value, ข้ามส่วนที่ว่าง, และแยกที่ <code>=</code> <b>ตัวแรกเท่านั้น</b> (<code>"URL=x=y"</code> → <code>{"URL": "x=y"}</code>)`,
 starter:String.raw`def parse_kv(line, sep=";"):
-    pass`,
+    out = {}                      # dict ว่างไว้เก็บผล
+    # ขั้นที่ 1: แยก line ด้วย sep แล้ววนทีละส่วน
+    # ขั้นที่ 2: ถ้าส่วนนั้นว่าง (หลัง strip) ให้ข้าม
+    # ขั้นที่ 3: แยกส่วนนั้นที่ "=" ตัวแรก ได้ key กับ value
+    # ขั้นที่ 4: เก็บ out[key ที่ strip แล้ว] = value ที่ strip แล้ว
+    return out`,
 test:String.raw`assert parse_kv("a=1; b = 2;;") == {"a": "1", "b": "2"}
 assert parse_kv("URL=x=y") == {"URL": "x=y"}, "แยกที่ = ตัวแรกเท่านั้น"
 assert parse_kv("") == {}
 assert parse_kv("A=1,B=2", sep=",") == {"A": "1", "B": "2"}`,
+tools:[["s.split(sep)","แยกข้อความเป็น list ตามตัวคั่น",String.raw`print("a=1;b=2;".split(";"))   # ['a=1', 'b=2', '']`],
+["s.split(\"=\", 1)","ตัวเลข 1 คือแยกได้มากสุด 1 ครั้ง ได้ไม่เกิน 2 ส่วน",String.raw`print("URL=x=y".split("="))      # ['URL', 'x', 'y']
+print("URL=x=y".split("=", 1))   # ['URL', 'x=y']`],
+["แตก list ใส่หลายตัวแปร","ถ้า list มี 2 ตัว เขียน <code>a, b = list</code> ได้เลย",String.raw`key, value = ["volt", "3.3"]
+print(key)
+print(value)`],
+["dict[key] = value","เพิ่มหรือแก้ค่าใน dict",String.raw`d = {}
+d["volt"] = "3.3"
+print(d)`],
+["continue","ข้ามไปรอบถัดไปของลูปทันที",String.raw`for x in [1, 0, 2]:
+    if x == 0:
+        continue
+    print(x)   # 1, 2`]],
+hints:["ขั้นที่ 1: <code>for part in line.split(sep):</code>","ขั้นที่ 2: <code>if part.strip() == \"\":</code> แล้ว <code>continue</code>","ขั้นที่ 3–4: <code>key, value = part.split(\"=\", 1)</code> แล้ว <code>out[key.strip()] = value.strip()</code>"],
 sol:String.raw`def parse_kv(line, sep=";"):
     out = {}
     for part in line.split(sep):
-        if not part.strip():
+        if part.strip() == "":
             continue
-        key, value = part.split("=", 1)   # maxsplit=1
+        key, value = part.split("=", 1)
         out[key.strip()] = value.strip()
-    return out`}],
-iq:[
-["ทำไมไม่ควรต่อ string ด้วย += ในลูป","string เป็น immutable ทุก += สร้าง object ใหม่และ copy ข้อมูลเดิม รวมแล้วอาจเป็น O(n²) ใช้ list + join เป็น O(n)","Strings are immutable, so repeated += copies each time; collect parts and join once."],
-["กลับด้าน string ทำอย่างไร","s[::-1] หรือ \"\".join(reversed(s))","Use slicing with a step of -1: s[::-1]."]]});
+    return out`,
+explain:["<code>line.split(sep)</code> กับ <code>\"a=1; b = 2;;\"</code> ได้ <code>['a=1', ' b = 2', '', '']</code>","สองส่วนสุดท้ายว่าง จึงโดน <code>continue</code> ข้ามไป","<code>part.split(\"=\", 1)</code> แยกเป็น 2 ส่วนเสมอ แม้ value จะมี = อยู่ข้างใน","<code>key.strip()</code> และ <code>value.strip()</code> ตัดช่องว่าง แล้วเก็บลง dict","ถ้า line ว่าง ลูปไม่มีอะไรให้เก็บ จึงคืน dict ว่าง <code>{}</code>"]}],
+iq:[["ทำไมไม่ควรต่อ string ด้วย += ในลูปยาว ๆ","string แก้ไม่ได้ ทุก += สร้างข้อความใหม่และ copy ของเดิม ถ้าข้อมูลเยอะจะช้า ให้เก็บใส่ list แล้วใช้ \"\".join() ทีเดียว","Strings are immutable, so += copies each time; collect parts in a list and join once."],
+["กลับด้าน string ทำอย่างไร","s[::-1]","Use slicing with a step of -1."]]});
 
-/* ---------- L3 ---------- */
-L.push({id:"l3",t:"list · tuple · dict · set",min:35,
-goal:"เลือกโครงสร้างข้อมูลให้ถูกงาน และบอก Big-O ได้ — คำถามนี้มาแทบทุกรอบ coding",
-body:`<p><b>Big-O</b> คือการบอกว่า “ถ้าข้อมูลโตขึ้น n เท่า เวลาโตขึ้นแบบไหน” เช่น O(1) คงที่, O(n) โตตามจำนวนข้อมูล</p>
-<table class="stack"><thead><tr><th>ชนิด</th><th>ใช้เมื่อ</th><th>ค้น x in …</th><th>จุดสำคัญ</th></tr></thead><tbody>
-<tr><td><code>list</code></td><td>ข้อมูลเรียงลำดับ แก้ไขได้</td><td>O(n)</td><td>append/pop ท้าย O(1), insert/pop หัว O(n)</td></tr>
-<tr><td><code>tuple</code></td><td>ข้อมูลคงที่ / คืนหลายค่า</td><td>O(n)</td><td>hashable → เป็น key ได้</td></tr>
-<tr><td><code>dict</code></td><td>จับคู่ key → value</td><td>O(1) เฉลี่ย</td><td>เรียงตามลำดับที่ใส่ (3.7+), key ต้อง hashable</td></tr>
-<tr><td><code>set</code></td><td>ของไม่ซ้ำ / เช็คว่ามีไหม</td><td>O(1) เฉลี่ย</td><td>ไม่มีลำดับ, มี <code>| &amp; -</code></td></tr>
+/* ================= L3 ================= */
+L.push({id:"l3",t:"list · tuple · dict · set",min:50,
+goal:"รู้ว่าโครงสร้างข้อมูลแต่ละแบบใช้ตอนไหน และอธิบาย Big-O ง่าย ๆ ได้ — มาแทบทุกรอบสัมภาษณ์ coding",
+body:`<h3>list — รายการเรียงลำดับ แก้ไขได้</h3>
+<pre class="mini"><code>v = [3.3, 3.1, 3.4]
+v[0]            # 3.3   (ตัวแรก)
+v[-1]           # 3.4   (ตัวสุดท้าย)
+v.append(3.2)   # เพิ่มท้าย -> [3.3, 3.1, 3.4, 3.2]
+v.pop()         # เอาตัวท้ายออก และคืนค่านั้น
+len(v)          # จำนวนสมาชิก
+3.1 in v        # มีไหม -> True</code></pre>
+<h3>tuple — เหมือน list แต่แก้ไม่ได้</h3>
+<pre class="mini"><code>point = (10, 20)    # ใช้วงเล็บกลม
+x, y = point        # แตกค่าออกมา</code></pre>
+<p>ใช้กับข้อมูลที่ไม่ควรเปลี่ยน และใช้เป็น key ของ dict ได้ (list ใช้ไม่ได้)</p>
+<h3>dict — จับคู่ key → value</h3>
+<p>เหมือนตารางค้นหา: ใส่ “ชื่อ” แล้วได้ “ค่า” ทันที ไม่ต้องไล่หา</p>
+<pre class="mini"><code>spec = {"low": 3.2, "high": 3.4}
+spec["low"]               # 3.2
+spec["unit"] = "V"        # เพิ่ม key ใหม่
+"low" in spec             # มี key นี้ไหม -> True
+spec.get("max", 0)        # ถ้าไม่มี key ให้ค่า 0 แทน (ไม่ error)
+for k, v in spec.items(): # วนทั้ง key และ value
+    print(k, v)</code></pre>
+<h3>set — กลุ่มของที่ไม่ซ้ำ</h3>
+<pre class="mini"><code>s = set()          # set ว่าง (ห้ามเขียน {} เพราะนั่นคือ dict ว่าง)
+s.add(72); s.add(72)
+s                  # {72}  ของซ้ำถูกตัดทิ้ง
+72 in s            # True  เช็กเร็วมาก</code></pre>
+
+<h3>Big-O แบบเข้าใจง่าย</h3>
+<p><b>Big-O</b> บอกว่า “ถ้าข้อมูลมากขึ้น งานจะช้าลงแบบไหน” โดย n คือจำนวนข้อมูล</p>
+<ul><li><b>O(1)</b> — เร็วเท่าเดิมเสมอ ไม่ว่าข้อมูลมากแค่ไหน เหมือนเปิดหนังสือไปหน้าที่รู้เลขอยู่แล้ว</li>
+<li><b>O(n)</b> — ข้อมูลมากขึ้น 10 เท่า ช้าลง 10 เท่า เหมือนไล่หาชื่อในรายชื่อที่ไม่ได้เรียงทีละบรรทัด</li>
+<li><b>O(n²)</b> — ข้อมูลมากขึ้น 10 เท่า ช้าลง 100 เท่า มักเกิดจากลูปซ้อนลูป</li></ul>
+<table class="stack"><thead><tr><th>ชนิด</th><th>ใช้เมื่อ</th><th><code>x in …</code></th><th>จุดสำคัญ</th></tr></thead><tbody>
+<tr><td><code>list</code></td><td>ข้อมูลเรียงลำดับ</td><td>O(n) ไล่ทีละตัว</td><td>append/pop ท้ายเร็ว O(1)</td></tr>
+<tr><td><code>tuple</code></td><td>ข้อมูลคงที่</td><td>O(n)</td><td>ใช้เป็น key ได้</td></tr>
+<tr><td><code>dict</code></td><td>ค้นหาด้วยชื่อ</td><td>O(1)</td><td>ใช้ hash table</td></tr>
+<tr><td><code>set</code></td><td>ของไม่ซ้ำ / เช็กว่ามีไหม</td><td>O(1)</td><td>ไม่มีลำดับ</td></tr>
 </tbody></table>
-<p><b>Comprehension</b> คือการสร้าง list/dict/set ในบรรทัดเดียว: <code>[f(x) for x in xs if cond]</code>, <code>{k: v for ...}</code>, <code>{x for ...}</code></p>
-<p>แพทเทิร์นสำคัญ: เมื่อโจทย์บอกว่า “หาให้เร็ว” หรือ “เคยเห็นหรือยัง” → คิดถึง <b>dict/set</b> เพื่อเปลี่ยน O(n²) เป็น O(n)</p>`,
+
+<h3>Comprehension — สร้าง list ในบรรทัดเดียว</h3>
+<p>สองแบบนี้ได้ผลเหมือนกัน แบบล่างสั้นกว่า และเจอบ่อยในโค้ดจริง</p>
+<pre class="mini"><code>high = []
+for r in readings:
+    if r &gt; 72:
+        high.append(r * 2)
+
+high = [r * 2 for r in readings if r &gt; 72]   # [สิ่งที่เก็บ for ตัวแปร in ข้อมูล if เงื่อนไข]</code></pre>`,
 demo:String.raw`readings = [72, 75, 72, 80, 75, 72]
-uniq = set(readings)
-counts = {}
+
+uniq = set(readings)              # ตัดตัวซ้ำ
+print("ไม่ซ้ำ:", uniq)
+
+counts = {}                       # นับว่าแต่ละค่าเจอกี่ครั้ง
 for r in readings:
     counts[r] = counts.get(r, 0) + 1
-print(uniq, counts)
+print("นับ:", counts)
 
-squares = [r * r for r in readings if r > 72]
-lookup = {name: i for i, name in enumerate(["ch0", "ch1", "ch2"])}
-print(squares, lookup)
+doubled = [r * 2 for r in readings if r > 72]
+print("comprehension:", doubled)
 
-point = (10, 20)          # tuple เปลี่ยนไม่ได้ -> ใช้เป็น key ได้
-grid = {point: "PASS"}
-print(grid[(10, 20)])
+for i, name in enumerate(["ch0", "ch1"]):   # enumerate ให้ทั้งลำดับและค่า
+    print(i, name)
 
-print(80 in uniq)         # O(1) เฉลี่ย
-print(80 in readings)     # O(n) ไล่ทีละตัว
-print({1, 2, 3} & {2, 3, 4}, {1, 2} | {5})`,
+grid = {(10, 20): "PASS"}         # tuple เป็น key ได้
+print(grid[(10, 20)])`,
 ex:[
-{q:"เขียน <code>first_duplicate(nums)</code> คืนค่าตัวแรกที่ “เจอซ้ำ” ระหว่างไล่จากซ้าย (ถ้าไม่มีคืน <code>None</code>) ให้ได้ O(n)",
+{q:"หาตัวที่ซ้ำตัวแรก",
+task:`<b>ต้องทำอะไร</b>เขียน <code>first_duplicate(nums)</code> ไล่ list จากซ้ายไปขวา แล้วคืนค่าตัวแรกที่ “เคยเจอมาก่อนแล้ว” ถ้าไม่มีตัวซ้ำเลยคืน <code>None</code><br>ตัวอย่าง: <code>[3, 1, 4, 1, 5, 3]</code> → <code>1</code> (ไล่ไปเจอ 1 ซ้ำที่ตำแหน่ง 3 ก่อนเจอ 3 ซ้ำที่ตำแหน่ง 5), <code>[1, 2, 3]</code> → <code>None</code>`,
 starter:String.raw`def first_duplicate(nums):
+    seen = set()        # เก็บค่าที่เคยเห็นแล้ว
+    # วนทีละตัวใน nums:
+    #   ถ้าตัวนี้อยู่ใน seen แล้ว -> return ตัวนี้เลย
+    #   ไม่งั้น -> เพิ่มตัวนี้เข้า seen
+    # จบลูปแล้วยังไม่เจอ -> return None
     pass`,
 test:String.raw`assert first_duplicate([3, 1, 4, 1, 5, 3]) == 1
 assert first_duplicate([1, 2, 3]) is None
 assert first_duplicate([]) is None
 assert first_duplicate([2, 2]) == 2`,
+tools:[["set() / .add(x)","สร้าง set ว่าง และเพิ่มค่า",String.raw`seen = set()
+seen.add(5)
+print(seen)`],
+["x in set","เช็กว่ามี x ใน set ไหม เร็วมาก O(1)",String.raw`seen = {1, 4}
+print(4 in seen, 9 in seen)`],
+["return None","คืน “ไม่มีค่า” บอกว่าหาไม่เจอ",String.raw`def find(x):
+    return None
+
+print(find(1))`]],
+hints:["<code>for n in nums:</code> แล้วข้างในเริ่มด้วย <code>if n in seen:</code> ตามด้วย <code>return n</code>","ถ้าไม่เข้า if ให้ <code>seen.add(n)</code> (อยู่ในลูป แต่ไม่อยู่ใน if)","<code>return None</code> ต้องอยู่<b>นอกลูป</b> (ย่อหน้า 4 ช่องเท่ากับ for)"],
 sol:String.raw`def first_duplicate(nums):
     seen = set()
     for n in nums:
-        if n in seen:        # O(1)
+        if n in seen:
             return n
         seen.add(n)
-    return None
-# เวลา O(n), หน่วยความจำ O(n)`},
-{q:"โจทย์คลาสสิก <b>Two Sum</b>: <code>two_sum(nums, target)</code> คืน tuple index <code>(i, j)</code> ที่ <code>nums[i] + nums[j] == target</code> (i &lt; j) ไม่มีคืน <code>None</code> — ทำให้ได้ O(n)",
+    return None`,
+explain:["<code>seen</code> จำทุกค่าที่ผ่านมาแล้ว","ทุกรอบเช็กก่อนว่า n เคยเห็นไหม ถ้าเคย นี่คือตัวซ้ำตัวแรก return ทันที","ถ้ายังไม่เคย ก็บันทึกลง seen แล้วไปตัวถัดไป","ถ้าวนครบโดยไม่ return แปลว่าไม่มีตัวซ้ำ จึงคืน None","Big-O: วนรอบเดียว และเช็ก set เป็น O(1) รวมเป็น O(n) ถ้าใช้ list แทน set จะกลายเป็น O(n²)"]},
+{q:"Two Sum (โจทย์สัมภาษณ์คลาสสิก)",
+task:`<b>ต้องทำอะไร</b>เขียน <code>two_sum(nums, target)</code> หาตัวเลข 2 ตัวใน list ที่บวกกันได้ target แล้วคืน<b>ตำแหน่ง (index)</b> ของทั้งสองเป็น tuple <code>(i, j)</code> โดย i &lt; j ถ้าไม่มีคืน <code>None</code><br>ตัวอย่าง: <code>two_sum([2, 7, 11, 15], 9)</code> → <code>(0, 1)</code> เพราะ nums[0] + nums[1] = 2 + 7 = 9`,
 starter:String.raw`def two_sum(nums, target):
+    # วิธีง่าย (ทำก่อน): ลองทุกคู่ด้วยลูปซ้อนลูป
+    # วิธีเร็ว (โบนัส): ใช้ dict จำค่าที่เคยเห็น
     pass`,
 test:String.raw`assert two_sum([2, 7, 11, 15], 9) == (0, 1)
 assert two_sum([3, 2, 4], 6) == (1, 2)
 assert two_sum([3, 3], 6) == (0, 1)
 assert two_sum([1, 2], 10) is None`,
-sol:String.raw`def two_sum(nums, target):
-    index = {}                       # value -> index ที่เคยเห็น
+tools:[["range(a, b)","ลำดับตัวเลข a ถึง b-1 ใช้วนตาม index",String.raw`print(list(range(0, 4)))   # [0, 1, 2, 3]
+print(list(range(2, 4)))   # [2, 3]`],
+["ลูปซ้อน (คู่ i, j)","ให้ j เริ่มที่ i+1 จะได้ทุกคู่ที่ i < j ไม่ซ้ำกัน",String.raw`n = 3
+for i in range(n):
+    for j in range(i + 1, n):
+        print(i, j)`],
+["enumerate(list)","วนได้ทั้ง index และค่า",String.raw`for i, v in enumerate([2, 7, 11]):
+    print(i, v)`],
+["tuple (i, j)","คืนสองค่าเป็นคู่",String.raw`def pair():
+    return (0, 1)
+
+print(pair())`]],
+hints:["วิธีง่าย: <code>for i in range(len(nums)):</code> แล้วข้างใน <code>for j in range(i + 1, len(nums)):</code>","ในลูปใน: <code>if nums[i] + nums[j] == target:</code> แล้ว <code>return (i, j)</code> และนอกลูปทั้งหมด <code>return None</code> — วิธีนี้ผ่าน test แล้ว แต่เป็น O(n²)","วิธีเร็ว O(n): สำหรับแต่ละตัว n ให้คิดว่า “ต้องการอีกตัวเท่าไหร่” คือ <code>target - n</code> ถ้าเคยเห็นค่านั้นใน dict ก็เจอคู่แล้ว ดูเฉลยเพื่อเทียบสองวิธี"],
+sol:String.raw`# วิธีที่ 1: ลองทุกคู่ O(n^2) — เข้าใจง่าย
+def two_sum_simple(nums, target):
+    for i in range(len(nums)):
+        for j in range(i + 1, len(nums)):
+            if nums[i] + nums[j] == target:
+                return (i, j)
+    return None
+
+# วิธีที่ 2: ใช้ dict O(n) — คำตอบที่ผู้สัมภาษณ์อยากเห็น
+def two_sum(nums, target):
+    index = {}                      # ค่า -> index ที่เคยเห็น
     for j, n in enumerate(nums):
-        need = target - n
+        need = target - n           # ต้องการอีกตัวเท่าไหร่
         if need in index:
             return (index[need], j)
         index[n] = j
-    return None
-# brute force 2 ลูปซ้อนคือ O(n^2); ใช้ dict เหลือ O(n)`}],
-iq:[
-["ทำไม dict/set ค้นหาได้ O(1)","ใช้ hash table: แปลง key เป็น hash แล้วกระโดดไปช่องนั้นเลย ไม่ต้องไล่ทั้งก้อน (กรณีแย่สุดที่ hash ชนกันเยอะเป็น O(n) แต่เกิดยาก)","They are hash tables, so lookup is O(1) on average."],
-["อะไรใช้เป็น key ของ dict ได้","object ที่ hashable คือ immutable เช่น int, str, tuple (ที่ข้างในเป็น immutable) — list และ dict ใช้ไม่ได้","Any hashable object — typically immutable types like int, str, or tuple."]]});
+    return None`,
+explain:["วิธีที่ 1 ลองทุกคู่ (i, j) ถ้ามี 1,000 ตัวต้องลองประมาณ 500,000 คู่","วิธีที่ 2 วนรอบเดียว ที่ตัวที่ j ถามว่า “target − n เคยเห็นหรือยัง” ถ้าเคย ตำแหน่งของมันคือ <code>index[need]</code>","ตัวอย่าง [2, 7], target 9: รอบแรก n=2 ต้องการ 7 ยังไม่เคยเห็น จึงจด {2: 0} รอบสอง n=7 ต้องการ 2 เคยเห็นที่ index 0 จึงคืน (0, 1)","ตอนสัมภาษณ์ ให้พูดวิธีที่ 1 ก่อนพร้อมบอกว่าเป็น O(n²) แล้วค่อยปรับเป็นวิธีที่ 2"]}],
+iq:[["ทำไม dict/set ค้นหาได้ O(1)","ใช้ hash table: แปลง key เป็นตัวเลข (hash) แล้วกระโดดไปช่องนั้นเลย ไม่ต้องไล่ทั้งก้อน","They are hash tables, so lookup is O(1) on average."],
+["อะไรใช้เป็น key ของ dict ได้","ข้อมูลที่แก้ไม่ได้ (hashable) เช่น int, str, tuple ส่วน list และ dict ใช้ไม่ได้","Any hashable object, typically immutable types like int, str or tuple."]]});
 
-/* ---------- L4 ---------- */
-L.push({id:"l4",t:"Control flow & ฟังก์ชัน",min:30,
-goal:"เขียนฟังก์ชันที่ใช้ซ้ำได้ เข้าใจ *args/**kwargs และ scope",
-body:`<p><b>Arguments:</b> <code>def f(a, b=2, *args, c, **kwargs)</code> — <code>*args</code> รับ positional ที่เหลือเป็น tuple, <code>**kwargs</code> รับ keyword ที่เหลือเป็น dict, ตัวแปรหลัง <code>*</code> ต้องส่งแบบระบุชื่อ (keyword-only)</p>
-<p><b>Scope (LEGB):</b> Python หาชื่อตามลำดับ Local → Enclosing → Global → Built-in อ่านตัวแปร global ได้ แต่ถ้าจะ <i>กำหนดค่าใหม่</i> ต้องประกาศ <code>global</code> (ควรเลี่ยง)</p>
-<p><b>for…else:</b> บล็อก <code>else</code> ทำงานเมื่อวนครบโดยไม่เจอ <code>break</code> — เหมาะกับ “หาแล้วไม่เจอ”</p>
-<p>ฟังก์ชันคืนหลายค่าได้ (จริง ๆ คือคืน tuple) และ <code>lambda</code> คือฟังก์ชันสั้นบรรทัดเดียว ใช้คู่กับ <code>sorted</code>, <code>map</code></p>`,
-demo:String.raw`def stats(*values, ndigits=2):
-    n = len(values)
-    mean = sum(values) / n
-    var = sum((v - mean) ** 2 for v in values) / (n - 1)   # sample variance
-    return round(mean, ndigits), round(var ** 0.5, ndigits)
+/* ================= L4 ================= */
+L.push({id:"l4",t:"if · loop · ฟังก์ชัน",min:45,
+goal:"ควบคุมการทำงานด้วย if และลูป และเขียนฟังก์ชันที่รับค่าได้หลายแบบ",
+body:`<h3>if / elif / else</h3>
+<p><code>elif</code> ย่อมาจาก “else if” Python ตรวจจากบนลงล่าง เจอเงื่อนไขแรกที่จริงแล้วทำบล็อกนั้นบล็อกเดียว</p>
+<pre class="mini"><code>if v &lt; 3.2:
+    result = "LOW"
+elif v &gt; 3.4:
+    result = "HIGH"
+else:
+    result = "PASS"</code></pre>
+<h3>for กับ range()</h3>
+<p><code>for x in ข้อมูล:</code> วนทีละตัวในข้อมูล ถ้าอยากวนตามตัวเลขใช้ <code>range</code></p>
+<pre class="mini"><code>range(5)          # 0, 1, 2, 3, 4      (ไม่รวม 5)
+range(1, 6)       # 1, 2, 3, 4, 5
+range(0, 10, 2)   # 0, 2, 4, 6, 8      (ทีละ 2)</code></pre>
+<p>ใน C เขียน <code>for (i = 1; i &lt;= n; i++)</code> ใน Python เขียน <code>for i in range(1, n + 1):</code></p>
+<h3>while, break, continue</h3>
+<p><code>while เงื่อนไข:</code> วนไปเรื่อย ๆ จนเงื่อนไขเป็นเท็จ, <code>break</code> ออกจากลูปทันที, <code>continue</code> ข้ามไปรอบถัดไป</p>
+<p><code>for … else</code> เป็นของแปลกของ Python: บล็อก else ทำงานเมื่อวนครบโดย<b>ไม่เจอ break</b> เหมาะกับ “หาแล้วไม่เจอ”</p>
+<h3>เครื่องหมาย % (หารเอาเศษ)</h3>
+<p><code>10 % 3</code> ได้ <code>1</code> ใช้เช็กการหารลงตัว: <code>n % 3 == 0</code> แปลว่า n หาร 3 ลงตัว (เหมือนใน C)</p>
+<h3>รับ argument แบบต่าง ๆ</h3>
+<pre class="mini"><code>def measure(ch, gain=1.0):      # gain มีค่า default
+    ...
+measure(0)                      # ใช้ gain = 1.0
+measure(0, gain=2.0)            # ส่งแบบระบุชื่อ อ่านง่าย
 
-m, sd = stats(3.30, 3.28, 3.31, 3.29)
-print(m, sd)
+def total(*values):             # *values รับกี่ตัวก็ได้ เก็บเป็น tuple
+    return sum(values)
+total(1, 2, 3)                  # 6
 
-def log(msg, **meta):
-    tags = " ".join(f"{k}={v}" for k, v in meta.items())
-    print(f"[{msg}] {tags}")
+def log(msg, **meta):           # **meta รับแบบระบุชื่อกี่ตัวก็ได้ เก็บเป็น dict
+    print(msg, meta)
+log("TEST", dut=7, result="PASS")</code></pre>
+<h3>Scope: ตัวแปรในฟังก์ชันอยู่ได้แค่ในฟังก์ชัน</h3>
+<p>ตัวแปรที่สร้างในฟังก์ชันจะหายไปเมื่อฟังก์ชันจบ ฟังก์ชันอ่านตัวแปรข้างนอกได้ แต่ถ้าจะ<b>เปลี่ยนค่า</b>ตัวแปรข้างนอกต้องประกาศ <code>global</code> ซึ่งควรเลี่ยง ใช้ return แทนดีกว่า</p>`,
+demo:String.raw`def grade(v, low=3.2, high=3.4):
+    if v < low:
+        return "LOW"
+    elif v > high:
+        return "HIGH"
+    else:
+        return "PASS"
 
-log("TEST", dut=7, result="PASS")
+for v in [3.1, 3.3, 3.5]:
+    print(v, grade(v))
+
+print(grade(3.5, high=3.6))   # ส่ง high แบบระบุชื่อ
 
 for v in [3.3, 3.1, 3.4]:
     if v < 3.2:
@@ -305,17 +654,30 @@ for v in [3.3, 3.1, 3.4]:
 else:
     print("all pass")
 
-limit = 3.2
-def check(v):
-    return "PASS" if v >= limit else "FAIL"   # อ่าน global ได้
-print(list(map(check, [3.3, 3.1])))`,
+for i in range(1, 6):
+    print(i, i % 2 == 0)      # เลขคู่ไหม`,
 ex:[
-{q:"<b>FizzBuzz</b>: <code>fizzbuzz(n)</code> คืน list ของ string 1..n — หาร 3 ลงตัวเป็น \"Fizz\", 5 เป็น \"Buzz\", ทั้งคู่เป็น \"FizzBuzz\"",
+{q:"FizzBuzz",
+task:`<b>ต้องทำอะไร</b>เขียน <code>fizzbuzz(n)</code> คืน <b>list ของข้อความ</b> ตั้งแต่ 1 ถึง n ตามกติกา: หาร 3 และ 5 ลงตัว → <code>"FizzBuzz"</code>, หาร 3 ลงตัว → <code>"Fizz"</code>, หาร 5 ลงตัว → <code>"Buzz"</code>, นอกนั้นเป็นตัวเลขแบบข้อความ เช่น <code>"1"</code><br>ตัวอย่าง: <code>fizzbuzz(5)</code> → <code>["1", "2", "Fizz", "4", "Buzz"]</code>`,
 starter:String.raw`def fizzbuzz(n):
-    pass`,
+    out = []
+    # วน i ตั้งแต่ 1 ถึง n (รวม n)
+    #   เช็ก "หาร 15 ลงตัว" ก่อน แล้วค่อย 3, แล้วค่อย 5
+    #   append ข้อความที่ได้ลง out
+    return out`,
 test:String.raw`assert fizzbuzz(5) == ["1", "2", "Fizz", "4", "Buzz"]
 assert fizzbuzz(15)[-1] == "FizzBuzz"
 assert fizzbuzz(0) == []`,
+tools:[["range(1, n + 1)","1 ถึง n รวม n",String.raw`print(list(range(1, 6)))`],
+["% (เศษ)","i % 3 == 0 แปลว่าหาร 3 ลงตัว",String.raw`for i in [3, 4, 15]:
+    print(i, i % 3 == 0, i % 5 == 0)`],
+["str(i)","แปลงตัวเลขเป็นข้อความ",String.raw`print(str(7) + "!")`],
+["if / elif / else","เลือกทำได้ทางเดียว ตรวจจากบนลงล่าง",String.raw`x = 15
+if x % 15 == 0:
+    print("both")
+elif x % 3 == 0:
+    print("three")`]],
+hints:["<code>for i in range(1, n + 1):</code>","ทำไมต้องเช็ก 15 ก่อน: ถ้าเช็ก 3 ก่อน 15 จะเข้า “Fizz” แล้วไม่ได้ไปถึง “FizzBuzz”","ใน else ให้ <code>out.append(str(i))</code> เพราะต้องเป็นข้อความ ไม่ใช่ตัวเลข"],
 sol:String.raw`def fizzbuzz(n):
     out = []
     for i in range(1, n + 1):
@@ -327,12 +689,21 @@ sol:String.raw`def fizzbuzz(n):
             out.append("Buzz")
         else:
             out.append(str(i))
-    return out`},
-{q:"เขียน <code>classify(values, low, high)</code> นับจำนวนค่าที่ต่ำกว่า spec, อยู่ใน spec (รวมขอบ), และเกิน spec คืน <code>{\"LOW\":…, \"PASS\":…, \"HIGH\":…}</code>",
+    return out`,
+explain:["<code>range(1, n + 1)</code> ให้ 1..n เพราะ range ไม่รวมตัวท้าย","หารทั้ง 3 และ 5 ลงตัว เท่ากับหาร 15 ลงตัว จึงเช็กก่อน","<code>elif</code> ทำให้แต่ละรอบเข้าได้แค่ทางเดียว","<code>str(i)</code> แปลง 1 เป็น \"1\" ให้ตรงกับที่โจทย์ต้องการ","ถ้า n = 0 ลูปไม่ทำงานเลย จึงคืน list ว่าง"]},
+{q:"นับผลตาม spec",
+task:`<b>ต้องทำอะไร</b>เขียน <code>classify(values, low, high)</code> นับว่ามีกี่ค่าที่ต่ำกว่า low, อยู่ใน spec (รวมขอบ), และสูงกว่า high แล้วคืน dict <code>{"LOW": …, "PASS": …, "HIGH": …}</code><br>ตัวอย่าง: <code>classify([3.1, 3.2, 3.3, 3.4, 3.5], 3.2, 3.4)</code> → <code>{"LOW": 1, "PASS": 3, "HIGH": 1}</code>`,
 starter:String.raw`def classify(values, low, high):
-    pass`,
+    result = {"LOW": 0, "PASS": 0, "HIGH": 0}   # ตัวนับเริ่มที่ 0
+    # วนทีละค่าใน values แล้วเพิ่มตัวนับที่ถูกต้องขึ้น 1
+    return result`,
 test:String.raw`assert classify([3.1, 3.2, 3.3, 3.4, 3.5], 3.2, 3.4) == {"LOW": 1, "PASS": 3, "HIGH": 1}
 assert classify([], 0, 1) == {"LOW": 0, "PASS": 0, "HIGH": 0}`,
+tools:[["dict[key] += 1","เพิ่มค่าตัวนับใน dict ขึ้น 1",String.raw`count = {"PASS": 0}
+count["PASS"] += 1
+count["PASS"] += 1
+print(count)`]],
+hints:["<code>for v in values:</code>","ข้างในใช้ <code>if v &lt; low:</code> → <code>result[\"LOW\"] += 1</code>, <code>elif v &gt; high:</code> → HIGH, <code>else:</code> → PASS","ไม่ต้องแก้บรรทัด return ที่มีอยู่แล้ว"],
 sol:String.raw`def classify(values, low, high):
     result = {"LOW": 0, "PASS": 0, "HIGH": 0}
     for v in values:
@@ -342,95 +713,178 @@ sol:String.raw`def classify(values, low, high):
             result["HIGH"] += 1
         else:
             result["PASS"] += 1
-    return result`}],
-iq:[
-["*args และ **kwargs คืออะไร","*args เก็บ positional argument ที่เหลือเป็น tuple, **kwargs เก็บ keyword argument ที่เหลือเป็น dict ใช้ทำฟังก์ชันที่รับจำนวน argument ไม่แน่นอน หรือส่งต่อ argument ให้ฟังก์ชันอื่น","*args collects extra positional args as a tuple; **kwargs collects extra keyword args as a dict."],
-["Python หาชื่อตัวแปรอย่างไร","กฎ LEGB: Local, Enclosing, Global, Built-in","Python resolves names with the LEGB rule."]]});
+    return result`,
+explain:["เตรียม dict ที่มีตัวนับครบ 3 ตัว เริ่มที่ 0 ทำให้ได้ครบทุก key แม้ list ว่าง","ต่ำกว่า low → LOW, สูงกว่า high → HIGH, ที่เหลือ (รวมขอบพอดี) → PASS","<code>result[\"LOW\"] += 1</code> เท่ากับ <code>result[\"LOW\"] = result[\"LOW\"] + 1</code>"]}],
+iq:[["*args และ **kwargs คืออะไร","*args เก็บ argument ที่ส่งแบบไม่ระบุชื่อที่เหลือเป็น tuple, **kwargs เก็บแบบระบุชื่อที่เหลือเป็น dict ใช้ทำฟังก์ชันที่รับจำนวนไม่แน่นอน","*args collects extra positional arguments as a tuple; **kwargs collects extra keyword arguments as a dict."],
+["Python หาชื่อตัวแปรจากที่ไหน","กฎ LEGB: Local (ในฟังก์ชัน) → Enclosing (ฟังก์ชันที่ครอบ) → Global (ทั้งไฟล์) → Built-in (ของ Python เช่น len)","Python resolves names with the LEGB rule."]]});
 
-/* ---------- L5 ---------- */
-L.push({id:"l5",t:"Iteration toolkit",min:30,
-goal:"เขียนลูปแบบ “Pythonic” และเข้าใจ generator ซึ่งสำคัญมากกับข้อมูลขนาดใหญ่",
-body:`<p>แทนที่จะเขียน <code>for i in range(len(xs))</code> ให้ใช้:</p>
-<ul><li><code>enumerate(xs)</code> ได้ทั้ง index และค่า</li><li><code>zip(a, b)</code> จับคู่หลาย list ไปพร้อมกัน</li><li><code>sorted(xs, key=…)</code>, <code>min/max(xs, key=…)</code> เรียง/หาค่าตามเงื่อนไข</li><li><code>any()</code> / <code>all()</code> เช็คเงื่อนไขทั้งชุด (หยุดทันทีเมื่อรู้คำตอบ)</li></ul>
-<p><b>Generator</b> คือฟังก์ชันที่ใช้ <code>yield</code> คืนค่าทีละตัว “เมื่อถูกขอ” (lazy) ไม่สร้างข้อมูลทั้งก้อนในหน่วยความจำ — เหมือนอ่าน UART ทีละ byte แทนที่จะรอให้บัฟเฟอร์เต็ม ใช้กับไฟล์ log หลาย GB ได้สบาย</p>
-<p><code>sorted(xs)</code> คืน list ใหม่ ส่วน <code>xs.sort()</code> เรียงในตัวและคืน <code>None</code></p>`,
+/* ================= L5 ================= */
+L.push({id:"l5",t:"เครื่องมือวนลูป",min:45,
+goal:"ใช้ enumerate, zip, sorted, lambda, any/all และ generator ให้เป็น — ทำให้โค้ดสั้นและอ่านง่ายขึ้นมาก",
+body:`<h3>enumerate — ได้ทั้งลำดับและค่า</h3>
+<pre class="mini"><code>for i, v in enumerate(["a", "b"]):   # i = 0, 1   v = "a", "b"
+    print(i, v)</code></pre>
+<p>แทนการเขียนแบบ C: <code>for i in range(len(xs)): v = xs[i]</code></p>
+<h3>zip — จับคู่หลาย list ไปพร้อมกัน</h3>
+<pre class="mini"><code>names = ["dut1", "dut2"]
+volts = [3.31, 3.12]
+for n, v in zip(names, volts):    # ("dut1", 3.31), ("dut2", 3.12)
+    print(n, v)</code></pre>
+<h3>lambda — ฟังก์ชันจิ๋วบรรทัดเดียว</h3>
+<p><code>lambda r: r[1]</code> เท่ากับ <code>def f(r): return r[1]</code> แต่ไม่ต้องตั้งชื่อ ใช้คู่กับ sorted, min, max เพื่อบอกว่า “ให้เทียบด้วยอะไร”</p>
+<h3>sorted / min / max พร้อม key</h3>
+<pre class="mini"><code>rows = [("dut1", 3.31), ("dut2", 3.12)]
+sorted(rows, key=lambda r: r[1])                 # เรียงตามแรงดัน น้อย→มาก
+sorted(rows, key=lambda r: r[1], reverse=True)   # มาก→น้อย
+max(rows, key=lambda r: r[1])                    # ตัวที่แรงดันสูงสุด</code></pre>
+<p><code>sorted(x)</code> คืน list ใหม่ ส่วน <code>x.sort()</code> เรียงใน list เดิมและคืน None</p>
+<h3>any / all</h3>
+<p><code>any(...)</code> True ถ้า<b>มีอย่างน้อยหนึ่ง</b>ตัวที่จริง, <code>all(...)</code> True ถ้า<b>ทุกตัว</b>จริง เช่น <code>any(v &lt; 3.2 for v in volts)</code> = มีตัวไหนต่ำกว่า spec ไหม</p>
+<h3>Generator และ yield</h3>
+<p>ฟังก์ชันปกติใช้ return ส่งผลครั้งเดียวแล้วจบ แต่ฟังก์ชันที่ใช้ <code>yield</code> จะส่งค่า<b>ทีละตัว</b> แล้วหยุดรอจนกว่าจะถูกขอตัวถัดไป ไม่ต้องสร้างข้อมูลทั้งก้อนในหน่วยความจำ เหมือนอ่าน UART ทีละ byte แทนการรอบัฟเฟอร์เต็ม เหมาะกับไฟล์ log ขนาดใหญ่</p>
+<pre class="mini"><code>def count_up(n):
+    for i in range(n):
+        yield i          # ส่ง i ออกไป แล้วหยุดรอ
+
+for x in count_up(3):    # 0, 1, 2
+    print(x)
+list(count_up(3))        # [0, 1, 2]  ดึงออกมาทั้งหมด</code></pre>`,
 demo:String.raw`names = ["dut1", "dut2", "dut3"]
 volts = [3.31, 3.12, 3.29]
+
 for i, (n, v) in enumerate(zip(names, volts), start=1):
     print(i, n, v)
 
 rows = list(zip(names, volts))
-print(sorted(rows, key=lambda r: r[1], reverse=True))
+print(sorted(rows, key=lambda r: r[1]))
 print(max(rows, key=lambda r: r[1]))
 print(any(v < 3.2 for v in volts), all(v > 3.0 for v in volts))
 
 def read_samples(n):
     for i in range(n):
-        yield i * 0.5        # คืนทีละค่า หยุดรอจนกว่าจะถูกขอ
+        yield i * 0.5
 
 gen = read_samples(4)
-print(next(gen), next(gen), list(gen))   # ใช้หมดแล้วใช้ซ้ำไม่ได้
-print(sum(x * x for x in range(1_000_000)))  # generator expression ไม่สร้าง list`,
+print(next(gen))       # ขอตัวแรก
+print(next(gen))       # ขอตัวถัดไป
+print(list(gen))       # ที่เหลือทั้งหมด`,
 ex:[
-{q:"เขียน <code>moving_average(values, k)</code> คืน list ค่าเฉลี่ยเคลื่อนที่หน้าต่างขนาด k (ถ้า k ไม่ถูกต้องคืน <code>[]</code>) — โบนัส: ทำให้ได้ O(n) ไม่ใช่ O(n·k)",
+{q:"ค่าเฉลี่ยเคลื่อนที่ (moving average)",
+task:`<b>ต้องทำอะไร</b>เขียน <code>moving_average(values, k)</code> หาค่าเฉลี่ยของทุก ๆ “หน้าต่าง” k ตัวที่ติดกัน คืนเป็น list (เหมือน filter เฉลี่ยใน firmware) ถ้า k ≤ 0 หรือ k มากกว่าจำนวนข้อมูล คืน <code>[]</code><br>ตัวอย่าง: <code>moving_average([1, 2, 3, 4, 5], 3)</code> → หน้าต่าง [1,2,3], [2,3,4], [3,4,5] → <code>[2.0, 3.0, 4.0]</code>`,
 starter:String.raw`def moving_average(values, k):
-    pass`,
+    # ขั้นที่ 1: ถ้า k <= 0 หรือ k > len(values) -> return []
+    out = []
+    # ขั้นที่ 2: วน i ตั้งแต่ 0 ถึงตำแหน่งเริ่มหน้าต่างสุดท้าย
+    #            ตัดหน้าต่าง values[i:i + k] แล้วเฉลี่ย append ลง out
+    return out`,
 test:String.raw`assert moving_average([1, 2, 3, 4, 5], 3) == [2.0, 3.0, 4.0]
 assert moving_average([5], 1) == [5.0]
 assert moving_average([1, 2], 3) == []
 assert moving_average([1, 2], 0) == []`,
+tools:[["len(list)","จำนวนสมาชิก",String.raw`print(len([1, 2, 3, 4, 5]))`],
+["values[i:i + k]","ตัดช่วง k ตัวเริ่มที่ i",String.raw`v = [1, 2, 3, 4, 5]
+print(v[0:3], v[2:5])`],
+["sum(list)","ผลรวม",String.raw`print(sum([1, 2, 3]) / 3)   # 2.0`],
+["นับจำนวนหน้าต่าง","ข้อมูล n ตัว หน้าต่างขนาด k มีทั้งหมด n − k + 1 หน้าต่าง",String.raw`n, k = 5, 3
+print(list(range(n - k + 1)))   # ตำแหน่งเริ่ม 0, 1, 2`]],
+hints:["ขั้นที่ 1: <code>if k &lt;= 0 or k &gt; len(values):</code> แล้ว <code>return []</code>","ขั้นที่ 2: <code>for i in range(len(values) - k + 1):</code>","ในลูป: <code>window = values[i:i + k]</code> แล้ว <code>out.append(sum(window) / k)</code>"],
 sol:String.raw`def moving_average(values, k):
     if k <= 0 or k > len(values):
         return []
-    window = sum(values[:k])
-    out = [window / k]
-    for i in range(k, len(values)):
-        window += values[i] - values[i - k]   # เลื่อนหน้าต่าง: บวกตัวใหม่ ลบตัวเก่า
-        out.append(window / k)
-    return out`},
-{q:"เขียน generator <code>chunks(seq, size)</code> แบ่งข้อมูลเป็นก้อนละ size (ต้องใช้ <code>yield</code>)",
+    out = []
+    for i in range(len(values) - k + 1):
+        window = values[i:i + k]
+        out.append(sum(window) / k)
+    return out`,
+explain:["ตรวจ k ที่ใช้ไม่ได้ก่อน แล้ว return [] ออกไปเลย (เรียกว่า guard clause)","ข้อมูล 5 ตัว หน้าต่าง 3 มีจุดเริ่มได้ 0, 1, 2 = <code>range(5 - 3 + 1)</code>","ตัดหน้าต่างด้วย slicing แล้ว sum หาร k","โบนัส: วิธีนี้ sum ใหม่ทุกหน้าต่าง เป็น O(n·k) วิธีที่เร็วกว่าคือเก็บผลรวมไว้ แล้วเลื่อนหน้าต่างโดย “บวกตัวใหม่ ลบตัวเก่า” ได้ O(n) ถ้าโดนถามต่อในสัมภาษณ์ให้อธิบายวิธีนี้"]},
+{q:"แบ่งข้อมูลเป็นก้อน ด้วย generator",
+task:`<b>ต้องทำอะไร</b>เขียน <code>chunks(seq, size)</code> ที่ใช้ <code>yield</code> ส่งข้อมูลออกทีละก้อน ก้อนละ size ตัว (ก้อนสุดท้ายอาจน้อยกว่า)<br>ตัวอย่าง: <code>list(chunks([1, 2, 3, 4, 5, 6, 7], 3))</code> → <code>[[1, 2, 3], [4, 5, 6], [7]]</code>`,
 starter:String.raw`def chunks(seq, size):
+    # วน i = 0, size, 2*size, ... จนจบ seq
+    #   yield seq ตั้งแต่ i ถึง i + size
     pass`,
 test:String.raw`import types
 assert isinstance(chunks([1], 1), types.GeneratorType), "ต้องเป็น generator (ใช้ yield)"
 assert list(chunks([1, 2, 3, 4, 5, 6, 7], 3)) == [[1, 2, 3], [4, 5, 6], [7]]
 assert list(chunks([], 2)) == []`,
+tools:[["range(start, stop, step)","กระโดดทีละ step",String.raw`print(list(range(0, 7, 3)))   # [0, 3, 6]`],
+["yield","ส่งค่าออกทีละครั้งจาก generator",String.raw`def two():
+    yield "a"
+    yield "b"
+
+print(list(two()))`],
+["slice เกินขอบไม่ error","ตัดเกินความยาว จะได้เท่าที่มี",String.raw`v = [1, 2, 3, 4, 5, 6, 7]
+print(v[6:9])   # [7]`]],
+hints:["<code>for i in range(0, len(seq), size):</code> ให้ i = 0, 3, 6, …","ในลูป: <code>yield seq[i:i + size]</code> — ก้อนสุดท้ายที่สั้นกว่าจะได้เองเพราะ slicing ไม่ error เมื่อเกินขอบ"],
 sol:String.raw`def chunks(seq, size):
     for i in range(0, len(seq), size):
-        yield seq[i:i + size]`}],
-iq:[
-["generator ต่างจาก list อย่างไร","generator สร้างค่าทีละตัวเมื่อถูกขอ (lazy) ใช้หน่วยความจำคงที่ แต่วนได้รอบเดียวและเข้าถึงด้วย index ไม่ได้ ส่วน list เก็บทุกค่าไว้ในหน่วยความจำ","A generator yields values lazily with constant memory; a list stores everything at once."],
-["sorted() กับ .sort() ต่างกันอย่างไร","sorted() คืน list ใหม่และรับ iterable ใดก็ได้ .sort() แก้ list เดิมและคืน None ทั้งคู่เป็น stable sort O(n log n)","sorted() returns a new list; list.sort() sorts in place and returns None."]]});
+        yield seq[i:i + size]`,
+explain:["<code>range(0, len(seq), size)</code> ได้ตำแหน่งเริ่มของแต่ละก้อน: 0, 3, 6","<code>yield seq[i:i + size]</code> ส่งก้อนนั้นออกไป แล้วหยุดรอจนถูกขอก้อนถัดไป","<code>list(...)</code> ใน test ดึงทุกก้อนออกมาเป็น list","เพราะใช้ yield ฟังก์ชันนี้จึงเป็น generator โดยอัตโนมัติ (test ข้อแรกเช็กตรงนี้)"]}],
+iq:[["generator ต่างจาก list อย่างไร","generator สร้างค่าทีละตัวเมื่อถูกขอ ใช้หน่วยความจำน้อยคงที่ แต่วนได้รอบเดียวและใช้ index ไม่ได้ ส่วน list เก็บทุกค่าไว้พร้อมกัน","A generator yields values lazily with constant memory; a list stores everything at once."],
+["sorted() กับ .sort() ต่างกันอย่างไร","sorted() คืน list ใหม่ ใช้กับข้อมูลชนิดใดก็ได้ที่วนได้ ส่วน .sort() เรียงใน list เดิมและคืน None","sorted() returns a new list; list.sort() sorts in place and returns None."]]});
 
-/* ---------- L6 ---------- */
-L.push({id:"l6",t:"Error handling & ไฟล์",min:30,
-goal:"จัดการข้อมูลเสียอย่างมีระบบ และอ่าน/เขียน CSV, JSON ได้โดยไม่ใช้ pandas",
-body:`<p><b>try / except / else / finally:</b> <code>except</code> จับ error ที่ระบุ, <code>else</code> ทำเมื่อไม่มี error, <code>finally</code> ทำเสมอ (เช่น ปิดพอร์ต) — จับ exception ให้ <i>เจาะจง</i> อย่าใช้ <code>except:</code> เปล่า ๆ เพราะจะกลืนทุกอย่างรวมถึง Ctrl+C</p>
-<p><code>raise ValueError("…")</code> ใช้แจ้งว่า input ผิด, สร้าง exception ของตัวเองได้ด้วย <code>class SpecError(Exception): pass</code></p>
-<p><b>with</b> (context manager) รับประกันว่าไฟล์ถูกปิดแม้เกิด error — คล้ายแนวคิด RAII ใน C++</p>
-<p>โมดูลมาตรฐาน: <code>csv.DictReader</code> อ่านทีละแถวเป็น dict, <code>json.dump / json.load</code> เขียน/อ่าน JSON (หน้านี้มีไฟล์ระบบจำลอง เขียนไฟล์ได้จริง)</p>`,
+/* ================= L6 ================= */
+L.push({id:"l6",t:"Error & ไฟล์",min:45,
+goal:"จัดการข้อมูลเสียโดยโปรแกรมไม่พัง และอ่าน/เขียนไฟล์ CSV, JSON ได้โดยไม่ใช้ pandas",
+body:`<h3>Exception คืออะไร</h3>
+<p><b>Exception</b> คือ error ที่เกิดตอนโปรแกรมรัน ถ้าไม่จัดการ โปรแกรมจะหยุดทันที ชนิดที่เจอบ่อย:</p>
+<table class="stack"><thead><tr><th>ชนิด</th><th>เกิดเมื่อ</th><th>ตัวอย่าง</th></tr></thead><tbody>
+<tr><td><code>ValueError</code></td><td>ค่าผิดรูปแบบ</td><td><code>float("ERR")</code></td></tr>
+<tr><td><code>KeyError</code></td><td>ไม่มี key ใน dict</td><td><code>{}["volt"]</code></td></tr>
+<tr><td><code>IndexError</code></td><td>index เกินขอบ</td><td><code>[1, 2][5]</code></td></tr>
+<tr><td><code>ZeroDivisionError</code></td><td>หารด้วย 0</td><td><code>1 / 0</code></td></tr>
+<tr><td><code>TypeError</code></td><td>ชนิดข้อมูลไม่เข้ากัน</td><td><code>"3" + 1</code></td></tr>
+<tr><td><code>FileNotFoundError</code></td><td>หาไฟล์ไม่เจอ</td><td><code>open("x.csv")</code></td></tr>
+</tbody></table>
+<h3>try / except — ดักจับ error</h3>
+<pre class="mini"><code>try:
+    v = float(text)        # ลองทำ ถ้าพังจะกระโดดไป except
+except ValueError:
+    v = None               # ทำแทนเมื่อเกิด ValueError
+else:
+    print("แปลงสำเร็จ")     # ทำเมื่อไม่มี error (ใส่หรือไม่ก็ได้)
+finally:
+    print("ทำเสมอ")         # ทำทุกกรณี เช่น ปิดพอร์ต (ใส่หรือไม่ก็ได้)</code></pre>
+<p>ควรจับ error ให้<b>เจาะจงชนิด</b> อย่าเขียน <code>except:</code> เปล่า ๆ เพราะจะกลืนทุก error รวมถึงบั๊กจริง ทำให้หาสาเหตุไม่เจอ</p>
+<h3>raise — สร้าง error เอง</h3>
+<p>ใช้แจ้งว่า input ผิด เช่น <code>raise ValueError("out of range")</code> โปรแกรมที่เรียกเราจะไปจับด้วย try/except ได้</p>
+<h3>อ่าน/เขียนไฟล์ด้วย with</h3>
+<pre class="mini"><code>with open("log.txt", "w") as f:   # "w" เขียนใหม่, "a" เขียนต่อท้าย, "r" อ่าน (ค่าเริ่มต้น)
+    f.write("line 1\n")             # \n คือขึ้นบรรทัดใหม่
+
+with open("log.txt") as f:
+    for line in f:                  # วนอ่านทีละบรรทัด
+        print(line.strip())</code></pre>
+<p><code>with</code> ปิดไฟล์ให้อัตโนมัติเมื่อจบบล็อก แม้จะเกิด error กลางทาง</p>
+<h3>CSV และ JSON</h3>
+<p><code>csv.DictReader(f)</code> อ่าน CSV ทีละแถวเป็น dict โดยใช้หัวตารางเป็น key ส่วน <code>json.dump(ข้อมูล, f)</code> / <code>json.load(f)</code> เขียน/อ่าน JSON หน้าเว็บนี้มีไฟล์ระบบจำลอง จึงลองเขียนไฟล์ได้จริง</p>`,
 demo:String.raw`import csv, json
 
-with open("log.csv", "w", newline="") as f:
+with open("log.csv", "w") as f:
     f.write("dut,volt\n1,3.30\n2,ERR\n3,3.28\n")
 
 good, bad = [], []
 with open("log.csv") as f:
-    for row in csv.DictReader(f):
+    for row in csv.DictReader(f):       # row = {'dut': '1', 'volt': '3.30'}
         try:
             good.append({"dut": int(row["dut"]), "volt": float(row["volt"])})
-        except ValueError as e:
+        except ValueError as e:         # e คือรายละเอียดของ error
             bad.append((row["dut"], str(e)))
-print(good)
-print(bad)
+print("good:", good)
+print("bad:", bad)
 
 with open("summary.json", "w") as f:
     json.dump({"pass": len(good), "error": len(bad)}, f)
 with open("summary.json") as f:
     print(json.load(f))`,
 ex:[
-{q:"เขียน <code>parse_voltage(s)</code> คืน float ถ้าอยู่ในช่วง 0.0–5.0 ไม่งั้น raise <code>ValueError</code> พร้อมข้อความที่อ่านเข้าใจ (ทั้งกรณีไม่ใช่ตัวเลขและเกินช่วง)",
+{q:"แปลงแรงดันพร้อมตรวจค่า",
+task:`<b>ต้องทำอะไร</b>เขียน <code>parse_voltage(s)</code> แปลงข้อความเป็น float แล้วคืนค่า ถ้าอยู่ในช่วง 0.0–5.0 แต่ถ้า<b>แปลงไม่ได้</b> หรือ<b>อยู่นอกช่วง</b> ให้ <code>raise ValueError</code> พร้อมข้อความอธิบาย<br>ตัวอย่าง: <code>"3.3"</code> → <code>3.3</code>, <code>"abc"</code> → ValueError, <code>"5.01"</code> → ValueError`,
 starter:String.raw`def parse_voltage(s):
+    # ขั้นที่ 1: ลองแปลง s เป็น float ด้วย try
+    #            ถ้าเกิด ValueError -> raise ValueError("not a number: ...")
+    # ขั้นที่ 2: ถ้าค่าไม่อยู่ใน 0.0 ถึง 5.0 -> raise ValueError("out of range: ...")
+    # ขั้นที่ 3: return ค่า
     pass`,
 test:String.raw`assert parse_voltage("3.3") == 3.3
 assert parse_voltage(" 0 ") == 0.0
@@ -440,17 +894,41 @@ for bad in ["abc", "-1", "5.01"]:
         assert False, f"{bad!r} ควร raise ValueError"
     except ValueError as e:
         print("OK:", e)`,
+tools:[["float(\"ข้อความ\")","แปลงเป็นทศนิยม ช่องว่างหัวท้ายไม่เป็นไร ถ้าไม่ใช่ตัวเลขจะเกิด ValueError",String.raw`print(float(" 3.3 "))
+try:
+    float("abc")
+except ValueError as e:
+    print("error:", e)`],
+["raise ValueError(\"…\")","สร้าง error ส่งออกไปให้คนเรียกจัดการ",String.raw`def check(v):
+    if v < 0:
+        raise ValueError("negative!")
+    return v
+
+try:
+    check(-1)
+except ValueError as e:
+    print("จับได้:", e)`],
+["not (low <= v <= high)","เช็กว่าอยู่นอกช่วง",String.raw`v = 5.01
+print(not 0.0 <= v <= 5.0)   # True = นอกช่วง`]],
+hints:["ขั้นที่ 1: <code>try:</code> → <code>v = float(s)</code> → <code>except ValueError:</code> → <code>raise ValueError(\"not a number: \" + s)</code>","ขั้นที่ 2 (นอก try): <code>if not 0.0 &lt;= v &lt;= 5.0:</code> → <code>raise ValueError(\"out of range\")</code>","ขั้นที่ 3: <code>return v</code>"],
 sol:String.raw`def parse_voltage(s):
     try:
         v = float(s)
     except ValueError:
-        raise ValueError(f"not a number: {s!r}") from None
+        raise ValueError(f"not a number: {s!r}")
     if not 0.0 <= v <= 5.0:
         raise ValueError(f"out of range 0-5 V: {v}")
-    return v`},
-{q:"เขียน <code>count_levels(lines)</code> นับ log level (คำที่ 3 ของบรรทัด) คืน dict — ข้ามบรรทัดที่รูปแบบผิด ฟังก์ชันต้องรับได้ทั้ง list และไฟล์ที่เปิดอยู่",
+    return v`,
+explain:["<code>try: v = float(s)</code> ลองแปลง ถ้า s เป็น \"abc\" จะกระโดดไป except","ใน except เรา raise ValueError ใหม่ที่มีข้อความชัดเจนกว่าเดิม ช่วยให้ debug ง่าย","<code>{s!r}</code> ใน f-string แสดงค่าพร้อมเครื่องหมายคำพูด เห็นช่องว่างชัด","ถ้าแปลงได้แต่นอกช่วง ก็ raise อีกแบบ","ใน test ใช้ try/except ครอบ เพื่อยืนยันว่าฟังก์ชัน raise จริง"]},
+{q:"นับ log level",
+task:`<b>ต้องทำอะไร</b>เขียน <code>count_levels(lines)</code> รับบรรทัด log แบบ <code>"2026-12-01 10:00:02 ERROR adc timeout"</code> (คำที่ 3 คือ level) แล้วคืน dict ว่าแต่ละ level เจอกี่ครั้ง ข้ามบรรทัดที่มีไม่ถึง 3 คำ<br>ตัวอย่าง: INFO 1 บรรทัด, ERROR 2 บรรทัด → <code>{"INFO": 1, "ERROR": 2}</code><br>ฟังก์ชันนี้ต้องใช้ได้กับทั้ง list และไฟล์ที่เปิดอยู่ (ซึ่ง Python จัดการให้เอง เพราะวน for ได้เหมือนกัน)`,
 starter:String.raw`def count_levels(lines):
-    pass`,
+    counts = {}
+    # วนทีละบรรทัด:
+    #   แยกเป็นคำด้วย split()
+    #   ถ้ามีไม่ถึง 3 คำ -> ข้าม
+    #   level = คำที่ 3 (index 2) แล้วเพิ่มตัวนับ
+    return counts`,
 test:String.raw`lines = ["2026-12-01 10:00:01 INFO boot ok",
          "2026-12-01 10:00:02 ERROR adc timeout",
          "garbage",
@@ -461,76 +939,111 @@ with open("dev.log", "w") as f:
     f.write("\n".join(lines))
 with open("dev.log") as f:
     assert count_levels(f) == {"INFO": 1, "ERROR": 2}, "ต้องใช้กับไฟล์ได้ด้วย"`,
+tools:[["split() ไม่ใส่อะไร","แยกด้วยช่องว่างทุกแบบ (เว้นวรรค แท็บ ขึ้นบรรทัด) และไม่มีส่วนว่าง",String.raw`print("2026-12-01 10:00:02 ERROR adc".split())
+print("".split())   # []`],
+["dict.get(key, 0)","อ่านค่าตาม key ถ้ายังไม่มีให้ได้ 0 ใช้ทำตัวนับ",String.raw`c = {}
+c["ERROR"] = c.get("ERROR", 0) + 1
+c["ERROR"] = c.get("ERROR", 0) + 1
+print(c)`]],
+hints:["<code>for line in lines:</code> → <code>parts = line.split()</code>","<code>if len(parts) &lt; 3:</code> → <code>continue</code>","<code>level = parts[2]</code> → <code>counts[level] = counts.get(level, 0) + 1</code>"],
 sol:String.raw`def count_levels(lines):
     counts = {}
-    for line in lines:            # วนได้ทั้ง list และ file object
+    for line in lines:
         parts = line.split()
         if len(parts) < 3:
             continue
         level = parts[2]
         counts[level] = counts.get(level, 0) + 1
-    return counts`}],
-iq:[
-["ทำไมไม่ควรใช้ except: เปล่า ๆ","มันจับทุกอย่างรวมถึง KeyboardInterrupt และ SystemExit ทำให้บั๊กถูกซ่อน ควรจับเฉพาะ exception ที่คาดไว้และจัดการได้จริง","A bare except hides real bugs and even catches KeyboardInterrupt; catch specific exceptions."],
-["with statement ทำอะไร","เรียก __enter__ ตอนเริ่ม และ __exit__ ตอนออกเสมอแม้เกิด error จึงคืน resource (ไฟล์, lock, socket) ได้แน่นอน","It guarantees cleanup by calling __exit__ even when an exception occurs."]]});
+    return counts`,
+explain:["<code>line.split()</code> แยกบรรทัดเป็น list ของคำ เช่น ['2026-12-01', '10:00:02', 'ERROR', 'adc', 'timeout']","บรรทัด \"garbage\" ได้ 1 คำ และบรรทัดว่างได้ 0 คำ จึงถูก continue ข้าม","<code>parts[2]</code> คือคำที่ 3 เพราะ index เริ่มที่ 0","<code>counts.get(level, 0) + 1</code> ถ้าเจอ level นี้ครั้งแรกจะเริ่มจาก 0","ไฟล์ที่เปิดแล้ววน for ได้ทีละบรรทัดเหมือน list ฟังก์ชันเดียวจึงใช้ได้ทั้งสองแบบ"]}],
+iq:[["ทำไมไม่ควรใช้ except: เปล่า ๆ","มันจับทุกอย่าง รวมถึงบั๊กจริงและการกด Ctrl+C ทำให้ปัญหาถูกซ่อน ควรจับเฉพาะ error ที่คาดไว้และจัดการได้","A bare except hides real bugs; catch only the exceptions you expect."],
+["with ทำอะไร","รับประกันว่า resource เช่น ไฟล์ จะถูกปิดเมื่อจบบล็อก แม้เกิด error กลางทาง","It guarantees cleanup, such as closing a file, even if an exception occurs."]]});
 
-/* ---------- L7 ---------- */
-L.push({id:"l7",t:"OOP พื้นฐาน",min:35,
-goal:"เขียน class ได้ถูกหลัก และอธิบาย instance/class attribute, inheritance, dataclass",
-body:`<p><code>class</code> คือแม่แบบ, object คือตัวจริงที่สร้างจากแม่แบบ <code>__init__</code> ตั้งค่าเริ่มต้น และ <code>self</code> คือ object ตัวนั้นเอง (เทียบได้กับ <code>this</code> ใน C++ แต่ต้องเขียนออกมาชัด ๆ)</p>
-<p><b>Dunder methods</b> (ชื่อมี __ หน้าหลัง) ทำให้ object ใช้กับ syntax ของ Python ได้: <code>__repr__</code> → print สวย, <code>__len__</code> → <code>len(obj)</code>, <code>__eq__</code> → <code>==</code></p>
-<p><code>@property</code> ทำให้เมธอดถูกเรียกเหมือน attribute, <code>super()</code> เรียกเมธอดของคลาสแม่, ชื่อขึ้นต้น <code>_</code> หมายถึง “ใช้ภายใน” (เป็นธรรมเนียม ไม่ได้บังคับเหมือน private ใน C++)</p>
-<p><code>@dataclass</code> สร้าง <code>__init__</code>, <code>__repr__</code>, <code>__eq__</code> ให้อัตโนมัติ เหมาะกับ object ที่เก็บข้อมูลเป็นหลัก (คล้าย struct)</p>`,
-demo:String.raw`from dataclasses import dataclass, field
+/* ================= L7 ================= */
+L.push({id:"l7",t:"Class (OOP)",min:50,
+goal:"เขียน class ได้ เข้าใจ self, __init__, method, inheritance และ dataclass",
+body:`<h3>class กับ object</h3>
+<p><b>class</b> คือแบบพิมพ์เขียว เหมือนไฟล์ออกแบบ PCB หนึ่งแบบ ส่วน <b>object</b> คือบอร์ดจริงที่ผลิตจากแบบนั้น แต่ละบอร์ดมีค่าของตัวเอง (serial number, offset) แต่มีความสามารถเหมือนกัน</p>
+<h3>ส่วนประกอบของ class</h3>
+<pre class="mini"><code>class Sensor:
+    def __init__(self, name, offset=0.0):   # ทำงานตอนสร้าง object
+        self.name = name                    # attribute = ข้อมูลของ object นี้
+        self.offset = offset
+
+    def read(self, raw):                    # method = ฟังก์ชันของ object
+        return raw + self.offset
+
+s1 = Sensor("skin", offset=-0.3)            # สร้าง object
+print(s1.name)                              # skin
+print(s1.read(37.0))                        # 36.7</code></pre>
+<ul><li><code>__init__</code> คือ constructor ทำงานอัตโนมัติตอนสร้าง object ใช้ตั้งค่าเริ่มต้น</li>
+<li><code>self</code> คือ “object ตัวนี้เอง” ต้องเป็น parameter ตัวแรกของทุก method เหมือน <code>this</code> ใน C++ แต่ต้องเขียนออกมาเอง</li>
+<li><code>self.name = name</code> เก็บค่าไว้กับ object ให้ method อื่นใช้ได้</li>
+<li>ชื่อที่ขึ้นต้นด้วย <code>_</code> เช่น <code>self._items</code> เป็นธรรมเนียมว่า “ใช้ภายใน อย่าแตะจากข้างนอก”</li></ul>
+<h3>Dunder method — ทำให้ object ใช้กับคำสั่งของ Python ได้</h3>
+<p>method ที่ชื่อมี <code>__</code> หน้าหลัง Python จะเรียกให้เองในบางสถานการณ์: <code>__len__</code> ทำให้ <code>len(obj)</code> ใช้ได้, <code>__repr__</code> กำหนดว่า print แล้วแสดงอะไร</p>
+<h3>Inheritance — สืบทอด</h3>
+<p><code>class TempSensor(Sensor):</code> ได้ทุกอย่างจาก Sensor มา แล้วเขียนทับหรือเพิ่มบางส่วนได้ <code>super().read(raw)</code> คือเรียก method เดิมของคลาสแม่</p>
+<h3>dataclass — class สำหรับเก็บข้อมูลแบบเขียนสั้น</h3>
+<p>ใส่ <code>@dataclass</code> แล้วประกาศแค่ชื่อและชนิดของข้อมูล Python สร้าง <code>__init__</code>, <code>__repr__</code>, <code>__eq__</code> ให้เอง คล้าย struct ใน C</p>`,
+demo:String.raw`from dataclasses import dataclass
 
 class Sensor:
-    count = 0                         # class attribute: แชร์ทุก object
-
     def __init__(self, name, offset=0.0):
-        self.name = name              # instance attribute
+        self.name = name
         self.offset = offset
         self._history = []
-        Sensor.count += 1
 
     def read(self, raw):
         v = raw + self.offset
         self._history.append(v)
         return v
 
-    @property
-    def last(self):
-        return self._history[-1] if self._history else None
+    def __len__(self):
+        return len(self._history)
 
     def __repr__(self):
-        return f"Sensor({self.name!r}, n={len(self._history)})"
+        return f"Sensor({self.name!r}, n={len(self)})"
 
 class TempSensor(Sensor):
     def read(self, raw):
-        return round(super().read(raw), 1)
+        return round(super().read(raw), 1)   # ใช้ของคลาสแม่ แล้วปัดทศนิยม
 
 t = TempSensor("skin", offset=-0.3)
-t.read(36.94); t.read(37.12)
-print(t, t.last, Sensor.count)
+t.read(36.94)
+t.read(37.12)
+print(t, len(t))
 
 @dataclass
 class TestResult:
     dut: int
     volt: float
-    tags: list = field(default_factory=list)   # อย่าใช้ = [] (บทที่ 1!)
-
-    @property
-    def passed(self):
-        return 3.2 <= self.volt <= 3.4
 
 r = TestResult(7, 3.31)
-print(r, r.passed, r == TestResult(7, 3.31))`,
+print(r, r.volt, r == TestResult(7, 3.31))`,
 ex:[
-{q:"สร้าง class <code>Stack</code> ที่มี <code>push</code>, <code>pop</code> (ว่างแล้ว raise <code>IndexError</code>), <code>peek</code> (ว่างคืน <code>None</code>), <code>is_empty</code> และรองรับ <code>len()</code>",
+{q:"สร้าง Stack",
+task:`<b>ต้องทำอะไร</b>Stack คือกองของ ใส่ทับด้านบน หยิบออกจากด้านบน (เข้าทีหลังออกก่อน) เติม method ให้ครบ:<br><code>push(x)</code> ใส่ x ด้านบน • <code>pop()</code> เอาตัวบนสุดออกและคืนค่า ถ้าว่างให้ <code>raise IndexError</code> • <code>peek()</code> ดูตัวบนสุดโดยไม่เอาออก ถ้าว่างคืน None • <code>is_empty()</code> คืน True ถ้าว่าง • <code>len(stack)</code> ได้จำนวนของ`,
 starter:String.raw`class Stack:
     def __init__(self):
-        pass`,
+        self._items = []          # ใช้ list เก็บ ตัวท้ายสุด = ด้านบน
+
+    def push(self, x):
+        pass                      # เพิ่ม x ท้าย list
+
+    def pop(self):
+        pass                      # ถ้าว่าง raise IndexError ไม่งั้นเอาตัวท้ายออกแล้ว return
+
+    def peek(self):
+        pass                      # ถ้าว่าง return None ไม่งั้น return ตัวท้าย
+
+    def is_empty(self):
+        pass                      # return True ถ้าไม่มีของ
+
+    def __len__(self):
+        pass                      # return จำนวนของ`,
 test:String.raw`s = Stack()
-assert s.is_empty() and len(s) == 0
+assert s.is_empty() is True and len(s) == 0
 s.push(1); s.push(2)
 assert len(s) == 2 and s.peek() == 2
 assert s.pop() == 2 and s.pop() == 1
@@ -540,6 +1053,20 @@ try:
 except IndexError:
     pass
 assert s.peek() is None`,
+tools:[["self._items","list ที่เก็บไว้ใน object เข้าถึงจากทุก method ผ่าน self",String.raw`class Box:
+    def __init__(self):
+        self._items = []
+    def add(self, x):
+        self._items.append(x)
+
+b = Box()
+b.add(5)
+print(b._items)`],
+["list.pop()","เอาตัวท้ายออกและคืนค่านั้น",String.raw`v = [1, 2, 3]
+print(v.pop(), v)`],
+["list[-1]","ดูตัวท้ายโดยไม่เอาออก",String.raw`print([1, 2, 3][-1])`],
+["len(list) == 0","เช็กว่าว่างไหม",String.raw`print(len([]) == 0, len([1]) == 0)`]],
+hints:["push: <code>self._items.append(x)</code> • __len__: <code>return len(self._items)</code> • is_empty: <code>return len(self._items) == 0</code>","pop: <code>if len(self._items) == 0:</code> → <code>raise IndexError(\"pop from empty stack\")</code> แล้วนอก if <code>return self._items.pop()</code>","peek: ถ้าว่าง <code>return None</code> ไม่งั้น <code>return self._items[-1]</code>"],
 sol:String.raw`class Stack:
     def __init__(self):
         self._items = []
@@ -548,21 +1075,35 @@ sol:String.raw`class Stack:
         self._items.append(x)
 
     def pop(self):
-        if not self._items:
+        if len(self._items) == 0:
             raise IndexError("pop from empty stack")
         return self._items.pop()
 
     def peek(self):
-        return self._items[-1] if self._items else None
+        if len(self._items) == 0:
+            return None
+        return self._items[-1]
 
     def is_empty(self):
-        return not self._items
+        return len(self._items) == 0
 
     def __len__(self):
-        return len(self._items)`},
-{q:"สร้าง <code>RingBuffer(capacity)</code> (circular buffer แบบใน firmware) มี <code>append(x)</code> เก็บแค่ N ค่าล่าสุด, <code>to_list()</code> คืนค่าจากเก่าไปใหม่ และ <code>len()</code> — ห้ามใช้ <code>deque</code>",
+        return len(self._items)`,
+explain:["ใช้ list เป็นที่เก็บ โดยให้<b>ท้าย list</b>เป็นด้านบนของกอง เพราะ append/pop ท้าย list เร็ว O(1)","pop ตรวจว่าว่างก่อน แล้ว raise IndexError ตามที่โจทย์กำหนด","peek ใช้ <code>[-1]</code> ดูตัวท้ายโดยไม่เอาออก","<code>__len__</code> ทำให้เขียน <code>len(s)</code> กับ object ของเราได้","Stack ใช้จริงในงานแบบ undo, ตรวจวงเล็บ (บทที่ 8) และ call stack ของ CPU"]},
+{q:"Ring buffer (แบบใน firmware)",
+task:`<b>ต้องทำอะไร</b>สร้าง <code>RingBuffer(capacity)</code> ที่เก็บได้แค่ capacity ค่า<b>ล่าสุด</b> ถ้าเต็มแล้วใส่ใหม่ ค่าเก่าสุดจะถูกทิ้ง มี <code>append(x)</code>, <code>to_list()</code> (คืน list จากเก่าไปใหม่) และ <code>len()</code><br>ตัวอย่าง: capacity 3 ใส่ 1, 2, 3, 4, 5 → <code>to_list()</code> ได้ <code>[3, 4, 5]</code>`,
 starter:String.raw`class RingBuffer:
     def __init__(self, capacity):
+        self.capacity = capacity
+        self._data = []
+
+    def append(self, x):
+        pass    # เพิ่ม x แล้วถ้ายาวเกิน capacity ให้ทิ้งตัวแรก (เก่าสุด)
+
+    def to_list(self):
+        pass    # คืนสำเนา list จากเก่าไปใหม่
+
+    def __len__(self):
         pass`,
 test:String.raw`r = RingBuffer(3)
 for x in range(1, 6):
@@ -572,11 +1113,37 @@ assert len(r) == 3
 r2 = RingBuffer(2)
 r2.append("a")
 assert r2.to_list() == ["a"] and len(r2) == 1`,
-sol:String.raw`class RingBuffer:
+tools:[["list.pop(0)","เอาตัวแรกออก (ตัวเก่าสุด)",String.raw`v = [1, 2, 3, 4]
+v.pop(0)
+print(v)   # [2, 3, 4]`],
+["list(x) / x.copy()","สร้างสำเนา เพื่อไม่ให้คนข้างนอกแก้ข้อมูลภายในได้",String.raw`a = [1, 2]
+b = list(a)
+b.append(3)
+print(a, b)`]],
+hints:["append: <code>self._data.append(x)</code> แล้ว <code>if len(self._data) &gt; self.capacity:</code> → <code>self._data.pop(0)</code>","to_list: <code>return list(self._data)</code> • __len__: <code>return len(self._data)</code>","ทำได้แล้ว ลองอ่านวิธีแบบ firmware (index วนรอบ) ในเฉลย ซึ่งไม่ต้องเลื่อนข้อมูลทุกครั้ง"],
+sol:String.raw`# วิธีที่ 1: ใช้ list ธรรมดา — เข้าใจง่าย
+class RingBuffer:
+    def __init__(self, capacity):
+        self.capacity = capacity
+        self._data = []
+
+    def append(self, x):
+        self._data.append(x)
+        if len(self._data) > self.capacity:
+            self._data.pop(0)          # ทิ้งตัวเก่าสุด
+
+    def to_list(self):
+        return list(self._data)
+
+    def __len__(self):
+        return len(self._data)
+
+# วิธีที่ 2: แบบ firmware — array ขนาดคงที่ + index วนรอบ (ไม่ต้องเลื่อนข้อมูล)
+class RingBufferFW:
     def __init__(self, capacity):
         self.capacity = capacity
         self._data = [None] * capacity
-        self._start = 0      # index ของค่าที่เก่าที่สุด
+        self._start = 0                # index ของค่าที่เก่าสุด
         self._size = 0
 
     def append(self, x):
@@ -584,45 +1151,53 @@ sol:String.raw`class RingBuffer:
         self._data[end] = x
         if self._size < self.capacity:
             self._size += 1
-        else:                                   # เต็มแล้ว -> ทับตัวเก่าสุด
+        else:
             self._start = (self._start + 1) % self.capacity
 
     def to_list(self):
-        return [self._data[(self._start + i) % self.capacity]
-                for i in range(self._size)]
+        return [self._data[(self._start + i) % self.capacity] for i in range(self._size)]
 
     def __len__(self):
-        return self._size`}],
-iq:[
-["class attribute กับ instance attribute ต่างกันอย่างไร","class attribute ประกาศในตัว class แชร์ร่วมกันทุก object ส่วน instance attribute ตั้งผ่าน self ใน __init__ แต่ละ object มีของตัวเอง ระวังใช้ list เป็น class attribute เพราะจะถูกแชร์","Class attributes are shared by all instances; instance attributes belong to each object."],
-["dataclass มีประโยชน์อะไร","ลด boilerplate โดยสร้าง __init__, __repr__, __eq__ ให้จาก type hints เหมาะกับ object ที่เป็นข้อมูล","It auto-generates __init__, __repr__ and __eq__ for data-holding classes."]]});
+        return self._size`,
+explain:["วิธีที่ 1: ใส่ท้ายแล้วถ้าเกิน capacity ก็ pop(0) ทิ้งตัวแรก ง่ายและถูกต้อง แต่ pop(0) ต้องเลื่อนทุกตัว เป็น O(n)","วิธีที่ 2 เหมือน circular buffer ใน C: ใช้ <code>% capacity</code> ทำให้ index วนกลับมาที่ 0 ใส่ค่าใหม่ทับตัวเก่าสุด ไม่ต้องเลื่อนข้อมูล O(1)","<code>[None] * capacity</code> สร้าง list ขนาดคงที่ เหมือนประกาศ array","ในงานจริงใช้ <code>collections.deque(maxlen=N)</code> ได้เลย (บทที่ 8) แต่ตอนสัมภาษณ์มักให้เขียนเอง"]}],
+iq:[["class attribute กับ instance attribute ต่างกันอย่างไร","class attribute ประกาศในตัว class แชร์กันทุก object ส่วน instance attribute ตั้งผ่าน self ใน __init__ แต่ละ object มีของตัวเอง","Class attributes are shared by all instances; instance attributes belong to each object."],
+["self คืออะไร","object ตัวที่กำลังถูกเรียกใช้ Python ส่งให้อัตโนมัติเป็น parameter ตัวแรกของ method","self is the instance the method is called on; Python passes it automatically."],
+["dataclass มีประโยชน์อะไร","ลดโค้ดซ้ำ โดยสร้าง __init__, __repr__, __eq__ ให้เอง เหมาะกับ object ที่เก็บข้อมูลเป็นหลัก","It auto-generates __init__, __repr__ and __eq__ for data-holding classes."]]});
 
-/* ---------- L8 ---------- */
-L.push({id:"l8",t:"แพทเทิร์นโจทย์สัมภาษณ์",min:35,
+/* ================= L8 ================= */
+L.push({id:"l8",t:"แพทเทิร์นโจทย์สัมภาษณ์",min:50,
 goal:"รู้จักเครื่องมือใน collections และ 4 แพทเทิร์นที่แก้โจทย์ coding interview ได้ส่วนใหญ่",
-body:`<p><b>collections</b> ที่ควรรู้: <code>Counter</code> นับของ, <code>defaultdict</code> dict ที่มีค่าเริ่มต้น ไม่ต้องเช็ค key, <code>deque</code> คิวที่เพิ่ม/ลบหัวท้าย O(1) (ตั้ง <code>maxlen</code> ได้)</p>
+body:`<h3>เครื่องมือใน collections</h3>
+<p><code>from collections import Counter, defaultdict, deque</code></p>
+<ul><li><code>Counter(list)</code> นับว่าแต่ละค่าเจอกี่ครั้งในบรรทัดเดียว และมี <code>.most_common(n)</code> หา n อันดับแรก</li>
+<li><code>defaultdict(list)</code> dict ที่ถ้า key ยังไม่มี จะสร้างค่าเริ่มต้นให้เอง ไม่ต้องเช็กก่อน</li>
+<li><code>deque(maxlen=N)</code> คิวที่เพิ่ม/ลบได้ทั้งหัวและท้ายเร็ว O(1) และตั้งขนาดสูงสุดได้ (ring buffer สำเร็จรูป)</li></ul>
+<h3>4 แพทเทิร์นหลัก</h3>
 <table class="stack"><thead><tr><th>แพทเทิร์น</th><th>สัญญาณในโจทย์</th><th>ตัวอย่าง</th></tr></thead><tbody>
 <tr><td>Hash map / set</td><td>“เคยเห็นไหม”, นับ, จับคู่</td><td>Two Sum, หาตัวซ้ำ</td></tr>
-<tr><td>Sliding window</td><td>ช่วงต่อเนื่อง, substring, subarray</td><td>moving average, longest unique</td></tr>
-<tr><td>Two pointers / sort</td><td>ข้อมูลเรียงแล้ว, ช่วงซ้อนกัน</td><td>merge intervals</td></tr>
+<tr><td>Sliding window (หน้าต่างเลื่อน)</td><td>ช่วงที่ติดกัน, substring</td><td>moving average, longest unique</td></tr>
+<tr><td>Sort ก่อน</td><td>ช่วงที่ซ้อนกัน, หาคู่ที่ใกล้กัน</td><td>merge intervals</td></tr>
 <tr><td>Stack</td><td>วงเล็บ, ย้อนกลับ, ล่าสุดก่อน</td><td>is_balanced</td></tr>
 </tbody></table>
 <h3>ขั้นตอนตอนเจอโจทย์ (พูดออกเสียงเสมอ)</h3>
-<ol class="steps"><li>ทวนโจทย์ ถาม input/output, ขนาดข้อมูล, ค่าว่าง/ค่าซ้ำ</li><li>ยกตัวอย่างเล็ก ๆ + edge case 2–3 ตัว</li><li>เสนอวิธีง่ายสุด (brute force) พร้อม Big-O แล้วค่อยปรับ</li><li>เขียนโค้ดเป็นฟังก์ชัน ตั้งชื่อตัวแปรให้อ่านง่าย</li><li>ไล่ตัวอย่างด้วยมือ แล้วสรุป Big-O เวลาและหน่วยความจำ</li></ol>`,
+<ol class="steps"><li>ทวนโจทย์ ถาม input/output, ขนาดข้อมูล, กรณีว่างหรือค่าซ้ำ</li><li>ยกตัวอย่างเล็ก ๆ และ edge case 2–3 ตัว</li><li>เสนอวิธีง่ายสุด (brute force) พร้อม Big-O ก่อน แล้วค่อยปรับให้เร็วขึ้น</li><li>เขียนโค้ดเป็นฟังก์ชัน ตั้งชื่อตัวแปรให้อ่านง่าย</li><li>ไล่ตัวอย่างด้วยมือ แล้วสรุป Big-O ของเวลาและหน่วยความจำ</li></ol>
+<p>ทุกแบบฝึกหัดในบทนี้มีทั้ง<b>วิธีง่าย</b>ที่ผ่าน test และ<b>วิธีเร็ว</b>ในเฉลย ทำวิธีง่ายให้ได้ก่อนเสมอ</p>`,
 demo:String.raw`from collections import Counter, defaultdict, deque
 
 log = ["E101", "W2", "E101", "I", "E500", "E101", "W2"]
-print(Counter(log).most_common(2))
+c = Counter(log)
+print(c)
+print(c.most_common(2))           # 2 อันดับแรก
 
 by_type = defaultdict(list)
 for code in log:
-    by_type[code[0]].append(code)     # ไม่ต้องเช็คว่ามี key หรือยัง
+    by_type[code[0]].append(code)  # ตัวอักษรแรกเป็นกลุ่ม
 print(dict(by_type))
 
 q = deque(maxlen=3)
 for x in range(6):
     q.append(x)
-print(q)
+print(q)                           # เหลือ 3 ตัวล่าสุด
 
 def is_balanced(s):
     pairs = {")": "(", "]": "[", "}": "{"}
@@ -637,73 +1212,136 @@ def is_balanced(s):
 
 print(is_balanced("{[()]}"), is_balanced("(]"))`,
 ex:[
-{q:"<code>top_k_frequent(words, k)</code> คืน k คำที่พบบ่อยที่สุด เรียงจากบ่อยไปน้อย ถ้าเท่ากันเรียงตามตัวอักษร",
+{q:"k คำที่เจอบ่อยที่สุด",
+task:`<b>ต้องทำอะไร</b>เขียน <code>top_k_frequent(words, k)</code> คืน list ของ k คำที่เจอบ่อยที่สุด เรียงจากบ่อยไปน้อย ถ้าจำนวนเท่ากันให้เรียงตามตัวอักษร (a→z)<br>ตัวอย่าง: <code>["E1","W2","E1","I","W2","E1","A"]</code>, k=2 → <code>["E1", "W2"]</code> (E1 เจอ 3 ครั้ง, W2 เจอ 2 ครั้ง)`,
 starter:String.raw`from collections import Counter
 
 def top_k_frequent(words, k):
+    counts = Counter(words)    # เช่น {'E1': 3, 'W2': 2, 'I': 1, 'A': 1}
+    # เรียงคำใน counts: จำนวนมากก่อน ถ้าเท่ากันเรียงตามตัวอักษร
+    # แล้วตัดเอา k ตัวแรก
     pass`,
 test:String.raw`assert top_k_frequent(["E1", "W2", "E1", "I", "W2", "E1", "A"], 2) == ["E1", "W2"]
 assert top_k_frequent(["b", "a", "c", "a", "b"], 2) == ["a", "b"], "เท่ากันต้องเรียงตามตัวอักษร"
 assert top_k_frequent([], 3) == []`,
+tools:[["Counter(list)","นับจำนวนแต่ละค่า ใช้เหมือน dict",String.raw`from collections import Counter
+c = Counter(["a", "b", "a"])
+print(c, c["a"])`],
+["sorted(dict)","วนหรือเรียง dict จะได้ key ออกมา",String.raw`print(sorted({"b": 1, "a": 5}))   # ['a', 'b']`],
+["key เป็น tuple","เรียงตามตัวแรกของ tuple ก่อน ถ้าเท่ากันค่อยดูตัวที่สอง ใส่ลบหน้าตัวเลขเพื่อเรียงมาก→น้อย",String.raw`c = {"b": 2, "a": 2, "c": 1}
+print(sorted(c, key=lambda w: (-c[w], w)))   # ['a', 'b', 'c']`],
+["[:k]","ตัดเอา k ตัวแรก (ถ้ามีไม่ถึง k ก็ได้เท่าที่มี)",String.raw`print(["a", "b", "c"][:2], [][:3])`]],
+hints:["เรียงด้วย <code>sorted(counts, key=lambda w: (-counts[w], w))</code> — ได้ list ของคำ","<code>-counts[w]</code> ทำให้จำนวนมากมาก่อน (เพราะ −3 น้อยกว่า −2) และ <code>w</code> ใช้ตัดสินเมื่อจำนวนเท่ากัน","ใส่ <code>[:k]</code> ท้ายผลลัพธ์แล้ว return"],
 sol:String.raw`from collections import Counter
 
 def top_k_frequent(words, k):
     counts = Counter(words)
-    # key เป็น tuple: (-count, word) -> บ่อยก่อน, เท่ากันเรียง a-z
-    return sorted(counts, key=lambda w: (-counts[w], w))[:k]
-# O(n + m log m) โดย m = จำนวนคำไม่ซ้ำ`},
-{q:"<b>Sliding window:</b> <code>longest_unique(s)</code> คืนความยาว substring ที่ยาวที่สุดที่ไม่มีตัวอักษรซ้ำ ให้ได้ O(n)",
+    ordered = sorted(counts, key=lambda w: (-counts[w], w))
+    return ordered[:k]`,
+explain:["<code>Counter(words)</code> นับให้ทั้งหมดในบรรทัดเดียว","sorted บน Counter จะเรียง<b>คำ</b> (key) โดยใช้ฟังก์ชัน key เป็นเกณฑ์","เกณฑ์ <code>(-counts[w], w)</code>: Python เทียบ tuple ทีละช่อง ช่องแรกทำให้จำนวนมากมาก่อน ช่องสองใช้ตัวอักษรเมื่อเสมอกัน","<code>[:k]</code> เอาเฉพาะ k อันดับแรก","Big-O: นับ O(n) + เรียง O(m log m) โดย m คือจำนวนคำไม่ซ้ำ"]},
+{q:"Substring ยาวสุดที่ไม่มีตัวซ้ำ",
+task:`<b>ต้องทำอะไร</b>เขียน <code>longest_unique(s)</code> คืน<b>ความยาว</b>ของช่วงข้อความที่ติดกันยาวที่สุด ซึ่งไม่มีตัวอักษรซ้ำกันเลย<br>ตัวอย่าง: <code>"abcabcbb"</code> → <code>3</code> ("abc"), <code>"bbbbb"</code> → <code>1</code>, <code>"pwwkew"</code> → <code>3</code> ("wke")`,
 starter:String.raw`def longest_unique(s):
-    pass`,
+    best = 0
+    # วิธีง่าย: ลองเริ่มจากทุกตำแหน่ง start
+    #   ไล่ตัวอักษรต่อไปเรื่อย ๆ จนเจอตัวซ้ำ
+    #   จดความยาวที่ได้ ถ้ายาวกว่า best ให้แทนที่
+    return best`,
 test:String.raw`assert longest_unique("abcabcbb") == 3
 assert longest_unique("bbbbb") == 1
 assert longest_unique("pwwkew") == 3
 assert longest_unique("") == 0
 assert longest_unique("abba") == 2`,
-sol:String.raw`def longest_unique(s):
-    last = {}            # ตัวอักษร -> index ล่าสุดที่เห็น
-    start = best = 0     # start = ขอบซ้ายของหน้าต่าง
+tools:[["s[start:]","ข้อความตั้งแต่ start จนจบ",String.raw`print("abcabc"[2:])`],
+["set + break","จำตัวที่เห็นแล้ว เจอซ้ำก็ออกจากลูป",String.raw`seen = set()
+for ch in "abca":
+    if ch in seen:
+        break
+    seen.add(ch)
+print(seen, len(seen))`],
+["max(a, b)","ค่าที่มากกว่า",String.raw`print(max(3, 5))`]],
+hints:["ลูปนอก: <code>for start in range(len(s)):</code> แล้ว <code>seen = set()</code> (สร้างใหม่ทุกจุดเริ่ม)","ลูปใน: <code>for ch in s[start:]:</code> เจอ <code>ch in seen</code> ให้ break ไม่งั้น <code>seen.add(ch)</code>","หลังลูปใน: <code>best = max(best, len(seen))</code> — วิธีนี้ O(n²) แต่ผ่าน test ดูวิธี O(n) ในเฉลย"],
+sol:String.raw`# วิธีที่ 1: ลองทุกจุดเริ่ม O(n^2)
+def longest_unique_simple(s):
+    best = 0
+    for start in range(len(s)):
+        seen = set()
+        for ch in s[start:]:
+            if ch in seen:
+                break
+            seen.add(ch)
+        best = max(best, len(seen))
+    return best
+
+# วิธีที่ 2: sliding window O(n)
+def longest_unique(s):
+    last = {}            # ตัวอักษร -> ตำแหน่งล่าสุดที่เห็น
+    start = 0            # ขอบซ้ายของหน้าต่าง
+    best = 0
     for i, ch in enumerate(s):
         if ch in last and last[ch] >= start:
-            start = last[ch] + 1          # ขยับขอบซ้ายข้ามตัวซ้ำ
+            start = last[ch] + 1          # เลื่อนขอบซ้ายข้ามตัวที่ซ้ำ
         last[ch] = i
         best = max(best, i - start + 1)
-    return best`},
-{q:"<b>Merge intervals:</b> รวมช่วงเวลาที่ทับกัน เช่น <code>[[1,3],[2,6],[8,10]]</code> → <code>[[1,6],[8,10]]</code> (input อาจไม่เรียง)",
+    return best`,
+explain:["วิธีที่ 1 ลองเริ่มทุกตำแหน่ง แล้วขยายไปเรื่อย ๆ จนเจอตัวซ้ำ เข้าใจง่ายแต่ทำงานซ้ำเยอะ","วิธีที่ 2 ใช้หน้าต่าง [start, i] ที่ไม่มีตัวซ้ำเสมอ ทุกครั้งที่เจอตัวที่อยู่ในหน้าต่างแล้ว ให้ขยับ start ไปหลังตำแหน่งเก่าของตัวนั้น","เงื่อนไข <code>last[ch] &gt;= start</code> สำคัญ: ตัวที่เคยเห็นแต่อยู่<b>นอก</b>หน้าต่างแล้วไม่นับว่าซ้ำ (ลองไล่ \"abba\" ด้วยมือ)","<code>i - start + 1</code> คือความยาวหน้าต่างปัจจุบัน"]},
+{q:"รวมช่วงเวลาที่ทับกัน",
+task:`<b>ต้องทำอะไร</b>เขียน <code>merge_intervals(intervals)</code> รับ list ของช่วง <code>[เริ่ม, จบ]</code> แล้วรวมช่วงที่ทับกันหรือชนกัน คืนเป็น list เรียงตามจุดเริ่ม (input อาจไม่เรียง)<br>ตัวอย่าง: <code>[[1,3],[2,6],[8,10]]</code> → <code>[[1,6],[8,10]]</code> (1–3 กับ 2–6 ทับกัน จึงรวมเป็น 1–6), <code>[[1,4],[4,5]]</code> → <code>[[1,5]]</code>`,
 starter:String.raw`def merge_intervals(intervals):
-    pass`,
+    merged = []
+    # ขั้นที่ 1: เรียง intervals ตามจุดเริ่ม
+    # ขั้นที่ 2: วนทีละช่วง [s, e]
+    #   ถ้า merged มีของ และ s <= จุดจบของช่วงสุดท้ายใน merged -> ทับกัน: ขยายจุดจบ
+    #   ไม่งั้น -> เพิ่ม [s, e] เป็นช่วงใหม่
+    return merged`,
 test:String.raw`assert merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]]) == [[1, 6], [8, 10], [15, 18]]
 assert merge_intervals([[1, 4], [4, 5]]) == [[1, 5]]
 assert merge_intervals([[5, 7], [1, 2]]) == [[1, 2], [5, 7]]
 assert merge_intervals([]) == []`,
+tools:[["sorted(list ของ list)","เรียงตามตัวแรกของแต่ละช่วงให้อัตโนมัติ",String.raw`print(sorted([[5, 7], [1, 2], [3, 4]]))`],
+["for s, e in …","แตกแต่ละช่วงเป็น 2 ตัวแปร",String.raw`for s, e in [[1, 3], [5, 9]]:
+    print("start", s, "end", e)`],
+["merged[-1][1]","จุดจบของช่วงสุดท้าย (ตัวท้ายของ list, ช่องที่ 1)",String.raw`merged = [[1, 3], [5, 9]]
+print(merged[-1], merged[-1][1])`]],
+hints:["<code>for s, e in sorted(intervals):</code>","เงื่อนไขทับกัน: <code>if merged and s &lt;= merged[-1][1]:</code> (merged ว่างจะเป็น False จึงไม่ error)","ถ้าทับ: <code>merged[-1][1] = max(merged[-1][1], e)</code> ถ้าไม่ทับ: <code>merged.append([s, e])</code>"],
 sol:String.raw`def merge_intervals(intervals):
     merged = []
-    for s, e in sorted(intervals):            # เรียงตามจุดเริ่ม O(n log n)
+    for s, e in sorted(intervals):
         if merged and s <= merged[-1][1]:
             merged[-1][1] = max(merged[-1][1], e)
         else:
             merged.append([s, e])
-    return merged`}],
-iq:[
-["จะปรับโค้ดที่เป็น O(n²) ให้เร็วขึ้นอย่างไร","ดูว่าลูปในทำงาน “ค้นหา” หรือไม่ ถ้าใช่ให้เก็บข้อมูลใน dict/set เพื่อค้น O(1) หรือเรียงข้อมูลก่อนแล้วใช้ two pointers / binary search","Replace the inner search with a hash lookup, or sort first and use two pointers."],
-["deque ต่างจาก list อย่างไร","deque เพิ่ม/ลบได้ทั้งหัวและท้ายใน O(1) ส่วน list ลบหัว (pop(0)) เป็น O(n) เพราะต้องเลื่อนทุกตัว จึงใช้ deque ทำ queue","deque gives O(1) appends and pops at both ends; list.pop(0) is O(n)."]]});
+    return merged`,
+explain:["เรียงก่อน ทำให้ช่วงที่อาจทับกันมาอยู่ติดกันเสมอ","เทียบช่วงปัจจุบันกับช่วงสุดท้ายที่รวมไว้แล้วเท่านั้น ถ้าจุดเริ่มไม่เกินจุดจบของช่วงนั้น แปลว่าทับกัน","ใช้ <code>max</code> เพราะช่วงใหม่อาจอยู่ข้างในช่วงเดิมทั้งหมด เช่น [1,10] กับ [2,3]","Big-O: เรียง O(n log n) + วนรอบเดียว O(n)"]}],
+iq:[["จะทำให้โค้ด O(n²) เร็วขึ้นอย่างไร","ดูว่าลูปในทำหน้าที่ “ค้นหา” หรือไม่ ถ้าใช่ให้เก็บข้อมูลใน dict/set เพื่อค้นใน O(1) หรือเรียงข้อมูลก่อนแล้วใช้ sliding window / two pointers","Replace the inner search with a hash lookup, or sort first and use a window or two pointers."],
+["deque ต่างจาก list อย่างไร","deque เพิ่ม/ลบได้ทั้งหัวและท้ายใน O(1) ส่วน list.pop(0) เป็น O(n) เพราะต้องเลื่อนทุกตัว จึงใช้ deque ทำคิว","deque gives O(1) operations at both ends; list.pop(0) is O(n)."]]});
 
-/* ---------- L9 ---------- */
-L.push({id:"l9",t:"Mock interview",min:45,
-goal:"ซ้อมจริงแบบโจทย์สาย Test Engineer — จับเวลา 45 นาที ทำ 3 ข้อ พูดอธิบายเป็นภาษาอังกฤษ",
-body:`<p>กติกา: ตั้งเวลา 45 นาที อย่าเปิดเฉลยจนกว่าจะหมดเวลา ระหว่างทำให้พูดออกเสียงตามขั้นตอนในบทที่ 8 เป็นภาษาอังกฤษ เช่น</p>
-<ul><li><i>“Let me clarify the input format first — can a line be malformed?”</i></li><li><i>“A brute-force approach would be O(n²). I can bring it down to O(n) with a dictionary.”</i></li><li><i>“Let me walk through this example to check my logic.”</i></li></ul>
-<p>ทั้ง 3 ข้อรวมทุกอย่างที่เรียนมา: parse string, dict/set, exception, generator expression และสถิติพื้นฐาน</p>`,
-demo:String.raw`# วอร์มอัป: ประเมิน Big-O ของแต่ละบรรทัด แล้วกด Run ดูผล
+/* ================= L9 ================= */
+L.push({id:"l9",t:"Mock interview",min:50,
+goal:"ซ้อมจริงแบบโจทย์สาย Test Engineer — จับเวลา 45 นาที ทำ 3 ข้อ และพูดอธิบายเป็นภาษาอังกฤษ",
+body:`<p>กติกา: ตั้งเวลา 45 นาที ลองทำเองก่อน ถ้าติดเกิน 5 นาทีค่อยเปิดคำใบ้ทีละข้อ และพูดออกเสียงตามขั้นตอนในบทที่ 8 เป็นภาษาอังกฤษ เช่น</p>
+<ul><li><i>“Let me clarify the input format first — can a line be malformed?”</i></li>
+<li><i>“A brute-force approach would be O(n²). I can bring it down to O(n) with a dictionary.”</i></li>
+<li><i>“Let me walk through this example to check my logic.”</i></li></ul>
+<p>ทั้ง 3 ข้อใช้ทุกอย่างที่เรียนมา: แยกข้อความ, dict/set, try/except และสถิติพื้นฐาน</p>`,
+demo:String.raw`# วอร์มอัป: ทายผลและ Big-O ของแต่ละบรรทัดก่อน แล้วค่อยกด Run
 data = list(range(10))
 print(5 in data)              # O(n)
 print(5 in set(data))         # สร้าง set O(n) + ค้น O(1)
 print(sorted(data)[-3:])      # O(n log n)
 print(sum(x for x in data if x % 2 == 0))   # O(n)`,
 ex:[
-{q:"<b>P1 — หา DUT ที่ fail:</b> แต่ละบรรทัดเป็น <code>\"DUT=12 TEST=VBAT VAL=3.29 LOW=3.20 HIGH=3.40\"</code> คืน list ของหมายเลข DUT (int) ที่มีอย่างน้อย 1 test อยู่นอก spec เรียงจากน้อยไปมาก ไม่ซ้ำ และข้ามบรรทัดที่รูปแบบผิด",
+{q:"P1 — หา DUT ที่ fail",
+task:`<b>ต้องทำอะไร</b>แต่ละบรรทัดเป็นผลเทสต์ เช่น <code>"DUT=12 TEST=VBAT VAL=3.29 LOW=3.20 HIGH=3.40"</code> เขียน <code>find_failures(lines)</code> คืน list หมายเลข DUT (เป็น int) ที่มีอย่างน้อย 1 test อยู่นอก spec (VAL &lt; LOW หรือ VAL &gt; HIGH) เรียงจากน้อยไปมาก ไม่ซ้ำ และ<b>ข้ามบรรทัดที่รูปแบบผิด</b>`,
 starter:String.raw`def find_failures(lines):
-    pass`,
+    failed = set()
+    for line in lines:
+        # 1) แยกบรรทัดเป็นคู่ key=value แล้วเก็บเป็น dict
+        # 2) แปลง DUT เป็น int และ VAL/LOW/HIGH เป็น float
+        #    (ถ้าแปลงไม่ได้หรือไม่มี key ให้ข้ามบรรทัดนี้)
+        # 3) ถ้าอยู่นอก spec ให้เพิ่ม DUT เข้า failed
+        pass
+    return sorted(failed)`,
 test:String.raw`lines = ["DUT=1 TEST=VBAT VAL=3.29 LOW=3.20 HIGH=3.40",
          "DUT=2 TEST=VBAT VAL=3.10 LOW=3.20 HIGH=3.40",
          "DUT=2 TEST=ICC VAL=12 LOW=0 HIGH=20",
@@ -712,35 +1350,81 @@ test:String.raw`lines = ["DUT=1 TEST=VBAT VAL=3.29 LOW=3.20 HIGH=3.40",
          "DUT=x TEST=VBAT VAL=3 LOW=0 HIGH=5"]
 assert find_failures(lines) == [2, 3]
 assert find_failures([]) == []`,
+tools:[["แยก key=value เป็น dict","วนทุกคำ แล้ว split ที่ = ตัวแรก",String.raw`line = "DUT=12 VAL=3.29"
+f = {}
+for p in line.split():
+    k, v = p.split("=", 1)
+    f[k] = v
+print(f)`],
+["except (KeyError, ValueError)","จับ error ได้หลายชนิดพร้อมกัน",String.raw`try:
+    {}["DUT"]
+except (KeyError, ValueError):
+    print("ข้ามบรรทัดนี้")`]],
+hints:["ห่อขั้นที่ 1–2 ไว้ใน <code>try:</code> แล้ว <code>except (KeyError, ValueError): continue</code> — บรรทัดเสียทุกแบบจะเกิด error สองชนิดนี้","\"BROKEN\" ไม่มี = จึง <code>k, v = p.split(\"=\", 1)</code> จะเกิด ValueError (แตกค่าไม่ครบ 2 ตัว) และ \"DUT=x\" ทำให้ int() เกิด ValueError","ขั้นที่ 3: <code>if not low &lt;= val &lt;= high: failed.add(dut)</code>"],
 sol:String.raw`def find_failures(lines):
     failed = set()
     for line in lines:
         try:
-            f = dict(p.split("=", 1) for p in line.split())
+            f = {}
+            for p in line.split():
+                k, v = p.split("=", 1)
+                f[k] = v
             dut = int(f["DUT"])
-            val, low, high = float(f["VAL"]), float(f["LOW"]), float(f["HIGH"])
-        except (KeyError, ValueError):       # ข้ามบรรทัดเสีย
+            val = float(f["VAL"])
+            low = float(f["LOW"])
+            high = float(f["HIGH"])
+        except (KeyError, ValueError):
             continue
         if not low <= val <= high:
             failed.add(dut)
-    return sorted(failed)`},
-{q:"<b>P2 — DUT ที่ผ่านทุก test:</b> input เป็น list ของ <code>(dut, test_name, passed)</code> คืน list DUT ที่ผ่านครบทุก test เรียงจากน้อยไปมาก",
+    return sorted(failed)`,
+explain:["ใช้ set เก็บ DUT ที่ fail เพราะ DUT เดียวอาจ fail หลาย test แต่ต้องการแค่ครั้งเดียว","ทุกอย่างที่อาจพังอยู่ใน try: แยกคำ, หา key, แปลงตัวเลข","บรรทัดเสียจะเกิด KeyError (ไม่มี key) หรือ ValueError (แยก/แปลงไม่ได้) แล้ว continue ข้ามไป","<code>sorted(failed)</code> แปลง set เป็น list ที่เรียงแล้ว","คำถามต่อที่อาจโดน: ถ้าไฟล์ใหญ่ 50 GB? ตอบว่าวน file object ทีละบรรทัด หน่วยความจำจะใช้แค่ขนาดของ set"]},
+{q:"P2 — DUT ที่ผ่านทุก test",
+task:`<b>ต้องทำอะไร</b>input เป็น list ของ tuple <code>(dut, test_name, passed)</code> เขียน <code>all_pass_duts(results)</code> คืน list DUT ที่<b>ผ่านครบทุก test</b> เรียงจากน้อยไปมาก<br>ตัวอย่าง: DUT 1 ผ่าน A และ B, DUT 2 ผ่าน A แต่ไม่ผ่าน B, DUT 3 ผ่าน A → <code>[1, 3]</code>`,
 starter:String.raw`def all_pass_duts(results):
+    status = {}     # dut -> True ถ้ายังผ่านทุก test ที่เห็นมา
+    # วนทีละ (dut, test, passed)
+    #   ถ้า dut นี้ยังไม่อยู่ใน status ให้เริ่มที่ True
+    #   ถ้า passed เป็น False ให้ status[dut] = False
+    # คืน dut ที่ status เป็น True เรียงจากน้อยไปมาก
     pass`,
 test:String.raw`res = [(1, "A", True), (1, "B", True), (2, "A", True), (2, "B", False), (3, "A", True)]
 assert all_pass_duts(res) == [1, 3]
 assert all_pass_duts([]) == []`,
+tools:[["แตก tuple ใน for","<code>for a, b, c in list_of_tuples:</code>",String.raw`for dut, test, ok in [(1, "A", True), (2, "B", False)]:
+    print(dut, test, ok)`],
+["comprehension กรองจาก dict","เลือก key ตามเงื่อนไขของ value",String.raw`status = {1: True, 2: False, 3: True}
+print(sorted(d for d, ok in status.items() if ok))`]],
+hints:["<code>for dut, test, passed in results:</code> แล้ว <code>if dut not in status: status[dut] = True</code>","<code>if not passed: status[dut] = False</code> — เมื่อเป็น False แล้วจะไม่กลับเป็น True อีก","<code>return sorted(d for d, ok in status.items() if ok)</code>"],
 sol:String.raw`def all_pass_duts(results):
     status = {}
     for dut, test, passed in results:
-        status[dut] = status.get(dut, True) and passed
-    return sorted(d for d, ok in status.items() if ok)`},
-{q:"<b>P3 — หา outlier:</b> <code>find_outliers(values, z=2.0)</code> คืน index ของค่าที่ห่างจาก mean มากกว่า z × std (ใช้ population std) ถ้า list ว่างหรือ std = 0 คืน <code>[]</code>",
+        if dut not in status:
+            status[dut] = True
+        if not passed:
+            status[dut] = False
+    return sorted(d for d, ok in status.items() if ok)`,
+explain:["status จำว่า DUT แต่ละตัว “ยังผ่านทุก test ไหม”","เริ่มที่ True ตอนเจอ DUT ครั้งแรก แล้วถ้ามี test ไหน fail ก็เปลี่ยนเป็น False ถาวร","ท้ายสุดเลือกเฉพาะ DUT ที่ยังเป็น True แล้วเรียง","Big-O: O(n) สำหรับวน + O(m log m) สำหรับเรียง DUT"]},
+{q:"P3 — หา outlier",
+task:`<b>ต้องทำอะไร</b>เขียน <code>find_outliers(values, z=2.0)</code> คืน <b>index</b> ของค่าที่ห่างจากค่าเฉลี่ย (mean) มากกว่า z × ส่วนเบี่ยงเบนมาตรฐาน (std) ถ้า list ว่าง หรือ std เป็น 0 คืน <code>[]</code><br>สูตร: mean = ผลรวม / n, std = √( ผลรวมของ (v − mean)² / n )<br>ตัวอย่าง: <code>[10]*9 + [50]</code> → <code>[9]</code>`,
 starter:String.raw`def find_outliers(values, z=2.0):
+    n = len(values)
+    # 1) ถ้า n == 0 -> return []
+    # 2) คำนวณ mean
+    # 3) คำนวณ std
+    # 4) ถ้า std == 0 -> return []
+    # 5) คืน index ที่ abs(v - mean) > z * std
     pass`,
 test:String.raw`assert find_outliers([10] * 9 + [50]) == [9]
 assert find_outliers([5, 5, 5]) == []
 assert find_outliers([]) == []`,
+tools:[["** 0.5","ยกกำลัง 0.5 = สแควร์รูท",String.raw`print(144 ** 0.5)`],
+["abs(x)","ค่าสัมบูรณ์ (ไม่สนเครื่องหมาย)",String.raw`print(abs(-36), abs(4))`],
+["sum(… for …)","รวมผลของสูตรทุกตัว",String.raw`values = [1, 2, 3]
+mean = sum(values) / len(values)
+print(sum((v - mean) ** 2 for v in values))`],
+["[i for i, v in enumerate(...) if …]","เก็บ index ที่ตรงเงื่อนไข",String.raw`print([i for i, v in enumerate([5, 50, 6]) if v > 10])`]],
+hints:["<code>mean = sum(values) / n</code>","<code>std = (sum((v - mean) ** 2 for v in values) / n) ** 0.5</code>","<code>return [i for i, v in enumerate(values) if abs(v - mean) &gt; z * std]</code>"],
 sol:String.raw`def find_outliers(values, z=2.0):
     n = len(values)
     if n == 0:
@@ -749,62 +1433,98 @@ sol:String.raw`def find_outliers(values, z=2.0):
     std = (sum((v - mean) ** 2 for v in values) / n) ** 0.5
     if std == 0:
         return []
-    return [i for i, v in enumerate(values) if abs(v - mean) > z * std]
-# follow-up ที่อาจโดนถาม: outlier ดึง mean/std ให้เพี้ยน -> ใช้ median/IQR (แบบ box plot) แทนได้`}],
-iq:[
-["ถ้าไฟล์ log ใหญ่ 50 GB จะแก้ P1 อย่างไร","อย่าโหลดทั้งไฟล์เข้า list ให้วน file object ทีละบรรทัด (มันเป็น iterator อยู่แล้ว) หน่วยความจำจะเหลือแค่ขนาดของ set ผลลัพธ์ ถ้ายังช้าค่อยแบ่งไฟล์ประมวลผลขนาน","Stream the file line by line instead of loading it; memory then depends only on the result set."],
-["จะทดสอบฟังก์ชันของตัวเองอย่างไร","เขียน test ด้วย pytest ครอบคลุมกรณีปกติ, ขอบ spec พอดี, input ว่าง, ข้อมูลเสีย และข้อมูลใหญ่ — คำถามนี้สำคัญมากสำหรับตำแหน่ง Test Engineer","I would write pytest cases for normal input, boundary values, empty input, malformed data and large data."]]});
+    return [i for i, v in enumerate(values) if abs(v - mean) > z * std]`,
+explain:["ตรวจ list ว่างก่อน กันการหารด้วย 0","สูตร std แบบ population (หารด้วย n) ตามโจทย์","ถ้าทุกค่าเท่ากัน std = 0 ไม่มี outlier","ตัวอย่าง: mean = 14, std = 12, เกณฑ์ = 24 ค่า 50 ห่าง 36 จึงเป็น outlier","คำถามต่อที่อาจโดน: outlier ดึง mean และ std ให้เพี้ยน จึงอาจใช้ median และ IQR แบบ box plot แทน — ตรงกับงาน data ที่คุณทำอยู่"]}],
+iq:[["จะทดสอบฟังก์ชันของตัวเองอย่างไร","เขียน test ด้วย pytest ครอบคลุม: ค่าปกติ, ขอบ spec พอดี, input ว่าง, ข้อมูลเสีย และข้อมูลขนาดใหญ่ — สำคัญมากสำหรับตำแหน่ง Test Engineer","I would write pytest cases for normal input, boundary values, empty input, malformed data and large data."]]});
 
-/* ---------- render ---------- */
+/* ================= render ================= */
 const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let done = new Set(store.get("pyb_done") || []);
+let done = new Set(store.get("pyb2_done") || []);
 const $ = s => document.querySelector(s);
+const ALL = L.length;
 
 function renderMap(cur){
-  $("#map").innerHTML = L.map((l,i)=>`<button class="stop${done.has(l.id)?" done":""}${l.id===cur?" cur":""}" data-go="${l.id}" aria-label="บทที่ ${i+1} ${l.t}"><span class="dot">${done.has(l.id)?"✓":i+1}</span><span>${l.t.split(" ")[0]}</span></button>`).join("");
-  $("#nav").innerHTML = L.map((l,i)=>`<a href="#${l.id}" class="${l.id===cur?"on":""}">${i+1}. ${l.t}</a>`).join("");
-  $("#prog").textContent = `เรียนแล้ว ${done.size}/${L.length}`;
+  $("#map").innerHTML = L.map((l,i)=>`<button class="stop${done.has(l.id)?" done":""}${l.id===cur?" cur":""}" data-go="${l.id}" aria-label="บทที่ ${i} ${l.t}"><span class="dot">${done.has(l.id)?"✓":i}</span><span>${l.t.split(" ")[0]}</span></button>`).join("");
+  $("#nav").innerHTML = L.map((l,i)=>`<a href="#${l.id}" class="${l.id===cur?"on":""}">${i}. ${l.t}</a>`).join("") + `<a href="#ref" class="${cur==="ref"?"on":""}">คำสั่งทั้งหมด</a>`;
+  $("#prog").textContent = `เรียนแล้ว ${done.size}/${ALL}`;
 }
 
-function editor(id,label,code,withCheck){
+function editor(id,label,withCheck,small){
   return `<div class="ed" data-id="${id}">
   <div class="bar"><span class="lab">${label}</span>
   <button class="b go" data-act="run">▶ Run</button>
   ${withCheck?`<button class="b go" data-act="check">✓ ตรวจคำตอบ</button>`:""}
-  <button class="b" data-act="reset">รีเซ็ต</button>
+  ${small?"":`<button class="b" data-act="reset">รีเซ็ต</button>`}
   <button class="b" data-act="copy">Copy</button></div>
   <textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="${label}"></textarea>
   <pre class="out" aria-live="polite"></pre></div>`;
 }
 
+const HOWTO = `<div class="howto"><b>วิธีทำ Hands-on</b><ol>
+<li>อ่านกรอบ “ต้องทำอะไร” และตัวอย่าง input → output</li>
+<li>เปิด “คำสั่งที่ต้องใช้” แล้วกด ▶ Run ตัวอย่างสั้น ๆ ให้เห็นว่าแต่ละคำสั่งทำอะไร</li>
+<li>ในกล่องโค้ดของคุณ ทำตาม comment ทีละขั้น และลบ <code>pass</code> ออก</li>
+<li>กด ✓ ตรวจคำตอบ — ถ้าไม่ผ่านจะบอกว่า test บรรทัดไหน fail</li>
+<li>ติดเมื่อไหร่ เปิดคำใบ้ทีละข้อ แล้วค่อยดูเฉลยพร้อมคำอธิบายเป็นอย่างสุดท้าย</li></ol></div>`;
+
 const codeMap = {};
+function exHtml(l,e,j){
+  const k = `${l.id}-ex${j}`;
+  codeMap[k] = {start:e.starter,test:e.test};
+  codeMap[k+"-sol"] = {start:e.sol};
+  let h = `<div class="ex"><h4>แบบฝึกหัด ${j+1}: ${e.q}</h4><div class="task">${e.task}</div>`;
+  if (e.tools && e.tools.length){
+    h += `<details class="tools"><summary>🧰 คำสั่งที่ต้องใช้ (${e.tools.length})</summary>`;
+    e.tools.forEach((t,n)=>{ const tk = `${k}-t${n}`; codeMap[tk] = {start:t[2]}; h += `<h5>${t[0]}</h5><p>${t[1]}</p>${editor(tk,"ลองรัน",false,true)}`; });
+    h += `</details>`;
+  }
+  h += editor(k,"โค้ดของคุณ",true,false);
+  (e.hints||[]).forEach((x,n)=>{ h += `<details class="hint"><summary>💡 คำใบ้ ${n+1}</summary><p>${x}</p></details>`; });
+  h += `<details><summary>ดูเฉลย + อธิบายทีละบรรทัด</summary>${editor(k+"-sol","เฉลย (กด Run ได้)",false,true)}<ol class="explain">${(e.explain||[]).map(x=>`<li>${x}</li>`).join("")}</ol></details></div>`;
+  return h;
+}
+
+function fillEditors(){
+  document.querySelectorAll(".ed").forEach(ed=>{
+    const ta = ed.querySelector("textarea"), k = ed.dataset.id;
+    const saved = (k.endsWith("-sol") || /-t\d+$/.test(k) || k.startsWith("g-")) ? null : store.get("pyb2_code_"+k);
+    ta.value = saved ?? codeMap[k].start;
+    fit(ta);
+  });
+}
+
+function renderRef(){
+  renderMap("ref");
+  const seen = new Map();
+  L.forEach((l,i)=>l.ex.forEach(e=>(e.tools||[]).forEach(t=>{ if(!seen.has(t[0])) seen.set(t[0],{t,i}); })));
+  let h = `<h2>คำสั่งทั้งหมดในคอร์ส</h2><p class="goal">รวมทุกคำสั่งจากกล่อง “คำสั่งที่ต้องใช้” ไว้ที่เดียว เรียงตามบทที่เจอครั้งแรก ใช้ทบทวนก่อนสัมภาษณ์</p>`;
+  let n = 0, lastI = -1;
+  for (const {t,i} of seen.values()){
+    if (i !== lastI){ h += `<h3>บทที่ ${i} · ${L[i].t}</h3>`; lastI = i; }
+    const id = `g-${n++}`; codeMap[id] = {start:t[2]};
+    h += `<h5>${t[0]}</h5><p>${t[1]}</p>${editor(id,"ลองรัน",false,true)}`;
+  }
+  $("#lesson").innerHTML = h;
+  fillEditors();
+}
+
 function render(id){
   const i = Math.max(0, L.findIndex(l=>l.id===id));
   const l = L[i];
   renderMap(l.id);
   codeMap[l.id+"-demo"] = {start:l.demo};
-  let h = `<h2>บทที่ ${i+1} · ${l.t}</h2><p class="goal">${l.goal} · ประมาณ ${l.min} นาที</p>${l.body}
-  <h3>ลองรัน (แก้โค้ดได้)</h3>${editor(l.id+"-demo","ตัวอย่าง",l.demo,false)}<h3>Hands-on</h3>`;
-  l.ex.forEach((e,j)=>{
-    const k = `${l.id}-ex${j}`;
-    codeMap[k] = {start:e.starter,test:e.test};
-    h += `<div class="ex"><h4>แบบฝึกหัด ${j+1}</h4><p>${e.q}</p>${editor(k,"โค้ดของคุณ",e.starter,true)}
-    <details><summary>ดูเฉลย</summary><div class="ed" data-id="${k}-sol"><div class="bar"><span class="lab">เฉลย</span><button class="b" data-act="copy">Copy</button></div><textarea readonly></textarea></div></details></div>`;
-    codeMap[k+"-sol"] = {start:e.sol};
-  });
+  let h = `<h2>บทที่ ${i} · ${l.t}</h2><p class="goal">${l.goal} · ประมาณ ${l.min} นาที</p>${l.body}
+  <h3>ลองรันตัวอย่าง (แก้โค้ดแล้วรันใหม่ได้)</h3>${editor(l.id+"-demo","ตัวอย่าง",false,false)}
+  <h3>Hands-on</h3>${HOWTO}`;
+  l.ex.forEach((e,j)=>{ h += exHtml(l,e,j); });
   h += `<h3>คำถามสัมภาษณ์ที่เจอบ่อย</h3>` + l.iq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p><p class="say">Say it: “${q[2]}”</p></details>`).join("");
   h += `<div class="done-row"><button class="b go" data-act="done">${done.has(l.id)?"✓ เรียนบทนี้แล้ว (กดเพื่อยกเลิก)":"ทำเครื่องหมายว่าเรียนจบบทนี้"}</button>
   ${i<L.length-1?`<a class="b" style="text-decoration:none;display:inline-flex;align-items:center" href="#${L[i+1].id}">บทถัดไป →</a>`:""}</div>
-  <p class="note">โค้ดที่พิมพ์ไว้จะถูกจำในเบราว์เซอร์นี้ · Python รันในหน้าเว็บผ่าน Pyodide (โหลดครั้งแรก ~10 MB)</p>`;
+  <p class="note">โค้ดที่พิมพ์ไว้จะถูกจำในเบราว์เซอร์นี้ · Python รันในหน้าเว็บผ่าน Pyodide (ครั้งแรกโหลดประมาณ 10 MB)</p>`;
   $("#lesson").innerHTML = h;
-  document.querySelectorAll(".ed").forEach(ed=>{
-    const ta = ed.querySelector("textarea"), k = ed.dataset.id;
-    const saved = k.endsWith("-sol") ? null : store.get("pyb_code_"+k);
-    ta.value = saved ?? codeMap[k].start;
-    fit(ta);
-  });
+  fillEditors();
 }
-function fit(ta){ta.rows = Math.min(28, ta.value.split("\n").length + 1)}
+function fit(ta){ta.rows = Math.min(30, ta.value.split("\n").length + 1)}
 
 /* ---------- Pyodide ---------- */
 let py = null, loading = null;
@@ -834,6 +1554,7 @@ except AssertionError as e:
     print("\n❌ ยังไม่ผ่าน:", e if str(e) else "ผลลัพธ์ไม่ตรงกับที่คาดไว้")
     tb = traceback.extract_tb(sys.exc_info()[2])[-1]
     print("   test ที่ fail:", CODE.splitlines()[tb.lineno - 1].strip())
+    print("   เคล็ดลับ: ลอง print ผลของฟังก์ชันคุณกับ input ในบรรทัดนี้ดู")
 except Exception:
     traceback.print_exc(limit=-1)
 finally:
@@ -849,7 +1570,7 @@ async function run(ed, check){
     if (check) code += "\n\n# ---- tests ----\n" + codeMap[k].test;
     p.globals.set("CODE", code); p.globals.set("CHECK", !!check);
     const r = p.runPython(WRAP);
-    out.textContent = r.trim() || "(ไม่มี output)";
+    out.textContent = r.trim() || "(ไม่มี output — ถ้าอยากเห็นค่า ให้ใช้ print)";
     if (/Traceback|❌/.test(r)) out.classList.add("err");
   }catch(e){out.classList.add("err");out.textContent = "รันไม่ได้: " + e.message}
 }
@@ -861,23 +1582,24 @@ document.addEventListener("click", async ev=>{
   const act = b.dataset.act, ed = b.closest(".ed");
   if (act==="run") run(ed,false);
   else if (act==="check") run(ed,true);
-  else if (act==="reset"){const ta=ed.querySelector("textarea");ta.value=codeMap[ed.dataset.id].start;fit(ta);store.set("pyb_code_"+ed.dataset.id,null);ed.querySelector(".out").textContent=""}
+  else if (act==="reset"){const ta=ed.querySelector("textarea");ta.value=codeMap[ed.dataset.id].start;fit(ta);store.set("pyb2_code_"+ed.dataset.id,null);ed.querySelector(".out").textContent=""}
   else if (act==="copy"){try{await navigator.clipboard.writeText(ed.querySelector("textarea").value);b.textContent="Copied ✓"}catch(e){b.textContent="Copy ไม่ได้"}setTimeout(()=>b.textContent="Copy",1500)}
-  else if (act==="done"){const id=(location.hash.slice(1)||L[0].id);done.has(id)?done.delete(id):done.add(id);store.set("pyb_done",[...done]);render(id)}
+  else if (act==="done"){const id=(location.hash.slice(1)||L[0].id);done.has(id)?done.delete(id):done.add(id);store.set("pyb2_done",[...done]);render(id)}
 });
 document.addEventListener("input", ev=>{
   const ta = ev.target; if (ta.tagName!=="TEXTAREA") return;
-  fit(ta); const k = ta.closest(".ed").dataset.id; store.set("pyb_code_"+k, ta.value);
+  fit(ta); const k = ta.closest(".ed").dataset.id;
+  if (!/-t\d+$/.test(k) && !k.startsWith("g-") && !k.endsWith("-sol")) store.set("pyb2_code_"+k, ta.value);
 });
 document.addEventListener("keydown", ev=>{
   const ta = ev.target;
-  if (ta.tagName==="TEXTAREA" && !ta.readOnly && ev.key==="Tab" && !ev.shiftKey){
+  if (ta.tagName==="TEXTAREA" && ev.key==="Tab" && !ev.shiftKey){
     ev.preventDefault(); const s=ta.selectionStart; ta.setRangeText("    ",s,ta.selectionEnd,"end");
     ta.dispatchEvent(new Event("input",{bubbles:true}));
   }
   if (ta.tagName==="TEXTAREA" && (ev.ctrlKey||ev.metaKey) && ev.key==="Enter"){ev.preventDefault();run(ta.closest(".ed"),false)}
 });
-function route(){const id=location.hash.slice(1);render(L.some(l=>l.id===id)?id:L[0].id);window.scrollTo({top:0})}
+function route(){const id=location.hash.slice(1); if(id==="ref"){renderRef();} else render(L.some(l=>l.id===id)?id:L[0].id); window.scrollTo({top:0})}
 window.addEventListener("hashchange", route);
 route();
 }
