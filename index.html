@@ -23,15 +23,15 @@ h5{font:700 15px "JetBrains Mono",monospace;margin:14px 0 2px}
 .wrap{max-width:980px;margin:0 auto}
 .hero{background:var(--mint);color:#0b0b10}
 .hero p{max-width:62ch;margin:.2em 0 0}
-.map{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));margin-top:28px;position:relative}
-.map::before{content:"";position:absolute;left:5%;right:5%;top:22px;height:3px;background:#0b0b10;opacity:.25}
+.map{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));margin-top:28px;position:relative}
+.map::before{content:"";position:absolute;left:4.5%;right:4.5%;top:22px;height:3px;background:#0b0b10;opacity:.25}
 .stop{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:#0b0b10;font:600 12px/1.2 Inter,"IBM Plex Sans Thai",sans-serif;cursor:pointer;padding:0 2px;min-height:44px;text-align:center}
 .dot{width:46px;height:46px;border-radius:50%;background:#fff;border:3px solid #0b0b10;display:grid;place-items:center;font:700 17px "Space Grotesk",sans-serif;transition:transform .2s}
 .stop.done .dot{background:#0b0b10;color:var(--mint)}
 .stop.cur .dot{transform:scale(1.12);box-shadow:0 0 0 5px rgba(11,11,16,.15)}
 .stop:focus-visible{outline:3px solid #0b0b10;outline-offset:3px;border-radius:8px}
 .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-weight:600}
-@media(max-width:700px){.stop span{display:none}.dot{width:30px;height:30px;font-size:13px;border-width:2px}.map::before{top:14px}}
+@media(max-width:700px){.stop span:not(.dot){display:none}.dot{width:30px;height:30px;font-size:13px;border-width:2px}.map::before{top:14px}}
 nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
 @media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
 nav a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
@@ -84,9 +84,9 @@ th{font-family:"Space Grotesk","IBM Plex Sans Thai",sans-serif}
 <header class="band hero">
   <div class="wrap">
     <h1>Python Basics Sprint</h1>
-    <p>คอร์สปูพื้น Python 10 บท สำหรับเตรียมสัมภาษณ์ เริ่มจากศูนย์แบบค่อยเป็นค่อยไป ทุกบทกด ▶ รันโค้ดได้ในหน้านี้ และทุกแบบฝึกหัดมีคำอธิบาย คำสั่งที่ต้องใช้ คำใบ้ทีละขั้น และเฉลยพร้อมอธิบายทีละบรรทัด</p>
+    <p>คอร์สปูพื้น Python 11 บท สำหรับเตรียมสัมภาษณ์ เริ่มจากศูนย์แบบค่อยเป็นค่อยไป ทุกบทกด ▶ รันโค้ดได้ในหน้านี้ และทุกแบบฝึกหัดมีคำอธิบาย คำสั่งที่ต้องใช้ คำใบ้ทีละขั้น และเฉลยพร้อมอธิบายทีละบรรทัด</p>
     <div class="map" id="map"></div>
-    <div class="meta"><span>10 บท × 35–50 นาที</span><span id="prog">เรียนแล้ว 0/10</span><span>เริ่มที่บท 0 ก่อนนะ</span></div>
+    <div class="meta"><span>11 บท × 35–50 นาที</span><span id="prog">เรียนแล้ว 0/11</span><span>เริ่มที่บท 0 ก่อนนะ</span></div>
   </div>
 </header>
 <nav class="scroll" id="nav" aria-label="บทเรียน"></nav>
@@ -1437,6 +1437,286 @@ sol:String.raw`def find_outliers(values, z=2.0):
 explain:["ตรวจ list ว่างก่อน กันการหารด้วย 0","สูตร std แบบ population (หารด้วย n) ตามโจทย์","ถ้าทุกค่าเท่ากัน std = 0 ไม่มี outlier","ตัวอย่าง: mean = 14, std = 12, เกณฑ์ = 24 ค่า 50 ห่าง 36 จึงเป็น outlier","คำถามต่อที่อาจโดน: outlier ดึง mean และ std ให้เพี้ยน จึงอาจใช้ median และ IQR แบบ box plot แทน — ตรงกับงาน data ที่คุณทำอยู่"]}],
 iq:[["จะทดสอบฟังก์ชันของตัวเองอย่างไร","เขียน test ด้วย pytest ครอบคลุม: ค่าปกติ, ขอบ spec พอดี, input ว่าง, ข้อมูลเสีย และข้อมูลขนาดใหญ่ — สำคัญมากสำหรับตำแหน่ง Test Engineer","I would write pytest cases for normal input, boundary values, empty input, malformed data and large data."]]});
 
+/* ================= L10 ================= */
+L.push({id:"l10",t:"Test Engineer toolkit",min:50,
+goal:"ใช้ 4 เครื่องมือที่งาน Test Engineer ใช้ทุกวัน: regex ดึงค่าจาก log, สถิติและ Cpk, pandas สรุป yield และเขียน test แบบ pytest",
+body:String.raw`<p>บทนี้ต่อยอดจากบทที่ 6 (ไฟล์) และบทที่ 9 (โจทย์ Test Engineer) เป็นเครื่องมือที่ผู้สัมภาษณ์สายทดสอบมักถามว่า “เคยใช้ไหม ใช้ทำอะไร”</p>
+
+<h3>1. regex — ดึงค่าจาก log</h3>
+<p><b>regex</b> (regular expression) คือ “แพทเทิร์นของข้อความ” ใช้บอกว่าข้อความที่ต้องการหน้าตาเป็นอย่างไร เหมาะกับ log ที่รูปแบบไม่แน่นอน ซึ่ง <code>split()</code> ทำได้ยาก ใช้ผ่าน module <code>re</code></p>
+<table><tr><th>แพทเทิร์น</th><th>ความหมาย</th><th>ตัวอย่างที่ตรง</th></tr>
+<tr><td><code>\d</code></td><td>ตัวเลข 1 ตัว</td><td>7</td></tr>
+<tr><td><code>\d+</code></td><td>ตัวเลขติดกัน 1 ตัวขึ้นไป</td><td>07, 123</td></tr>
+<tr><td><code>\.</code></td><td>จุดจริง ๆ (จุดเฉย ๆ แปลว่า “ตัวอะไรก็ได้”)</td><td>.</td></tr>
+<tr><td><code>\s+</code></td><td>ช่องว่าง 1 ตัวขึ้นไป</td><td>เว้นวรรค, tab</td></tr>
+<tr><td><code>( )</code></td><td><b>group</b>: ส่วนที่อยากดึงออกมา</td><td><code>(\d+)</code></td></tr></table>
+<pre class="mini"><code>import re
+m = re.search(r"VBAT=(\d+\.\d+)V", "DUT#07 VBAT=3.291V PASS")
+if m:                       # ถ้าไม่เจอ m จะเป็น None
+    print(m.group(1))       # '3.291' (ยังเป็น str ต้อง float() เอง)</code></pre>
+<p>ใส่ <code>r</code> หน้า string เสมอ (raw string) เพื่อให้ <code>\d</code> ถูกส่งถึง regex ตรง ๆ · <code>re.findall()</code> คืนทุกจุดที่ตรงเป็น list · ถ้าใช้แพทเทิร์นเดิมซ้ำหลายบรรทัด ให้ <code>re.compile()</code> ครั้งเดียวก่อนวนลูป</p>
+
+<h3>2. สถิติพื้นฐานและ Cpk</h3>
+<p>module <code>statistics</code> มีมาให้ในตัว ไม่ต้องติดตั้ง</p>
+<ul><li><code>statistics.mean()</code> ค่าเฉลี่ย · <code>median()</code> ค่ากลาง (ไม่ค่อยเพี้ยนเพราะ outlier)</li>
+<li><code>statistics.stdev()</code> ส่วนเบี่ยงเบนมาตรฐานแบบ <b>sample</b> (หารด้วย n−1) ใช้เมื่อข้อมูลเป็นตัวอย่างจากการผลิต · <code>pstdev()</code> แบบ population (หารด้วย n) ตามบทที่ 9</li></ul>
+<p><b>Cpk</b> (process capability index) บอกว่ากระบวนการผลิต “อยู่ใน spec ได้สบายแค่ไหน” โดยดูว่าค่าเฉลี่ยห่างจากขอบ spec ที่ใกล้ที่สุดกี่เท่าของ 3σ</p>
+<pre class="mini"><code>Cpk = min(USL − mean, mean − LSL) / (3 × std)
+USL = ขอบบนของ spec, LSL = ขอบล่าง
+Cpk ≥ 1.33 → ทั่วไปถือว่าดี   ·   Cpk &lt; 1.0 → มีของหลุด spec แน่นอน</code></pre>
+
+<h3>3. pandas — สรุปผลจาก CSV</h3>
+<p><b>pandas</b> คือ library จัดการตารางข้อมูล ตารางเรียกว่า <b>DataFrame</b> (df) คล้ายชีตใน Excel คุณใช้อยู่แล้วตอนทำ data analysis บทนี้เน้นให้ <b>เขียนเองได้โดยไม่ต้องพึ่ง AI</b></p>
+<pre class="mini"><code>import io
+import pandas as pd
+df = pd.read_csv(io.StringIO(text))   # บนเครื่องจริงใช้ pd.read_csv("result.csv")
+df.head()                             # ดู 5 แถวแรก
+df[df["result"] == "FAIL"]            # กรองแถว
+df.groupby("station")["vbat"].mean()  # จัดกลุ่มแล้วสรุปค่า
+df["vbat"].describe()                 # count, mean, std, min, max ในคำสั่งเดียว</code></pre>
+<p>ครั้งแรกที่รันโค้ดที่ <code>import pandas</code> หน้าเว็บจะโหลด pandas เพิ่ม รอสักครู่</p>
+
+<h3>4. pytest — เขียน test ให้โค้ดตัวเอง</h3>
+<p><b>pytest</b> คือเครื่องมือรัน test ที่นิยมที่สุดใน Python กติกาง่ายมาก:</p>
+<ul><li>ตั้งชื่อไฟล์ <code>test_xxx.py</code> และชื่อฟังก์ชัน <code>test_xxx()</code></li>
+<li>ข้างในใช้ <code>assert</code> แบบเดียวกับที่ใช้ทั้งคอร์ส</li>
+<li>สั่ง <code>pytest -q</code> ใน terminal มันจะหาฟังก์ชัน <code>test_</code> ทุกตัวมารันให้เอง</li></ul>
+<pre class="mini"><code>import pytest
+
+def test_in_spec_boundary():
+    assert in_spec(3.2, 3.2, 3.4)      # ขอบ spec พอดีต้องผ่าน
+
+@pytest.mark.parametrize("val", [3.1, 3.5])   # รัน test เดิมกับหลายค่า
+def test_out_of_spec(val):
+    assert not in_spec(val, 3.2, 3.4)
+
+def test_cpk_needs_data():
+    with pytest.raises(ValueError):    # คาดว่าต้องเกิด error นี้
+        cpk([3.3], 3.2, 3.4)</code></pre>
+<p>pytest รันในหน้าเว็บไม่ได้ แบบฝึกหัดข้อ 4 จึงให้เขียนฟังก์ชัน <code>test_</code> แล้วปุ่มตรวจคำตอบจะทำหน้าที่แทน pytest และยังลอง “ใส่บั๊ก” เข้าไปดูว่า test ของคุณจับได้หรือไม่ ลองรันจริงบนเครื่องด้วย <code>pip install pytest</code> ได้</p>
+<p><b>test ที่ดีต้องมี 3 กลุ่ม:</b> ค่าปกติ, ค่าที่ขอบ spec พอดี (boundary) และค่าที่อยู่นอก spec · บั๊กส่วนใหญ่ซ่อนอยู่ที่ขอบ เช่น ใช้ <code>&lt;</code> แทน <code>&lt;=</code></p>`,
+demo:String.raw`import re, statistics
+
+log = """10:02:11 INFO DUT#07 VBAT=3.291V PASS
+10:02:15 WARN DUT#12 VBAT=3.105V FAIL
+10:02:16 INFO tester idle
+10:02:20 INFO DUT#03 VBAT=3.300V PASS"""
+
+volts = []
+for line in log.splitlines():
+    m = re.search(r"VBAT=(\d+\.\d+)V", line)
+    if m:
+        volts.append(float(m.group(1)))
+
+print("ค่าที่ดึงได้:", volts)
+print("mean  =", round(statistics.mean(volts), 3))
+print("median=", statistics.median(volts))
+print("stdev =", round(statistics.stdev(volts), 4))
+print("ทุกเลข DUT:", re.findall(r"DUT#(\d+)", log))`,
+ex:[
+{q:"ดึงเลข DUT และแรงดันจาก log ด้วย regex",
+task:String.raw`<b>ต้องทำอะไร</b>เขียน <code>parse_log(lines)</code> รับ list ของบรรทัด log แล้วคืน list ของ tuple <code>(dut, vbat)</code> โดย dut เป็น int และ vbat เป็น float เรียงตามลำดับที่เจอ <b>ข้ามบรรทัดที่ไม่มีข้อมูลนี้</b><br>ตัวอย่าง: <code>"2026-12-01 10:02:11 INFO DUT#07 VBAT=3.291V PASS"</code> → <code>(7, 3.291)</code>`,
+starter:String.raw`import re
+
+def parse_log(lines):
+    pat = re.compile(r"")   # 1) เขียนแพทเทิร์นที่มี 2 group: เลข DUT และค่า VBAT
+    out = []
+    for line in lines:
+        # 2) ใช้ pat.search(line) แล้วเก็บผลไว้ในตัวแปร m
+        # 3) ถ้า m ไม่ใช่ None: แปลง group(1) เป็น int, group(2) เป็น float
+        #    แล้ว append เป็น tuple เข้า out
+        pass
+    return out`,
+test:String.raw`lines = ["2026-12-01 10:02:11 INFO DUT#07 VBAT=3.291V PASS",
+         "2026-12-01 10:02:15 WARN DUT#12 VBAT=3.105V FAIL",
+         "2026-12-01 10:02:16 INFO tester idle",
+         "2026-12-01 10:02:20 INFO DUT#3 VBAT=3.300V PASS"]
+assert parse_log(lines) == [(7, 3.291), (12, 3.105), (3, 3.3)]
+assert parse_log([]) == []`,
+tools:[["re.search(pattern, text)","หาจุดแรกที่ตรงแพทเทิร์น คืน match object หรือ None ถ้าไม่เจอ",String.raw`import re
+print(re.search(r"DUT#(\d+)", "INFO DUT#07 PASS"))
+print(re.search(r"DUT#(\d+)", "tester idle"))`],
+["m.group(n)","ดึงข้อความใน group ที่ n (นับวงเล็บจากซ้าย เริ่มที่ 1)",String.raw`import re
+m = re.search(r"DUT#(\d+) VBAT=(\d+\.\d+)V", "DUT#07 VBAT=3.291V")
+print(m.group(1), m.group(2))
+print(int(m.group(1)), float(m.group(2)))`],
+["re.compile(pattern)","แปลงแพทเทิร์นครั้งเดียว แล้วใช้ .search() ซ้ำได้เร็วขึ้น",String.raw`import re
+pat = re.compile(r"\d+")
+for s in ["a12", "b7", "none"]:
+    print(s, pat.search(s))`],
+["re.findall(pattern, text)","คืนทุกจุดที่ตรงเป็น list (ถ้ามี group จะคืนเฉพาะส่วนใน group)",String.raw`import re
+print(re.findall(r"=(\d+\.\d+)", "V1=3.30 V2=1.81 V3=5.02"))`]],
+hints:["แพทเทิร์น: <code>r\"DUT#(\\d+)\\s+VBAT=(\\d+\\.\\d+)V\"</code> — group แรกคือเลข DUT group ที่สองคือแรงดัน","ในลูป: <code>m = pat.search(line)</code> แล้ว <code>if m:</code>","<code>out.append((int(m.group(1)), float(m.group(2))))</code> — สังเกตว่ามีวงเล็บ 2 ชั้น เพราะ append รับ tuple 1 ตัว"],
+sol:String.raw`import re
+
+def parse_log(lines):
+    pat = re.compile(r"DUT#(\d+)\s+VBAT=(\d+\.\d+)V")
+    out = []
+    for line in lines:
+        m = pat.search(line)
+        if m:
+            out.append((int(m.group(1)), float(m.group(2))))
+    return out`,
+explain:["<code>DUT#</code> ตรงกับข้อความตรง ๆ แล้ว <code>(\\d+)</code> จับเลขกี่หลักก็ได้ เช่น 07 หรือ 3","<code>\\s+</code> ยอมให้มีช่องว่างกี่ตัวก็ได้ระหว่าง DUT กับ VBAT","<code>(\\d+\\.\\d+)</code> คือ ตัวเลข จุด ตัวเลข เช่น 3.291 ต้องใช้ <code>\\.</code> เพราะจุดเฉย ๆ แปลว่าตัวอะไรก็ได้","บรรทัด “tester idle” ไม่ตรง search จึงคืน None และ <code>if m:</code> ข้ามไป","<code>int(\"07\")</code> ได้ 7 ไม่ต้องตัดเลข 0 ข้างหน้าเอง","คำถามต่อที่อาจโดน: log ใหญ่หลาย GB ทำอย่างไร — เปิดไฟล์ด้วย with แล้ววนทีละบรรทัด ไม่ใช้ readlines()"]},
+{q:"คำนวณ Cpk",
+task:String.raw`<b>ต้องทำอะไร</b>เขียน <code>cpk(values, lsl, usl)</code> คืนค่า Cpk ปัดทศนิยม 2 ตำแหน่ง ใช้ <code>statistics.mean</code> และ <code>statistics.stdev</code> (แบบ sample)<br>ถ้าข้อมูลน้อยกว่า 2 ตัว หรือ std เป็น 0 ให้ <code>raise ValueError</code><br>ตัวอย่าง: <code>cpk([3.29, 3.30, 3.31, 3.30, 3.30], 3.20, 3.40)</code> → <code>4.71</code>`,
+starter:String.raw`import statistics
+
+def cpk(values, lsl, usl):
+    # 1) ถ้า len(values) < 2 -> raise ValueError("need at least 2 values")
+    # 2) คำนวณ mean และ sd ด้วย module statistics
+    # 3) ถ้า sd == 0 -> raise ValueError("std is zero")
+    # 4) Cpk = min(usl - mean, mean - lsl) / (3 * sd) แล้วปัด 2 ตำแหน่ง
+    pass`,
+test:String.raw`assert cpk([3.29, 3.30, 3.31, 3.30, 3.30], 3.20, 3.40) == 4.71
+assert cpk([3.35, 3.37, 3.39, 3.37, 3.37], 3.20, 3.40) == 0.71
+_ok = False
+try:
+    cpk([3.3], 3.2, 3.4)
+except ValueError:
+    _ok = True
+assert _ok, "ข้อมูลตัวเดียวต้อง raise ValueError"`,
+tools:[["statistics.mean / stdev","ค่าเฉลี่ย และส่วนเบี่ยงเบนมาตรฐานแบบ sample (หารด้วย n−1)",String.raw`import statistics
+data = [3.29, 3.30, 3.31, 3.30, 3.30]
+print(statistics.mean(data))
+print(statistics.stdev(data))
+print(statistics.pstdev(data))   # แบบ population เทียบดู`],
+["min(a, b)","คืนค่าที่น้อยกว่า ใช้เลือกขอบ spec ที่ใกล้ค่าเฉลี่ยที่สุด",String.raw`mean, lsl, usl = 3.37, 3.20, 3.40
+print(usl - mean, mean - lsl)
+print(min(usl - mean, mean - lsl))`],
+["raise ValueError(...)","หยุดฟังก์ชันพร้อมบอกว่า input ใช้ไม่ได้ (ทวนจากบทที่ 6)",String.raw`def check(n):
+    if n < 2:
+        raise ValueError("need at least 2 values")
+    return "ok"
+try:
+    check(1)
+except ValueError as e:
+    print("จับได้:", e)`],
+["round(x, 2)","ปัดทศนิยม 2 ตำแหน่ง",String.raw`print(round(4.714045, 2))`]],
+hints:["<code>if len(values) &lt; 2: raise ValueError(\"need at least 2 values\")</code>","<code>mean = statistics.mean(values)</code> และ <code>sd = statistics.stdev(values)</code>","<code>return round(min(usl - mean, mean - lsl) / (3 * sd), 2)</code>"],
+sol:String.raw`import statistics
+
+def cpk(values, lsl, usl):
+    if len(values) < 2:
+        raise ValueError("need at least 2 values")
+    mean = statistics.mean(values)
+    sd = statistics.stdev(values)
+    if sd == 0:
+        raise ValueError("std is zero")
+    return round(min(usl - mean, mean - lsl) / (3 * sd), 2)`,
+explain:["ตรวจ input ก่อน: stdev ต้องใช้ข้อมูลอย่างน้อย 2 ตัว และกันการหารด้วย 0","ตัวอย่างแรก mean = 3.30 อยู่กลาง spec พอดี ห่างทั้งสองขอบ 0.10 และ sd ≈ 0.00707 ได้ Cpk ≈ 4.71 ดีมาก","ตัวอย่างที่สอง mean = 3.37 ชิดขอบบน ห่าง USL แค่ 0.03 จึงได้ Cpk ≈ 0.71 ต่ำกว่า 1 แปลว่ามีของหลุด spec","นี่คือเหตุผลที่ใช้ min(): Cpk ถูกตัดสินโดยขอบที่ใกล้ที่สุด","คำถามต่อที่อาจโดน: Cp ต่างจาก Cpk อย่างไร — Cp ดูแค่ความกว้างของการกระจาย (USL−LSL)/(6σ) ไม่สนว่าค่าเฉลี่ยเยื้องไปทางไหน ส่วน Cpk นับการเยื้องด้วย"]},
+{q:"สรุป yield แต่ละ station ด้วย pandas",
+task:String.raw`<b>ต้องทำอะไร</b>เขียน <code>yield_by_station(csv_text)</code> รับข้อความ CSV ที่มีคอลัมน์ <code>dut, station, result</code> (result เป็น PASS หรือ FAIL) แล้วคืน dict <code>{station: yield %}</code> ปัดทศนิยม 1 ตำแหน่ง<br><b>yield</b> = จำนวน PASS / จำนวนทั้งหมด × 100<br>ตัวอย่าง: ICT ผ่าน 3 ใน 4 → <code>75.0</code>`,
+starter:String.raw`import io
+import pandas as pd
+
+def yield_by_station(csv_text):
+    df = pd.read_csv(io.StringIO(csv_text))
+    # 1) สร้างคอลัมน์ใหม่ df["ok"] = True ถ้า result เป็น "PASS"
+    # 2) groupby("station") แล้วหา mean ของ ok (True=1, False=0) แล้วคูณ 100
+    # 3) วนผลลัพธ์ด้วย .items() แล้วสร้าง dict ที่ปัด 1 ตำแหน่ง
+    pass`,
+test:String.raw`CSV = """dut,station,result
+1,ICT,PASS
+2,ICT,PASS
+3,ICT,FAIL
+4,ICT,PASS
+1,FCT,PASS
+2,FCT,FAIL
+4,FCT,PASS
+"""
+assert yield_by_station(CSV) == {"FCT": 66.7, "ICT": 75.0}`,
+tools:[["pd.read_csv(io.StringIO(text))","อ่าน CSV จากข้อความเป็น DataFrame (บนเครื่องจริงใส่ชื่อไฟล์แทน)",String.raw`import io
+import pandas as pd
+df = pd.read_csv(io.StringIO("dut,result\n1,PASS\n2,FAIL"))
+print(df)`],
+["df[\"ok\"] = df[\"result\"] == \"PASS\"","เปรียบเทียบทั้งคอลัมน์ทีเดียว ได้คอลัมน์ True/False",String.raw`import io
+import pandas as pd
+df = pd.read_csv(io.StringIO("dut,result\n1,PASS\n2,FAIL"))
+df["ok"] = df["result"] == "PASS"
+print(df)`],
+["df.groupby(col)[col2].mean()","จัดกลุ่มตาม col แล้วหาค่าเฉลี่ยของ col2 ในแต่ละกลุ่ม · mean ของ True/False = สัดส่วนที่เป็น True",String.raw`import io
+import pandas as pd
+df = pd.read_csv(io.StringIO("st,ok\nA,True\nA,False\nB,True"))
+print(df.groupby("st")["ok"].mean())`],
+["series.items()","วนได้ทั้ง key และ value เหมือน dict.items()",String.raw`import pandas as pd
+s = pd.Series({"ICT": 75.0, "FCT": 66.666})
+print({k: round(v, 1) for k, v in s.items()})`]],
+hints:["<code>df[\"ok\"] = df[\"result\"] == \"PASS\"</code>","<code>y = df.groupby(\"station\")[\"ok\"].mean() * 100</code>","<code>return {st: round(v, 1) for st, v in y.items()}</code>"],
+sol:String.raw`import io
+import pandas as pd
+
+def yield_by_station(csv_text):
+    df = pd.read_csv(io.StringIO(csv_text))
+    df["ok"] = df["result"] == "PASS"
+    y = df.groupby("station")["ok"].mean() * 100
+    return {st: round(v, 1) for st, v in y.items()}`,
+explain:["<code>io.StringIO</code> ทำให้ข้อความทำตัวเหมือนไฟล์ read_csv จึงอ่านได้","<code>df[\"result\"] == \"PASS\"</code> เปรียบเทียบทุกแถวพร้อมกัน ไม่ต้องเขียน for เอง (เรียกว่า vectorized)","Python นับ True เป็น 1 และ False เป็น 0 ค่าเฉลี่ยจึงเท่ากับสัดส่วนที่ผ่านพอดี","groupby เรียงชื่อ station ตามตัวอักษรให้ แต่ dict เปรียบเทียบไม่สนลำดับ","FCT ผ่าน 2 ใน 3 = 66.67% ปัดเป็น 66.7","คำถามต่อที่อาจโดน: ถ้า DUT เดียวกันเทสต์ซ้ำหลายรอบ จะนับ first-pass yield อย่างไร — เก็บเฉพาะรอบแรกด้วย <code>df.drop_duplicates([\"dut\", \"station\"], keep=\"first\")</code> ก่อนคำนวณ"]},
+{q:"เขียน test แบบ pytest ให้ in_spec()",
+task:String.raw`<b>ต้องทำอะไร</b>ฟังก์ชัน <code>in_spec(val, low, high)</code> เขียนไว้ให้แล้ว หน้าที่ของคุณคือเขียน <b>test</b> ให้มัน 3 ฟังก์ชัน: ค่าปกติ, ค่าที่ขอบ spec พอดี และค่าที่อยู่นอก spec<br>ปุ่มตรวจคำตอบจะ (1) รัน test ของคุณกับฟังก์ชันที่ถูกต้อง ต้องผ่านทั้งหมด แล้ว (2) แอบเปลี่ยนเป็นฟังก์ชันที่มีบั๊ก 3 แบบ test ของคุณต้อง<b>จับบั๊กได้ทุกแบบ</b>`,
+starter:String.raw`def in_spec(val, low, high):
+    return low <= val <= high
+
+
+def test_normal():
+    # ค่ากลาง spec ต้องผ่าน เช่น assert in_spec(3.3, 3.2, 3.4)
+    pass
+
+def test_boundary():
+    # ค่าเท่ากับ LOW พอดี และเท่ากับ HIGH พอดี ต้องผ่านทั้งคู่
+    pass
+
+def test_out_of_spec():
+    # ค่าต่ำกว่า LOW และสูงกว่า HIGH ต้องไม่ผ่าน (ใช้ assert not ...)
+    pass`,
+test:String.raw`_tests = [f for n, f in list(globals().items()) if n.startswith("test_") and callable(f)]
+assert len(_tests) >= 3, "ต้องมีฟังก์ชัน test_ อย่างน้อย 3 ตัว"
+for _t in _tests:
+    _t()
+_good = in_spec
+def _caught(bug):
+    globals()["in_spec"] = bug
+    try:
+        for _t in _tests:
+            try:
+                _t()
+            except AssertionError:
+                return True
+        return False
+    finally:
+        globals()["in_spec"] = _good
+assert _caught(lambda v, lo, hi: True), "test ยังจับบั๊ก 'คืน True เสมอ' ไม่ได้ (ลองเพิ่มกรณีค่าอยู่นอก spec)"
+assert _caught(lambda v, lo, hi: v <= hi), "test ยังจับบั๊ก 'ลืมเช็ก LOW' ไม่ได้ (ลองเพิ่มค่าที่ต่ำกว่า LOW)"
+assert _caught(lambda v, lo, hi: lo < v < hi), "test ยังจับบั๊ก 'ใช้ < แทน <=' ไม่ได้ (ลองเพิ่มค่าที่เท่ากับขอบ spec พอดี)"`,
+tools:[["assert เงื่อนไข","ถ้าเงื่อนไขเป็น False จะเกิด AssertionError ซึ่ง pytest นับว่า test fail",String.raw`def in_spec(val, low, high):
+    return low <= val <= high
+assert in_spec(3.3, 3.2, 3.4)
+print("ผ่าน")
+assert in_spec(3.5, 3.2, 3.4)   # บรรทัดนี้จะ fail`],
+["assert not เงื่อนไข","ใช้ตรวจว่าผลต้องเป็น False",String.raw`def in_spec(val, low, high):
+    return low <= val <= high
+assert not in_spec(3.5, 3.2, 3.4)
+print("3.5 อยู่นอก spec จริง")`]],
+hints:["test_normal: <code>assert in_spec(3.3, 3.2, 3.4)</code>","test_boundary: <code>assert in_spec(3.2, 3.2, 3.4)</code> และ <code>assert in_spec(3.4, 3.2, 3.4)</code> — ถ้าไม่มี 2 บรรทัดนี้ จะจับบั๊ก &lt; แทน &lt;= ไม่ได้","test_out_of_spec: <code>assert not in_spec(3.1, 3.2, 3.4)</code> และ <code>assert not in_spec(3.5, 3.2, 3.4)</code>"],
+sol:String.raw`def in_spec(val, low, high):
+    return low <= val <= high
+
+
+def test_normal():
+    assert in_spec(3.3, 3.2, 3.4)
+
+def test_boundary():
+    assert in_spec(3.2, 3.2, 3.4)
+    assert in_spec(3.4, 3.2, 3.4)
+
+def test_out_of_spec():
+    assert not in_spec(3.1, 3.2, 3.4)
+    assert not in_spec(3.5, 3.2, 3.4)`,
+explain:["แต่ละ test เป็นฟังก์ชันชื่อขึ้นต้นด้วย test_ pytest จะหามารันเอง","test_normal ตรวจกรณีปกติ แต่จับได้แค่บั๊กที่ทำให้ค่าปกติไม่ผ่าน","test_boundary ตรวจขอบ spec ทั้งสองด้าน จับบั๊ก “ใช้ &lt; แทน &lt;=” ได้ — บั๊กแบบนี้พบบ่อยที่สุดในงานจริง","test_out_of_spec ตรวจทั้งต่ำกว่าและสูงกว่า จับบั๊ก “คืน True เสมอ” และ “ลืมเช็ก LOW” ได้","วิธีตรวจแบบแอบใส่บั๊กนี้เรียกว่า <b>mutation testing</b> ใช้วัดว่า test เก่งแค่ไหน","บนเครื่องจริง: บันทึกเป็น test_spec.py แล้วรัน <code>pytest -q</code> หรือย่อ 2 test หลังด้วย <code>@pytest.mark.parametrize</code>"]}],
+iq:[["วิเคราะห์ log การทดสอบขนาดใหญ่อย่างไร","อ่านไฟล์ทีละบรรทัดด้วย with, ใช้ regex ที่ compile ไว้ดึงค่า, ข้ามบรรทัดเสียด้วย try/except แล้วนำผลเข้า pandas เพื่อสรุป yield และหา failure ที่พบบ่อย","I stream the file line by line, extract fields with a compiled regex, skip malformed lines, then load the results into pandas to summarize yield and top failure modes."],
+["Cpk คืออะไร ใช้ตัดสินอะไร","วัดว่ากระบวนการอยู่ใน spec ได้ดีแค่ไหน คิดจากระยะของค่าเฉลี่ยถึงขอบ spec ที่ใกล้ที่สุดหารด้วย 3σ ค่า 1.33 ขึ้นไปถือว่าดี ถ้าต่ำกว่า 1 ต้องแก้กระบวนการหรือทบทวน spec","Cpk measures how well a process fits inside its spec limits. It is the distance from the mean to the nearest limit divided by three sigma. Above 1.33 is usually acceptable."],
+["จะรู้ได้อย่างไรว่า test ของเราดีพอ","ดูว่าครอบคลุมค่าปกติ ขอบ spec และค่านอก spec หรือไม่ ใช้ code coverage ช่วยวัด และลองใส่บั๊กดูว่า test จับได้ไหม (mutation testing)","I check that tests cover normal, boundary and out-of-spec cases, measure code coverage, and inject known bugs to confirm the tests catch them."]]});
+
 /* ================= render ================= */
 const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let done = new Set(store.get("pyb2_done") || []);
@@ -1568,6 +1848,7 @@ async function run(ed, check){
     const p = await loadPy();
     let code = ta.value;
     if (check) code += "\n\n# ---- tests ----\n" + codeMap[k].test;
+    if (/^\s*(import|from)\s+pandas/m.test(code)){ $("#status").textContent = "กำลังโหลด pandas (ครั้งแรกใช้เวลาสักครู่)…"; await p.loadPackagesFromImports(code); $("#status").textContent = "Python พร้อมแล้ว ✓"; }
     p.globals.set("CODE", code); p.globals.set("CHECK", !!check);
     const r = p.runPython(WRAP);
     out.textContent = r.trim() || "(ไม่มี output — ถ้าอยากเห็นค่า ให้ใช้ print)";

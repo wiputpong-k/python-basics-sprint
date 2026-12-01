@@ -4,7 +4,7 @@ A compact, hands-on Python fundamentals course (in Thai) for engineers preparing
 
 **Live site:** https://wiputpong-k.github.io/python-basics-sprint/
 
-- 10 lessons (starting from zero), 35–50 minutes each
+- 11 lessons (starting from zero), 35–50 minutes each
 - Run Python directly in the browser (powered by [Pyodide](https://pyodide.org))
 - Guided exercises: plain-language task, the commands you need, step-by-step hints, and line-by-line explained solutions
 - Auto-checked answers
@@ -22,6 +22,7 @@ A compact, hands-on Python fundamentals course (in Thai) for engineers preparing
 | 7 | OOP basics and dataclasses |
 | 8 | Interview patterns |
 | 9 | Mock interview (test-engineering problems) |
+| 10 | Python for Test Engineers: regex log parsing, statistics & Cpk, pandas yield, pytest |
 
 ## Author
 
