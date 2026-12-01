@@ -833,7 +833,7 @@ try:
 except AssertionError as e:
     print("\n❌ ยังไม่ผ่าน:", e if str(e) else "ผลลัพธ์ไม่ตรงกับที่คาดไว้")
     tb = traceback.extract_tb(sys.exc_info()[2])[-1]
-    print("   test ที่ fail:", tb.line)
+    print("   test ที่ fail:", CODE.splitlines()[tb.lineno - 1].strip())
 except Exception:
     traceback.print_exc(limit=-1)
 finally:
