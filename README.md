@@ -9,6 +9,8 @@ A compact, hands-on Python fundamentals course (in Thai) for engineers preparing
 - Guided exercises: plain-language task, the commands you need, step-by-step hints, and line-by-line explained solutions
 - Auto-checked answers
 - Common interview questions with short English answers
+- **New-commands box** at the top of every lesson: each command the lesson uses, with a plain-language meaning, a runnable one-liner, the C equivalent, and where it is explained in depth
+- **Cheat Sheet** page (`#cheat`): the ~40 core commands, a 4-step routine for unknown commands, and the 6 most-reused interview patterns
 
 | # | Lesson |
 |---|--------|
