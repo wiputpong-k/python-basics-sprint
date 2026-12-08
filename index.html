@@ -1020,30 +1020,140 @@ iq:[["raise กับ try/except ควรอยู่ตรงไหน","raise
 /* ================= L7 ================= */
 L.push({id:"l7",t:"Class (OOP)",min:50,
 goal:"เขียน class ได้ เข้าใจ self, __init__, method, inheritance และ dataclass",
-body:`<h3>class กับ object</h3>
-<p><b>class</b> คือแบบพิมพ์เขียว เหมือนไฟล์ออกแบบ PCB หนึ่งแบบ ส่วน <b>object</b> คือบอร์ดจริงที่ผลิตจากแบบนั้น แต่ละบอร์ดมีค่าของตัวเอง (serial number, offset) แต่มีความสามารถเหมือนกัน</p>
-<h3>ส่วนประกอบของ class</h3>
+body:`<p class="tip"><b>บทนี้ใช้ตัวอย่างเดียว (Sensor) ไล่ไปทีละขั้น</b> แต่ละขั้นเพิ่มของใหม่ทีละอย่าง ถ้าขั้นไหนยังไม่เข้าใจ ให้กด Run ตัวอย่างนั้นแล้วลองแก้ค่าดูก่อนไปขั้นถัดไป</p>
+<h3>ศัพท์ที่ต้องรู้ (7 คำ)</h3>
+<table class="stack"><thead><tr><th>คำ</th><th>ความหมายแบบง่าย</th><th>เทียบ C / งานจริง</th></tr></thead><tbody>
+<tr><td><b>class</b></td><td>แบบพิมพ์เขียว บอกว่าของชนิดนี้มีข้อมูลอะไรและทำอะไรได้</td><td>ไฟล์ออกแบบ PCB หนึ่งแบบ · <code>struct</code> + ฟังก์ชัน</td></tr>
+<tr><td><b>object</b> (หรือ instance)</td><td>ของจริงที่สร้างจาก class สร้างได้หลายตัว แต่ละตัวมีค่าของตัวเอง</td><td>บอร์ดแต่ละแผ่นที่ผลิตจากแบบเดียวกัน · ตัวแปร struct</td></tr>
+<tr><td><b>attribute</b></td><td>ข้อมูลที่เก็บไว้ใน object เช่น ชื่อ, offset</td><td>field ใน struct</td></tr>
+<tr><td><b>method</b></td><td>ฟังก์ชันที่อยู่ใน class ใช้กับข้อมูลของ object</td><td>ฟังก์ชันที่รับ <code>Sensor *s</code></td></tr>
+<tr><td><b>__init__</b> (constructor)</td><td>method พิเศษที่ทำงานเองตอนสร้าง object ใช้ตั้งค่าเริ่มต้น</td><td><code>sensor_init()</code></td></tr>
+<tr><td><b>self</b></td><td>ตัวแปรที่ชี้ไปที่ object ตัวที่กำลังถูกใช้งาน</td><td>pointer <code>s</code> ใน <code>s-&gt;offset</code></td></tr>
+<tr><td><b>inheritance</b> (สืบทอด)</td><td>สร้าง class ใหม่โดยรับทุกอย่างจาก class เดิม แล้วแก้หรือเพิ่มบางส่วน</td><td>แบบบอร์ด rev B ที่แก้มาจาก rev A</td></tr>
+</tbody></table>
+
+<h3>ขั้นที่ 0: ทำไมต้องมี class</h3>
+<p>ใน C ถ้ามี sensor หลายตัว เรามักทำ struct เก็บข้อมูล แล้วเขียนฟังก์ชันที่รับ pointer ของ struct นั้น:</p>
+<pre class="mini"><code>// C
+typedef struct { char *name; float offset; } Sensor;
+float sensor_read(Sensor *s, float raw) { return raw + s-&gt;offset; }
+
+Sensor s1 = {"skin", -0.3};
+sensor_read(&amp;s1, 37.0);</code></pre>
+<p>class ใน Python คือการ<b>เอา struct กับฟังก์ชันพวกนั้นมารวมไว้ที่เดียว</b> แค่นั้นเอง แนวคิดเหมือนเดิมทุกอย่าง</p>
+
+<h3>ขั้นที่ 1: class + __init__ — สร้าง object และเก็บข้อมูล</h3>
 <pre class="mini"><code>class Sensor:
-    def __init__(self, name, offset=0.0):   # ทำงานตอนสร้าง object
-        self.name = name                    # attribute = ข้อมูลของ object นี้
+    def __init__(self, name, offset):
+        self.name = name        # เก็บค่าไว้ใน object
         self.offset = offset
 
-    def read(self, raw):                    # method = ฟังก์ชันของ object
-        return raw + self.offset
+s1 = Sensor("skin", -0.3)       # สร้าง object ตัวที่ 1 → __init__ ทำงานเอง
+s2 = Sensor("ambient", 0.5)     # สร้าง object ตัวที่ 2
 
-s1 = Sensor("skin", offset=-0.3)            # สร้าง object
-print(s1.name)                              # skin
-print(s1.read(37.0))                        # 36.7</code></pre>
-<ul><li><code>__init__</code> คือ constructor ทำงานอัตโนมัติตอนสร้าง object ใช้ตั้งค่าเริ่มต้น</li>
-<li><code>self</code> คือ “object ตัวนี้เอง” ต้องเป็น parameter ตัวแรกของทุก method เหมือน <code>this</code> ใน C++ แต่ต้องเขียนออกมาเอง</li>
-<li><code>self.name = name</code> เก็บค่าไว้กับ object ให้ method อื่นใช้ได้</li>
-<li>ชื่อที่ขึ้นต้นด้วย <code>_</code> เช่น <code>self._items</code> เป็นธรรมเนียมว่า “ใช้ภายใน อย่าแตะจากข้างนอก”</li></ul>
-<h3>Dunder method — ทำให้ object ใช้กับคำสั่งของ Python ได้</h3>
-<p>method ที่ชื่อมี <code>__</code> หน้าหลัง Python จะเรียกให้เองในบางสถานการณ์: <code>__len__</code> ทำให้ <code>len(obj)</code> ใช้ได้, <code>__repr__</code> กำหนดว่า print แล้วแสดงอะไร</p>
-<h3>Inheritance — สืบทอด</h3>
-<p><code>class TempSensor(Sensor):</code> ได้ทุกอย่างจาก Sensor มา แล้วเขียนทับหรือเพิ่มบางส่วนได้ <code>super().read(raw)</code> คือเรียก method เดิมของคลาสแม่</p>
-<h3>dataclass — class สำหรับเก็บข้อมูลแบบเขียนสั้น</h3>
-<p>ใส่ <code>@dataclass</code> แล้วประกาศแค่ชื่อและชนิดของข้อมูล Python สร้าง <code>__init__</code>, <code>__repr__</code>, <code>__eq__</code> ให้เอง คล้าย struct ใน C</p>`,
+print(s1.name, s1.offset)       # skin -0.3
+print(s2.name, s2.offset)       # ambient 0.5</code></pre>
+<p><b>อ่านทีละบรรทัด:</b></p>
+<ul><li><code>Sensor("skin", -0.3)</code> → Python สร้าง object ว่าง ๆ แล้วเรียก <code>__init__</code> ให้เอง โดยส่ง object นั้นเป็น <code>self</code>, <code>"skin"</code> เป็น <code>name</code>, <code>-0.3</code> เป็น <code>offset</code></li>
+<li><code>self.name = name</code> → ฝั่งขวา <code>name</code> คือ parameter ที่รับมา (หายไปเมื่อ __init__ จบ) ฝั่งซ้าย <code>self.name</code> คือ attribute ที่ติดอยู่กับ object (อยู่ตลอด)</li>
+<li>s1 กับ s2 สร้างจาก class เดียวกัน แต่เก็บค่าแยกกัน</li></ul>
+
+<h3>ขั้นที่ 2: method + self — ให้ object ทำงานได้</h3>
+<pre class="mini"><code>class Sensor:
+    def __init__(self, name, offset):
+        self.name = name
+        self.offset = offset
+
+    def read(self, raw):                 # method: parameter ตัวแรกต้องเป็น self
+        return raw + self.offset         # ใช้ offset ของ object ตัวนี้
+
+s1 = Sensor("skin", -0.3)
+s2 = Sensor("ambient", 0.5)
+print(s1.read(37.0))    # 36.7  ← ใช้ offset ของ s1
+print(s2.read(37.0))    # 37.5  ← ใช้ offset ของ s2</code></pre>
+<p><b>self มาจากไหน?</b> ตอนเขียน <code>s1.read(37.0)</code> Python จะแปลงให้เป็น <code>Sensor.read(s1, 37.0)</code> คือส่ง <b>object ที่อยู่หน้าจุด</b> เข้าไปเป็น <code>self</code> ให้เอง</p>
+<pre class="mini"><code>s1.read(37.0)              # ที่เราเขียน
+Sensor.read(s1, 37.0)      # ที่ Python ทำจริง (ผลเหมือนกัน)
+# C:  sensor_read(&amp;s1, 37.0)</code></pre>
+<p>เพราะฉะนั้นตอนเรียกใช้ <b>ไม่ต้องส่ง self เอง</b> แต่ตอนประกาศ method <b>ต้องเขียน self เป็นตัวแรกเสมอ</b> (C++ มี <code>this</code> ซ่อนไว้ ส่วน Python ให้เขียนออกมาตรง ๆ)</p>
+
+<h3>ขั้นที่ 3: dunder method — ให้ object ใช้กับคำสั่งของ Python ได้</h3>
+<p><b>dunder</b> ย่อมาจาก double underscore คือ method ที่ชื่อมี <code>__</code> หน้าและหลัง (เช่น <code>__init__</code> ที่ใช้มาแล้ว) เราไม่เรียกเอง แต่ Python จะเรียกให้ในบางสถานการณ์</p>
+<pre class="mini"><code># ยังไม่มี __repr__
+print(s1)     # &lt;__main__.Sensor object at 0x7f...&gt;  ← อ่านไม่รู้เรื่อง
+
+class Sensor:
+    def __init__(self, name, offset):
+        self.name = name
+        self.offset = offset
+
+    def __repr__(self):                      # print(obj) จะเรียกตัวนี้
+        return f"Sensor({self.name!r}, offset={self.offset})"
+
+print(Sensor("skin", -0.3))   # Sensor('skin', offset=-0.3)</code></pre>
+<table class="stack"><thead><tr><th>ถ้าเขียน</th><th>Python จะเรียก</th></tr></thead><tbody>
+<tr><td><code>Sensor(...)</code></td><td><code>__init__</code></td></tr>
+<tr><td><code>print(obj)</code></td><td><code>__repr__</code></td></tr>
+<tr><td><code>len(obj)</code></td><td><code>__len__</code> (ต้อง return จำนวนเต็ม)</td></tr>
+<tr><td><code>obj1 == obj2</code></td><td><code>__eq__</code></td></tr>
+</tbody></table>
+
+<h3>ขั้นที่ 4: inheritance + super() — สร้าง class ใหม่จาก class เดิม</h3>
+<pre class="mini"><code>class TempSensor(Sensor):            # (Sensor) = รับทุกอย่างจาก Sensor
+    def read(self, raw):             # เขียน read ใหม่ทับของเดิม
+        v = super().read(raw)        # เรียก read ของ Sensor (บวก offset)
+        return round(v, 1)           # แล้วเพิ่มการปัดทศนิยม
+
+t = TempSensor("skin", -0.3)         # ไม่ได้เขียน __init__ ใหม่ → ใช้ของ Sensor
+print(t.name)                        # skin
+print(t.read(36.94))                 # 36.6</code></pre>
+<ul><li><code>class TempSensor(Sensor):</code> → TempSensor ได้ <code>__init__</code>, <code>read</code>, <code>__repr__</code> มาจาก Sensor ทั้งหมดโดยไม่ต้องเขียนซ้ำ</li>
+<li>ถ้าเขียน method ชื่อเดิม (<code>read</code>) จะ<b>ใช้ตัวใหม่แทน</b>ตัวเดิม</li>
+<li><code>super().read(raw)</code> → "เรียก read ของ class แม่" ใช้เมื่ออยากได้งานเดิมแล้วเพิ่มอะไรต่อ ไม่ต้อง copy โค้ดเดิมมา</li></ul>
+
+<h3>ขั้นที่ 5: dataclass — class สำหรับเก็บข้อมูลอย่างเดียว เขียนสั้นลง</h3>
+<p>ถ้า class มีแค่ข้อมูล ไม่ค่อยมี method การเขียน <code>__init__</code> กับ <code>__repr__</code> เองจะยาวและซ้ำ ใช้ <code>@dataclass</code> แทนได้:</p>
+<pre class="mini"><code># เขียนเอง: 7 บรรทัด
+class TestResult:
+    def __init__(self, dut, volt):
+        self.dut = dut
+        self.volt = volt
+    def __repr__(self):
+        return f"TestResult(dut={self.dut}, volt={self.volt})"
+
+# ใช้ dataclass: 4 บรรทัด ได้ผลเหมือนกัน + ได้ __eq__ ฟรี
+from dataclasses import dataclass
+
+@dataclass
+class TestResult:
+    dut: int          # ชื่อ: ชนิด
+    volt: float
+
+r = TestResult(7, 3.31)
+print(r)                           # TestResult(dut=7, volt=3.31)
+print(r == TestResult(7, 3.31))    # True</code></pre>
+<p><code>@dataclass</code> เขียนไว้บรรทัดบน class (เรียกว่า decorator) สั่งให้ Python สร้าง <code>__init__</code>, <code>__repr__</code>, <code>__eq__</code> ให้จากรายการ <code>ชื่อ: ชนิด</code> ใกล้เคียง <code>struct</code> ใน C มากที่สุด</p>
+
+<h3>เสริม: class attribute กับ instance attribute</h3>
+<pre class="mini"><code>class Sensor:
+    unit = "°C"                      # class attribute: ประกาศใน class → ทุก object ใช้ร่วมกัน
+
+    def __init__(self, name):
+        self.name = name             # instance attribute: ผ่าน self → แต่ละ object มีของตัวเอง
+
+a = Sensor("skin"); b = Sensor("ambient")
+print(a.unit, b.unit)    # °C °C        ← ค่าเดียวกัน
+print(a.name, b.name)    # skin ambient ← คนละค่า</code></pre>
+<p class="note">เทียบ C: class attribute คล้ายตัวแปร <code>static</code> ที่ใช้ร่วมกัน ส่วน instance attribute คือ field ในแต่ละ struct</p>
+
+<h3>ข้อผิดพลาดที่เจอบ่อย</h3>
+<table class="stack"><thead><tr><th>เขียนผิด</th><th>error ที่ได้</th><th>แก้</th></tr></thead><tbody>
+<tr><td>ลืม self ใน parameter: <code>def read(raw):</code></td><td><code>TypeError: Sensor.read() takes 1 positional argument but 2 were given</code><br><span class="note">เพราะ Python ส่ง s1 มาเป็นตัวแรกเสมอ รวมกับ raw จึงเป็น 2</span></td><td><code>def read(self, raw):</code></td></tr>
+<tr><td>ลืม <code>self.</code> ตอนเก็บค่า: <code>name = name</code></td><td><code>AttributeError: 'Sensor' object has no attribute 'name'</code><br><span class="note">ค่าถูกเก็บในตัวแปรชั่วคราว แล้วหายไปเมื่อ __init__ จบ</span></td><td><code>self.name = name</code></td></tr>
+<tr><td>ลืม <code>self.</code> ตอนใช้ค่า: <code>return raw + offset</code></td><td><code>NameError: name 'offset' is not defined</code></td><td><code>return raw + self.offset</code></td></tr>
+<tr><td>ส่ง self เองตอนเรียก: <code>s1.read(s1, 37.0)</code></td><td><code>TypeError: ... takes 2 positional arguments but 3 were given</code></td><td><code>s1.read(37.0)</code></td></tr>
+</tbody></table>
+<p class="note">ชื่อที่ขึ้นต้นด้วย <code>_</code> เช่น <code>self._items</code> เป็นธรรมเนียมว่า "ใช้ภายใน class อย่าแตะจากข้างนอก" Python ไม่ได้ห้ามจริง แต่คนอ่านโค้ดจะเข้าใจ</p>`,
 demo:String.raw`from dataclasses import dataclass
 
 class Sensor:
@@ -1081,7 +1191,7 @@ r = TestResult(7, 3.31)
 print(r, r.volt, r == TestResult(7, 3.31))`,
 ex:[
 {q:"สร้าง Stack",
-task:`<b>ต้องทำอะไร</b>Stack คือกองของ ใส่ทับด้านบน หยิบออกจากด้านบน (เข้าทีหลังออกก่อน) เติม method ให้ครบ:<br><code>push(x)</code> ใส่ x ด้านบน • <code>pop()</code> เอาตัวบนสุดออกและคืนค่า ถ้าว่างให้ <code>raise IndexError</code> • <code>peek()</code> ดูตัวบนสุดโดยไม่เอาออก ถ้าว่างคืน None • <code>is_empty()</code> คืน True ถ้าว่าง • <code>len(stack)</code> ได้จำนวนของ`,
+task:`<b>ต้องทำอะไร</b>Stack คือกองของ ใส่ทับด้านบน หยิบออกจากด้านบน (เข้าทีหลังออกก่อน) เติม method ให้ครบ:<br><code>push(x)</code> ใส่ x ด้านบน • <code>pop()</code> เอาตัวบนสุดออกและคืนค่า ถ้าว่างให้ <code>raise IndexError</code> • <code>peek()</code> ดูตัวบนสุดโดยไม่เอาออก ถ้าว่างคืน None • <code>is_empty()</code> คืน True ถ้าว่าง • <code>len(stack)</code> ได้จำนวนของ<br><b>ภาพการทำงาน:</b> push(1) → <code>[1]</code> · push(2) → <code>[1, 2]</code> (2 อยู่บนสุด = ท้าย list) · pop() → ได้ 2 เหลือ <code>[1]</code><br><b>เรียกใช้แบบนี้:</b> <code>s = Stack()</code> → <code>s.push(1)</code> → <code>s.pop()</code> (ไม่ต้องส่ง self เอง)<br><b>ทุก method ใช้ list ตัวเดียวกัน</b> คือ <code>self._items</code> ที่สร้างไว้ใน __init__ ถ้าลืม <code>self.</code> จะหา list ไม่เจอ<br><b>pop ตอนว่าง:</b> ใช้ raise แบบบทที่ 6 ฟังก์ชัน raise อย่างเดียว ส่วน test เป็นฝั่งที่ใช้ try/except รับ`,
 starter:String.raw`class Stack:
     def __init__(self):
         self._items = []          # ใช้ list เก็บ ตัวท้ายสุด = ด้านบน
@@ -1147,9 +1257,9 @@ sol:String.raw`class Stack:
 
     def __len__(self):
         return len(self._items)`,
-explain:["ใช้ list เป็นที่เก็บ โดยให้<b>ท้าย list</b>เป็นด้านบนของกอง เพราะ append/pop ท้าย list เร็ว O(1)","pop ตรวจว่าว่างก่อน แล้ว raise IndexError ตามที่โจทย์กำหนด","peek ใช้ <code>[-1]</code> ดูตัวท้ายโดยไม่เอาออก","<code>__len__</code> ทำให้เขียน <code>len(s)</code> กับ object ของเราได้","Stack ใช้จริงในงานแบบ undo, ตรวจวงเล็บ (บทที่ 8) และ call stack ของ CPU"]},
+explain:["ใช้ list เป็นที่เก็บ โดยให้<b>ท้าย list</b>เป็นด้านบนของกอง เพราะ append/pop ท้าย list เร็ว O(1)","pop ตรวจว่าว่างก่อน แล้ว raise IndexError ตามที่โจทย์กำหนด","peek ใช้ <code>[-1]</code> ดูตัวท้ายโดยไม่เอาออก","<code>__len__</code> ทำให้เขียน <code>len(s)</code> กับ object ของเราได้ (Python เรียก <code>s.__len__()</code> ให้เอง)","is_empty ใช้ <code>len(self._items) == 0</code> ซึ่งได้ True/False อยู่แล้ว จึง return ได้เลย ไม่ต้องเขียน if","Stack ใช้จริงในงานแบบ undo, ตรวจวงเล็บ (บทที่ 8) และ call stack ของ CPU"]},
 {q:"Ring buffer (แบบใน firmware)",
-task:`<b>ต้องทำอะไร</b>สร้าง <code>RingBuffer(capacity)</code> ที่เก็บได้แค่ capacity ค่า<b>ล่าสุด</b> ถ้าเต็มแล้วใส่ใหม่ ค่าเก่าสุดจะถูกทิ้ง มี <code>append(x)</code>, <code>to_list()</code> (คืน list จากเก่าไปใหม่) และ <code>len()</code><br>ตัวอย่าง: capacity 3 ใส่ 1, 2, 3, 4, 5 → <code>to_list()</code> ได้ <code>[3, 4, 5]</code>`,
+task:`<b>ต้องทำอะไร</b>สร้าง <code>RingBuffer(capacity)</code> ที่เก็บได้แค่ capacity ค่า<b>ล่าสุด</b> ถ้าเต็มแล้วใส่ใหม่ ค่าเก่าสุดจะถูกทิ้ง มี <code>append(x)</code>, <code>to_list()</code> (คืน list จากเก่าไปใหม่) และ <code>len()</code><br>ตัวอย่าง: capacity 3 ใส่ 1, 2, 3, 4, 5 → <code>to_list()</code> ได้ <code>[3, 4, 5]</code><br><b>ไล่ทีละครั้ง (capacity 3):</b> ใส่ 1 → <code>[1]</code> · ใส่ 2 → <code>[1, 2]</code> · ใส่ 3 → <code>[1, 2, 3]</code> เต็ม · ใส่ 4 → <code>[1, 2, 3, 4]</code> ยาวเกิน ทิ้งตัวแรก → <code>[2, 3, 4]</code> · ใส่ 5 → <code>[3, 4, 5]</code><br><b>ทำไมต้องเก็บ <code>self.capacity</code>:</b> parameter <code>capacity</code> จะหายไปเมื่อ __init__ จบ ถ้าอยากใช้ใน append ต้องเก็บไว้ใน object ด้วย <code>self.</code>`,
 starter:String.raw`class RingBuffer:
     def __init__(self, capacity):
         self.capacity = capacity
@@ -1217,8 +1327,9 @@ class RingBufferFW:
 
     def __len__(self):
         return self._size`,
-explain:["วิธีที่ 1: ใส่ท้ายแล้วถ้าเกิน capacity ก็ pop(0) ทิ้งตัวแรก ง่ายและถูกต้อง แต่ pop(0) ต้องเลื่อนทุกตัว เป็น O(n)","วิธีที่ 2 เหมือน circular buffer ใน C: ใช้ <code>% capacity</code> ทำให้ index วนกลับมาที่ 0 ใส่ค่าใหม่ทับตัวเก่าสุด ไม่ต้องเลื่อนข้อมูล O(1)","<code>[None] * capacity</code> สร้าง list ขนาดคงที่ เหมือนประกาศ array","ในงานจริงใช้ <code>collections.deque(maxlen=N)</code> ได้เลย (บทที่ 8) แต่ตอนสัมภาษณ์มักให้เขียนเอง"]}],
-iq:[["class attribute กับ instance attribute ต่างกันอย่างไร","class attribute ประกาศในตัว class แชร์กันทุก object ส่วน instance attribute ตั้งผ่าน self ใน __init__ แต่ละ object มีของตัวเอง","Class attributes are shared by all instances; instance attributes belong to each object."],
+explain:["วิธีที่ 1: ใส่ท้ายแล้วถ้าเกิน capacity ก็ pop(0) ทิ้งตัวแรก ง่ายและถูกต้อง แต่ pop(0) ต้องเลื่อนทุกตัว เป็น O(n)","วิธีที่ 2 เหมือน circular buffer ใน C: ใช้ <code>% capacity</code> ทำให้ index วนกลับมาที่ 0 ใส่ค่าใหม่ทับตัวเก่าสุด ไม่ต้องเลื่อนข้อมูล O(1)","<code>[None] * capacity</code> สร้าง list ขนาดคงที่ เหมือนประกาศ array","ใน append ใช้ <code>self.capacity</code> ไม่ใช่ <code>capacity</code> เพราะ parameter ของ __init__ ใช้ได้แค่ใน __init__","ในงานจริงใช้ <code>collections.deque(maxlen=N)</code> ได้เลย (บทที่ 8) แต่ตอนสัมภาษณ์มักให้เขียนเอง"]}],
+iq:[["ทำไม method ต้องมี self แต่ตอนเรียกไม่ต้องส่ง","obj.method(x) ถูกแปลงเป็น Class.method(obj, x) Python ส่ง object หน้าจุดเป็น self ให้เอง","obj.method(x) is really Class.method(obj, x); Python passes the instance as self."],
+["class attribute กับ instance attribute ต่างกันอย่างไร","class attribute ประกาศในตัว class แชร์กันทุก object ส่วน instance attribute ตั้งผ่าน self ใน __init__ แต่ละ object มีของตัวเอง","Class attributes are shared by all instances; instance attributes belong to each object."],
 ["self คืออะไร","object ตัวที่กำลังถูกเรียกใช้ Python ส่งให้อัตโนมัติเป็น parameter ตัวแรกของ method","self is the instance the method is called on; Python passes it automatically."],
 ["dataclass มีประโยชน์อะไร","ลดโค้ดซ้ำ โดยสร้าง __init__, __repr__, __eq__ ให้เอง เหมาะกับ object ที่เก็บข้อมูลเป็นหลัก","It auto-generates __init__, __repr__ and __eq__ for data-holding classes."]]});
 
